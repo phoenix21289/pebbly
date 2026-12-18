@@ -42,7 +42,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 use pebbly::platform::frame::{adopt, frame_from_creation, style_frame};
 use pebbly_ui::*;
 
-const TITLE: PCWSTR = w!("Pebbly Ayarları");
+const TITLE: PCWSTR = w!("Pebbly+ Ayarları");
 const HOTKEYS: [Hotkey; 5] = [Hotkey::WinAltN, Hotkey::WinAltT, Hotkey::CtrlAltN, Hotkey::WinShiftN, Hotkey::Off];
 const QUESTION_HOTKEYS: [QuestionHotkey; 3] = [QuestionHotkey::WinAltC, QuestionHotkey::WinShiftC, QuestionHotkey::Off];
 const KEEP_MIN: [u32; 5] = [1, 5, 10, 30, 0];
@@ -889,7 +889,7 @@ fn main() -> Result<(), slint::PlatformError> {
                 let _ = std::fs::write(page_request_path(), page.to_string());
             }
             // Its title is in its own language.
-            if let Ok(hwnd) = FindWindowW(None, TITLE).or_else(|_| FindWindowW(None, w!("Pebbly Settings"))) {
+            if let Ok(hwnd) = FindWindowW(None, TITLE).or_else(|_| FindWindowW(None, w!("Pebbly+ Settings"))) {
                 let _ = ShowWindow(hwnd, SW_RESTORE);
                 let _ = SetForegroundWindow(hwnd);
             }
@@ -925,7 +925,7 @@ fn main() -> Result<(), slint::PlatformError> {
             }
         });
     }
-    // The Hakkında row follows update.json: Pebbly's daily check, and how an install it was
+    // The Hakkında row follows update-plus.json: Pebbly's daily check, and how an install it was
     // asked for went.
     let update_poll = slint::Timer::default();
     {
@@ -1575,7 +1575,7 @@ fn unix_ms() -> i64 {
     SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_millis() as i64)
 }
 
-/// The Hakkında row, by update.json and what the row is doing.
+/// The Hakkında row, by update-plus.json and what the row is doing.
 fn show_update(st: &Store, state: &Option<UpdateState>, asking: Asking) {
     let row = about_row(state.as_ref(), env!("CARGO_PKG_VERSION"), asking);
     st.set_update_line(row.line.into());
@@ -1596,7 +1596,7 @@ fn update_clicked(ui: &SettingsWindow) {
         return;
     }
     if st.get_update_ready() {
-        // The running Pebbly downloads, checks, swaps and restarts itself; update.json says how
+        // The running Pebbly downloads, checks, swaps and restarts itself; update-plus.json says how
         // it went (the poll in main follows it).
         let sent = pebbly::platform::ipc::send(&pebbly::platform::ipc::Command::Update);
         set_asking(&st, if sent { Asking::Installing(unix_ms()) } else { Asking::Ended(Outcome::NotRunning) });

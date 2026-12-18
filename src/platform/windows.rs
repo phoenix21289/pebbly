@@ -576,7 +576,7 @@ fn create(class: PCWSTR, ex: WINDOW_EX_STYLE, r: RectPx) -> Result<HWND> {
     register_classes();
     unsafe {
         let instance = GetModuleHandleW(None)?.into();
-        CreateWindowExW(ex, class, w!("Pebbly"), WS_POPUP, r.x, r.y, r.w, r.h, None, None, Some(instance), None)
+        CreateWindowExW(ex, class, w!("Pebbly+"), WS_POPUP, r.x, r.y, r.w, r.h, None, None, Some(instance), None)
     }
 }
 

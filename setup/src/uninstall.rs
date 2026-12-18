@@ -12,7 +12,7 @@ use crate::system::{close_settings, delete_key, delete_patiently, quit_pebbly, P
 pub fn run(places: &Places, wipe: bool, progress: impl Fn(&str, f32)) -> Result<(), String> {
     let dir = places.dir.clone();
     if !places.sandbox {
-        progress(tr("Pebbly kapatılıyor"), 0.15);
+        progress(tr("Pebbly+ kapatılıyor"), 0.15);
         quit_pebbly(Duration::from_secs(10))?;
         close_settings(&[dir.join("pebbly-settings.exe")], Duration::from_secs(3));
     }
@@ -21,8 +21,8 @@ pub fn run(places: &Places, wipe: bool, progress: impl Fn(&str, f32)) -> Result<
     if let Some(path) = &places.claude {
         let _ = pebbly::claude_hooks::rewrite_at(path, without_ours);
     }
-    for lnk in [places.start_menu.join("Pebbly.lnk"), places.desktop.join("Pebbly.lnk")] {
-        let _ = std::fs::remove_file(lnk);
+    for folder in [&places.start_menu, &places.desktop] {
+        let _ = std::fs::remove_file(folder.join(crate::plan::SHORTCUT));
     }
     progress(tr("Dosyalar siliniyor"), 0.7);
     let mut stuck = false;

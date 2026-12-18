@@ -62,7 +62,7 @@ fn main() {
     // Older Windows 10s lack what Pebbly runs on; removing it still works there.
     if !uninstalling && pebbly::platform::os::build().is_some_and(|b| !pebbly::platform::os::supported(b)) {
         if !quiet {
-            message(tr("Pebbly, Windows 10 sürüm 1809 veya sonrasını gerektirir."));
+            message(tr("Pebbly+, Windows 10 sürüm 1809 veya sonrasını gerektirir."));
         }
         std::process::exit(1);
     }
@@ -177,7 +177,9 @@ fn set_up_now(places: &Places) -> SetUp {
     let settings = if settings.exists() { settings } else { places.legacy.roaming.join("settings.json") };
     SetUp {
         autostart: runs(&places.run_name, &places.dir.join(plan::EXE)) || now_bar.is_some_and(|e| runs(&places.legacy.run_name, &e)),
-        desktop: places.desktop.join("Pebbly.lnk").exists() || places.desktop.join(pebbly::legacy::SHORTCUT).exists(),
+        desktop: [plan::SHORTCUT, plan::PREVIOUS_SHORTCUT, pebbly::legacy::SHORTCUT]
+            .iter()
+            .any(|name| places.desktop.join(name).exists()),
         claude: places.claude.as_deref().is_some_and(has_our_hooks),
         api: pebbly::settings::load_from(&settings).api_enabled,
     }
@@ -185,7 +187,7 @@ fn set_up_now(places: &Places) -> SetUp {
 
 fn message(text: &str) {
     unsafe {
-        MessageBoxW(None, &HSTRING::from(text), &HSTRING::from("Pebbly"), MB_OK | MB_ICONERROR);
+        MessageBoxW(None, &HSTRING::from(text), &HSTRING::from("Pebbly+"), MB_OK | MB_ICONERROR);
     }
 }
 
@@ -197,8 +199,8 @@ fn describe(ui: &SetupWindow, places: &Places, uninstalling: bool) {
     ui.set_claude_available(places.claude.is_some());
     if uninstalling {
         ui.set_mode("uninstall".into());
-        ui.set_heading(tr("Pebbly'yi kaldır").into());
-        ui.set_subtitle(tr("Pebbly, kısayolları ve Claude Code bağlantısı kaldırılacak.").into());
+        ui.set_heading(tr("Pebbly+'yi kaldır").into());
+        ui.set_subtitle(tr("Pebbly+, kısayolları ve Claude Code bağlantısı kaldırılacak.").into());
         ui.set_primary(tr("Kaldır").into());
         return;
     }
@@ -206,7 +208,7 @@ fn describe(ui: &SetupWindow, places: &Places, uninstalling: bool) {
     let old = installed.as_ref().map(|(_, v)| v.clone()).unwrap_or_default();
     let (subtitle, primary) = match kind(installed.as_ref().map(|(_, v)| v.as_str()), VERSION) {
         Kind::Fresh => (tr("Görev çubuğunda canlı etkinlikler").to_string(), tr("Kur")),
-        Kind::Upgrade if places.upgrades_now_bar() => (trf("Now Bar v{} kurulu · Pebbly'ye geçecek", &[&old]), tr("Güncelle")),
+        Kind::Upgrade if places.upgrades_now_bar() => (trf("Now Bar v{} kurulu · Pebbly+'ye geçecek", &[&old]), tr("Güncelle")),
         Kind::Upgrade => (trf("v{} kurulu · v{} sürümüne güncellenecek", &[&old, &VERSION]), tr("Güncelle")),
         Kind::Repair => (tr("Bu sürüm zaten kurulu; dosyalar yeniden yazılacak.").to_string(), tr("Onar")),
         Kind::Downgrade => (trf("Daha yeni bir sürüm kurulu (v{}).", &[&old]), tr("Yine de kur")),
@@ -343,8 +345,8 @@ fn start(ui: &SetupWindow, places: Places, uninstalling: bool, launch: bool) {
             uninstall::run(&places, wipe, progress).map(|_| String::new())
         } else {
             install::run(&places, &opts, PAYLOAD, VERSION, progress).map(|notes| match (notes.is_empty(), launch) {
-                (true, true) => tr("Pebbly görev çubuğunda. Her şeyi ayarlar penceresinden değiştirebilirsin.").to_string(),
-                (true, false) => tr("Dosyalar yerinde; Pebbly başlatılmadı.").to_string(),
+                (true, true) => tr("Pebbly+ görev çubuğunda. Her şeyi ayarlar penceresinden değiştirebilirsin.").to_string(),
+                (true, false) => tr("Dosyalar yerinde; Pebbly+ başlatılmadı.").to_string(),
                 (false, _) => notes.join("\n"),
             })
         };
@@ -406,12 +408,12 @@ fn shoot(ui: &SetupWindow, dir: &str) -> Result<(), slint::PlatformError> {
         ("4-kuruldu", Box::new(|ui| {
             ui.set_phase("done".into());
             ui.set_primary(tr("Bitir").into());
-            ui.set_message(tr("Pebbly görev çubuğunda. Her şeyi ayarlar penceresinden değiştirebilirsin.").into());
+            ui.set_message(tr("Pebbly+ görev çubuğunda. Her şeyi ayarlar penceresinden değiştirebilirsin.").into());
         })),
         ("5-hata", Box::new(|ui| {
             ui.set_phase("error".into());
             ui.set_primary(tr("Tekrar dene").into());
-            ui.set_message(tr("Pebbly kapanmadı; görev çubuğundan kapatıp tekrar dene.").into());
+            ui.set_message(tr("Pebbly+ kapanmadı; görev çubuğundan kapatıp tekrar dene.").into());
         })),
         ("6-guncelle", Box::new(|ui| {
             ui.set_phase("ready".into());
@@ -421,7 +423,7 @@ fn shoot(ui: &SetupWindow, dir: &str) -> Result<(), slint::PlatformError> {
             ui.set_open_settings(false);
         })),
         ("6b-now-bar", Box::new(|ui| {
-            ui.set_subtitle(trf("Now Bar v{} kurulu · Pebbly'ye geçecek", &[&"0.5.0"]).into());
+            ui.set_subtitle(trf("Now Bar v{} kurulu · Pebbly+'ye geçecek", &[&"0.5.0"]).into());
         })),
         ("7-onar", Box::new(|ui| {
             ui.set_subtitle(tr("Bu sürüm zaten kurulu; dosyalar yeniden yazılacak.").into());
@@ -429,8 +431,8 @@ fn shoot(ui: &SetupWindow, dir: &str) -> Result<(), slint::PlatformError> {
         })),
         ("8-kaldir", Box::new(|ui| {
             ui.set_mode("uninstall".into());
-            ui.set_heading(tr("Pebbly'yi kaldır").into());
-            ui.set_subtitle(tr("Pebbly, kısayolları ve Claude Code bağlantısı kaldırılacak.").into());
+            ui.set_heading(tr("Pebbly+'yi kaldır").into());
+            ui.set_subtitle(tr("Pebbly+, kısayolları ve Claude Code bağlantısı kaldırılacak.").into());
             ui.set_primary(tr("Kaldır").into());
         })),
         ("9-kaldiriliyor", Box::new(|ui| {

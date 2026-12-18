@@ -2,21 +2,21 @@
 
 <img src="assets/readme/mark.png" width="88" alt="">
 
-# Pebbly 0.6.2 · Pil ve parlaklık
+# Pebbly+ v1.0.0
 
-[nixesty/pebbly](https://github.com/nixesty/pebbly) projesinin bağımsız bir sürümüdür. Bu sürüm ekran parlaklığını, şarja takma ve çıkarma bildirimlerini ve günlük özette ekran süresinin altına bir pil paneli ekler.
+Pebbly+, [nixesty’nin Pebbly projesini](https://github.com/nixesty/pebbly) temel alan, [phoenix21289](https://github.com/phoenix21289) tarafından geliştirilen bağımsız bir sürümdür. Parlaklık göstergesi, şarj bağlantısı bildirimleri ve günlük özette ekran süresinin altında bir pil paneli sunar.
 
 **Ayarlar → Sistem → Pil düzeyleri** bölümünde şarj hedefini, düşük ve kritik pil eşiklerini ayarlayabilirsiniz. Bu ayarlar yalnızca bildirimleri etkiler. [Özellikler ve derleme kılavuzu (İngilizce)](BRIGHTNESS.md)
 
 **Görev çubuğunda canlı etkinlikler.**<br>
 Samsung One UI'daki Now Bar'dan esinlenen, Windows 11 ve 10 için küçük bir pil.
 
-[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-0.6.2-F4A301?style=flat-square)](BRIGHTNESS.md)
+[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-1.0.0-F4A301?style=flat-square)](BRIGHTNESS.md)
 [![Windows 11 ve 10](https://img.shields.io/badge/Windows-11%20%C2%B7%2010-4A4540?style=flat-square&labelColor=201E1C)](#bilinen-sınırlar)
 [![Lisans: GPL-3.0](https://img.shields.io/badge/lisans-GPL--3.0-4A4540?style=flat-square&labelColor=201E1C)](LICENSE)
 
-**[Orijinal projenin sürümleri](https://github.com/nixesty/pebbly/releases/latest)** &nbsp;·&nbsp;
-[pebbly.bar](https://pebbly.bar) &nbsp;·&nbsp;
+**[Windows için Pebbly+ indir](https://github.com/phoenix21289/pebbly/releases/latest/download/pebbly-setup.exe)** &nbsp;·&nbsp;
+[Sürüm notları](https://github.com/phoenix21289/pebbly/releases/latest) &nbsp;·&nbsp;
 [English](README.en.md)
 
 <br>
@@ -103,15 +103,15 @@ Windows'un dili).
 
 <img src="assets/readme/setup.png" width="440" align="right" alt="Kurulum penceresi">
 
-1. Bu sürümü derlemek için [Windows derleme adımlarını](BRIGHTNESS.md#build-on-windows) izle. [Orijinal sürümler](https://github.com/nixesty/pebbly/releases/latest) ana projeye aittir.
+1. [pebbly-setup.exe](https://github.com/phoenix21289/pebbly/releases/latest/download/pebbly-setup.exe) dosyasını indir. Kurulum dosyası imzasızdır. Güncellemeden önce uygulamayı ve ayarlar penceresini kapat.
 2. Çalıştır. Yönetici izni istemez; `%LOCALAPPDATA%\Programs\Pebbly` klasörüne kurulur
    (**Değiştir** ile başka bir klasör seçilir).
 3. Seçenekler: **Windows'la başlat**, **Claude Code'a bağlan** (Claude Code varsa görünür),
    **Uygulama bildirimlerini aç** (varsayılan olarak kapalı), **Masaüstü kısayolu**, **Bitince
    ayarları aç**.
 
-Başlat menüsüne her zaman bir kısayol eklenir. Kurulumu yeniden çalıştırmak Pebbly'yi günceller ya
-da onarır. Pebbly, Windows'un Ayarlar → Uygulamalar listesinden kaldırılır; kısayollar, Windows'la
+Başlat menüsüne her zaman bir kısayol eklenir. Kurulumu yeniden çalıştırmak Pebbly+'yi günceller ya
+da onarır. Pebbly+, Windows'un Ayarlar → Uygulamalar listesinden kaldırılır; kısayollar, Windows'la
 başlatma ve Claude Code hook'ları da gider, ayarları silmek isteğe bağlıdır.
 
 <br clear="right">
@@ -120,12 +120,7 @@ Sessiz kurulum: `pebbly-setup.exe --quiet` (uygulama bildirimleri ayarına dokun
 kaldırma: `"%LOCALAPPDATA%\Programs\Pebbly\pebbly-setup.exe" --uninstall --quiet`.
 
 > [!NOTE]
-> **Now Bar'dan geliyorsan:** Pebbly'nin eski adı Now Bar'dı. Now Bar 0.5.0 ya da daha eskisi,
-> Hakkında'daki **Güncelle** satırıyla da `pebbly-setup.exe` ile de Pebbly'ye taşınır. Ayarlar,
-> günlük ve önbellekler (`%APPDATA%\NowBar` ve `%LOCALAPPDATA%\NowBar` klasörleri `Pebbly` olur),
-> Windows'la başlatma, Claude Code bağlantısı ve kısayollar olduğu gibi kalır;
-> `%LOCALAPPDATA%\Programs\NowBar` yanındaki `Pebbly` klasörüne taşınır. Kendi betiklerinde
-> `nowbar.exe push` varsa `pebbly.exe push` yap.
+> **Pebbly 0.6.2 veya orijinal projeden mi geçiyorsun?** Pebbly+ kurulumunu bir kez elle çalıştır. Mevcut kurulumun yerini alır, ayarları ve geçmişi korur. Sonraki güncellemeler bu depodan gelir.
 
 ## Kullanım
 
@@ -144,7 +139,7 @@ kaldırma: `"%LOCALAPPDATA%\Programs\Pebbly\pebbly-setup.exe" --uninstall --quie
 
 ## Uygulamalar ve betikler
 
-**Betikten:** başka bir program ya da betik pilde bir etkinlik gösterebilir. Pebbly çalışmıyorsa
+**Betikten:** başka bir program ya da betik pilde bir etkinlik gösterebilir. Pebbly+ çalışmıyorsa
 komut hiçbir şey yapmadan çıkar (çıkış kodu her zaman 0, çıktı yok):
 
 ```
@@ -161,7 +156,7 @@ etkinlik gösterebilir; kendi ikonları, renkleri ve en fazla iki düğmeyle. AP
 bilgisayardan (`127.0.0.1:20034`) erişilir ve sen açana kadar kapalıdır (kurulumda **Uygulama
 bildirimlerini aç** ya da Ayarlar → Sistem → Uygulama bildirimleri). Bir uygulama ilk kez istek
 gönderince pil "Bildirim göstermek istiyor" diye sorar; cevabın hatırlanır. İzin verdiğin
-uygulamalar ve gösterdikleri senin sorumluluğundadır; Pebbly yalnızca gösterir. Geliştiriciler
+uygulamalar ve gösterdikleri senin sorumluluğundadır; Pebbly+ yalnızca gösterir. Geliştiriciler
 için: [DOCS.md](DOCS.md).
 
 ```
@@ -185,18 +180,18 @@ görünen tek satırlık komutlar, dosyalar, adresler ve aramalar içindir; dosy
 dosyanın tam yolu görünür, değişikliğin kendisi Claude'un penceresinde kalır. Çok satırlı komutlar,
 sorular ve plan onayı Claude'un penceresinde cevaplanır. İki taraf da açıktır; hangisi önce cevap
 verirse o geçerlidir. Kart 60 saniye bekler (Ayarlar → Sistem → Canlı etkinlikler). Masaüstü
-uygulamasının Code sekmesinde, CLI'da ve VS Code'da çalışır; Pebbly başka bir klasöre taşınırsa
+uygulamasının Code sekmesinde, CLI'da ve VS Code'da çalışır; Pebbly+ başka bir klasöre taşınırsa
 hook'lar bir sonraki açılışta yeni yolu izler.
 
 ## Güncelleme
 
-Pebbly açıldıktan bir dakika sonra ve ardından günde bir kez GitHub'a son sürümü sorar
+Pebbly+ açıldıktan bir dakika sonra ve ardından günde bir kez [bu deponun](https://github.com/phoenix21289/pebbly/releases) son sürümünü denetler
 (`api.github.com`; sorgu dışında hiçbir şey gönderilmez). Ayarlar → Hakkında'daki **Denetle**
 beklemeden sorar. Yeni sürüm varsa tepsi menüsünde **Güncelle: x.y.z** belirir, Hakkında'daki satır
 da **Güncelle** olur. Tıklayınca iki exe indirilir, `SHA256SUMS.txt` ile doğrulanır, eskilerinin
-yerine konur ve Pebbly yeniden başlar; açık ayarlar penceresi de yeni sürümüyle yerinde açılır.
+yerine konur ve Pebbly+ yeniden başlar; açık ayarlar penceresi de yeni sürümüyle yerinde açılır.
 Hakkında satırı o sırada ne olduğunu, olmazsa nedenini yazar; bir adım başarısız olursa eski exe'ler
-yerinde kalır. Pebbly'nin yazamadığı bir klasöre (Program Files gibi) kurulduysa sürüm sayfası
+yerinde kalır. Pebbly+'nin yazamadığı bir klasöre (Program Files gibi) kurulduysa sürüm sayfası
 açılır. Günlük denetim Ayarlar → Hakkında → Güncellemeleri denetle ile kapanır.
 
 ## Dosyalar
@@ -211,7 +206,7 @@ açılır. Günlük denetim Ayarlar → Hakkında → Güncellemeleri denetle il
 
 ## Gizlilik ve ağ
 
-Pebbly'nin bağlandığı yerler; hiçbiri API anahtarı istemez:
+Pebbly+'nin bağlandığı yerler; hiçbiri API anahtarı istemez:
 
 | Ne | Nereye | Ne gider |
 |---|---|---|
@@ -224,11 +219,11 @@ Pebbly'nin bağlandığı yerler; hiçbiri API anahtarı istemez:
 
 Bu bilgisayarda kalanlar: haftanın müziği burada sayılır; **Metni kopyala** Windows'un kendi metin
 tanımasını kullanır; **Paylaş** yalnızca Windows'un paylaşım penceresini açar. Eşleştirilmiş Buds
-bu bilgisayara bağlı değilken Pebbly, kutunun açıldığını görmek için yakındaki Bluetooth LE
+bu bilgisayara bağlı değilken Pebbly+, kutunun açıldığını görmek için yakındaki Bluetooth LE
 yayınlarını dinler (yalnızca dinler, hiçbir şey göndermez); Ayarlar → Galaxy Buds → **Kutu açılınca
 bağlanmayı öner** bunu kapatır.
 
-**Uygulama bildirimleri** açıksa Pebbly yalnızca bu bilgisayardan erişilen `127.0.0.1:20034` ve
+**Uygulama bildirimleri** açıksa Pebbly+ yalnızca bu bilgisayardan erişilen `127.0.0.1:20034` ve
 `[::1]` adreslerini dinler (port doluysa Windows'un verdiği başka bir portu `%LOCALAPPDATA%\Pebbly\api.json`
 dosyasına yazar); kapalıyken hiçbir port açılmaz. Web sayfalarından, ağdan ve bu bilgisayardaki
 diğer Windows kullanıcılarından gelen istekler reddedilir. ShareX'in ekran görüntüsü klasörü ve
@@ -242,7 +237,7 @@ Code'un adımları ve izin istekleri görev çubuğunda görünür; ekran payla�
   simülasyonla denendi.
 - **Galaxy Buds:** Buds2'de denendi; Buds2 Pro, Buds FE, Buds Core, Buds3, Buds3 FE ve Buds4 aynı
   protokolü kullanır, Buds Pro da tanınır. İlk Galaxy Buds, Buds+ ve Buds Live desteklenmez.
-  GalaxyBudsClient ya da Samsung'un Galaxy Buds uygulaması bağlantıyı kullanırken Pebbly kulaklığı
+  GalaxyBudsClient ya da Samsung'un Galaxy Buds uygulaması bağlantıyı kullanırken Pebbly+ kulaklığı
   okuyamaz.
 - Duraklatılan medya 10 dakika sonra pilden kalkar (Ayarlar → Medya → Duraklayınca kal).
 - Ayarlar penceresi canlı verileri değil, her etkinliğin pilinden örnek bir görünüm gösterir.
@@ -273,7 +268,7 @@ doluyken derleme saniyeler sürer. `cargo lint` clippy'yi derlemenin içinde ça
 `cargo build` ya da `cargo test` bağımlılıkların ikinci bir tam kopyasını derler (onlarca GB).
 
 Çıktılar `target\quick\` klasörüne yazılır; projeyi kısa bir yola klonla (MSVC'nin yol sınırı 260
-karakter). `pebbly.exe` ve `pebbly-settings.exe` **aynı klasörde** olmalıdır: Pebbly ayarlar
+karakter). `pebbly.exe` ve `pebbly-settings.exe` **aynı klasörde** olmalıdır: Pebbly+ ayarlar
 penceresini kendi yanında arar. İkisini `bin\` klasörüne kopyalayıp oradan çalıştır; Windows'la
 başlatma açıksa başlangıç kaydı en son çalışan kopyayı izler.
 
@@ -304,24 +299,20 @@ bu dosyaya boş olarak ekler; her birinin İngilizcesi yazılana kadar `cargo t`
 - `tools\*.ps1`: titreme, boştaki kullanım, Explorer'ın yeniden başlaması ve diğer ölçümler.
   `assets\make_icon.py` simgeyi yeniden çizer.
 
-**Sürüm yayınlamak:** `Cargo.toml`'daki `version`'ı artır ve `tools\make-setup.ps1`'i çalıştır.
+**Sürüm yayınlamak:** `Cargo.toml`, `setup/Cargo.toml`, `pebbly.manifest` ve `Build-Pebbly.cmd` dosyalarındaki sürümü artır ve `tools\make-setup.ps1`'i çalıştır.
 Sürümün dosyalarını sıfırdan, statik C çalışma zamanıyla (Visual C++ Redistributable gerekmez)
 `dist\` klasörüne derler ve sonunda derleme klasörünü siler (`-Keep` saklar, `-Jobs` aynı anda
 kaç iş çalışacağını belirler; varsayılan 2 ile yarım saat kadar sürer). Sonra:
 
 ```
-gh release create vX.Y.Z dist\pebbly-setup.exe dist\pebbly.exe dist\pebbly-settings.exe dist\nowbar.exe dist\nowbar-settings.exe dist\SHA256SUMS.txt
+gh release create --repo phoenix21289/pebbly vX.Y.Z dist\pebbly-setup.exe dist\pebbly.exe dist\pebbly-settings.exe dist\SHA256SUMS.txt
 ```
-
-`nowbar.exe` (kurulumun kendisi) ve `nowbar-settings.exe`, Now Bar 0.2–0.5'in güncelleyicisi
-içindir: o yalnızca bu adları indirir ve `nowbar.exe`'yi başlatır; kurulum da o kopyayı Pebbly'ye
-taşır. Her sürümde bulunmaları gerekir.
 
 </details>
 
 ## Lisans
 
-Pebbly, [GNU Genel Kamu Lisansı sürüm 3](LICENSE) (GPL-3.0) ile lisanslıdır: kodu kullanabilir,
+Pebbly+ ve özgün Pebbly, [GNU Genel Kamu Lisansı sürüm 3](LICENSE) (GPL-3.0) ile lisanslıdır: kodu kullanabilir,
 değiştirebilir ve dağıtabilirsin; değiştirip dağıttığın sürümün kaynak kodunu da aynı lisansla
 açman gerekir. Telif hakkı © 2026 nixesty.
 

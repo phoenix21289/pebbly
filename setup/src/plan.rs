@@ -9,6 +9,8 @@ use pebbly::update::parse_version;
 pub const EXES: [&str; 2] = ["pebbly", "pebbly-settings"];
 /// The app, which the installed apps entry and the shortcuts start.
 pub const EXE: &str = "pebbly.exe";
+pub const SHORTCUT: &str = "Pebbly+.lnk";
+pub const PREVIOUS_SHORTCUT: &str = "Pebbly.lnk";
 pub const SETUP_EXE: &str = "pebbly-setup.exe";
 pub const STAGED: &str = ".staged";
 
@@ -46,10 +48,10 @@ pub fn uninstall_values(dir: &Path, version: &str, size_kb: u32, date: &str) -> 
     let s = |v: String| Value::Str(v);
     let setup = dir.join(SETUP_EXE);
     vec![
-        ("DisplayName", s("Pebbly".into())),
+        ("DisplayName", s("Pebbly+".into())),
         ("DisplayVersion", s(version.into())),
-        ("Publisher", s("Pebbly".into())),
-        ("URLInfoAbout", s("https://pebbly.bar".into())),
+        ("Publisher", s("phoenix21289".into())),
+        ("URLInfoAbout", s("https://github.com/phoenix21289/pebbly".into())),
         ("DisplayIcon", s(format!("{},0", dir.join("pebbly.exe").display()))),
         ("InstallLocation", s(dir.display().to_string())),
         ("UninstallString", s(format!("\"{}\" --uninstall", setup.display()))),
@@ -150,8 +152,10 @@ mod tests {
         assert_eq!(get("QuietUninstallString"), Value::Str(r#""C:\X\pebbly-setup.exe" --uninstall --quiet"#.into()));
         assert_eq!(get("DisplayIcon"), Value::Str(r"C:\X\pebbly.exe,0".into()));
         assert_eq!((get("NoModify"), get("NoRepair")), (Value::Dword(1), Value::Dword(1)));
-        assert_eq!(get("DisplayName"), Value::Str("Pebbly".into()));
-        assert_eq!(get("URLInfoAbout"), Value::Str("https://pebbly.bar".into()));
+        assert_eq!(kind(Some("0.6.2"), "1.0.0"), Kind::Upgrade);
+        assert_eq!(get("Publisher"), Value::Str("phoenix21289".into()));
+        assert_eq!(get("DisplayName"), Value::Str("Pebbly+".into()));
+        assert_eq!(get("URLInfoAbout"), Value::Str("https://github.com/phoenix21289/pebbly".into()));
     }
 
     #[test]

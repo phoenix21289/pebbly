@@ -50,7 +50,13 @@ fn embed_icon(source: &Path, out: &Path) {
     std::fs::copy(source, &ico).expect("pebbly.ico");
     let script = out.join("pebbly.rc");
     let path = ico.display().to_string().replace('\\', "\\\\");
-    std::fs::write(&script, format!("1 ICON \"{path}\"\n")).expect("pebbly.rc");
+    let version = env!("CARGO_PKG_VERSION");
+    let numeric = version.replace('.', ",");
+    let resource = include_str!("version.rc");
+    let script_text = format!(
+        "1 ICON \"{path}\"\n#define PEBBLY_NUMERIC {numeric},0\n#define PEBBLY_DESCRIPTION \"Pebbly+\\0\"\n#define PEBBLY_VERSION_STRING \"{version}\\0\"\n{resource}"
+    );
+    std::fs::write(&script, script_text).expect("pebbly.rc");
     let res = out.join("pebbly.res");
     let built = Command::new(rc).arg("/nologo").arg("/fo").arg(&res).arg(&script).status().is_ok_and(|s| s.success());
     if built {

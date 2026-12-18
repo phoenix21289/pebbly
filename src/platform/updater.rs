@@ -109,9 +109,9 @@ impl Updater {
     }
 }
 
-/// `%LOCALAPPDATA%\Pebbly\update.json`.
+/// `%LOCALAPPDATA%\Pebbly\update-plus.json`.
 fn state_path() -> PathBuf {
-    log_path().with_file_name("update.json")
+    log_path().with_file_name("update-plus.json")
 }
 
 /// What the last check found (the settings window and the tray read it).
@@ -123,7 +123,7 @@ fn unix_now() -> i64 {
     SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs() as i64).unwrap_or(0)
 }
 
-/// Writes update.json whole (the settings window reads it twice a second while it waits).
+/// Writes update-plus.json whole (the settings window reads it twice a second while it waits).
 fn write_state(state: &UpdateState) {
     let (path, tmp) = (state_path(), state_path().with_extension("json.tmp"));
     if std::fs::write(&tmp, serde_json::to_vec(state).unwrap_or_default()).is_ok() {
@@ -131,13 +131,13 @@ fn write_state(state: &UpdateState) {
     }
 }
 
-/// Keeps how the install asked for ended in update.json, for the settings window that asked.
+/// Keeps how the install asked for ended in update-plus.json, for the settings window that asked.
 fn record(outcome: Outcome) {
     let ended_ms = SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_millis() as i64);
     write_state(&UpdateState { ended_ms, outcome: Some(outcome), ..state().unwrap_or_default() });
 }
 
-/// Asks GitHub for the latest release and keeps the answer in update.json (the settings window's
+/// Asks GitHub for the latest release and keeps the answer in update-plus.json (the settings window's
 /// "Denetle" asks too).
 pub fn check() -> Option<(Release, UpdateState)> {
     let (status, body) = get_bytes(&latest_url(REPO), &[("Accept", "application/vnd.github+json")])

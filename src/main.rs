@@ -145,7 +145,7 @@ fn claude_hooks_command(what: Option<&str>) {
 fn message_box(text: &str) {
     use windows::Win32::UI::WindowsAndMessaging::{MessageBoxW, MB_ICONINFORMATION, MB_OK};
     unsafe {
-        MessageBoxW(None, &windows::core::HSTRING::from(text), w!("Pebbly"), MB_OK | MB_ICONINFORMATION);
+        MessageBoxW(None, &windows::core::HSTRING::from(text), w!("Pebbly+"), MB_OK | MB_ICONINFORMATION);
     }
 }
 
@@ -256,7 +256,7 @@ fn main() {
     }
     if build.is_some_and(|b| !pebbly::platform::os::supported(b)) {
         pebbly::i18n::set_language(pebbly::i18n::chosen(pebbly::settings::load().language));
-        return message_box(tr("Pebbly, Windows 10 sürüm 1809 veya sonrasını gerektirir."));
+        return message_box(tr("Pebbly+, Windows 10 sürüm 1809 veya sonrasını gerektirir."));
     }
     // The app was moved: Claude's hooks still point at the old exe, which is gone.
     if let Ok(exe) = std::env::current_exe().map(|p| p.to_string_lossy().into_owned()) {
@@ -267,7 +267,7 @@ fn main() {
     }
     if let Err(e) = run() {
         log(&format!("fatal: {e:?}"));
-        message_box(&trf("Pebbly açılamadı: {}\nAyrıntılar: {}", &[&e, &log_path().display()]));
+        message_box(&trf("Pebbly+ açılamadı: {}\nAyrıntılar: {}", &[&e, &log_path().display()]));
     }
     // An update quit the loop: start the new Pebbly (it waits for this one's mutex).
     pebbly::platform::updater::restart_after_update();

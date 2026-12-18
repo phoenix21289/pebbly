@@ -2,21 +2,21 @@
 
 <img src="assets/readme/mark.png" width="88" alt="">
 
-# Pebbly 0.6.2 · Battery and brightness
+# Pebbly+ v1.0.0
 
-An unofficial fork of [nixesty/pebbly](https://github.com/nixesty/pebbly). This version adds a brightness indicator, charging and discharging notifications, and a battery dashboard below Screen time in Now Brief.
+Pebbly+ is an independent fork of [Pebbly by nixesty](https://github.com/nixesty/pebbly), maintained by [phoenix21289](https://github.com/phoenix21289). It adds a brightness indicator, notifications when you plug in or unplug, and a battery dashboard below Screen time in Now Brief.
 
 Set **Full**, **Low**, and **Critical** in **Settings → System → Battery thresholds**. These settings control alerts only. [Feature guide and build instructions](BRIGHTNESS.md)
 
 **Live activities in the taskbar.**<br>
 A small pill for Windows 11 and 10, inspired by Samsung One UI's Now Bar.
 
-[![Fork version](https://img.shields.io/badge/fork-0.6.2-F4A301?style=flat-square)](BRIGHTNESS.md)
+[![Fork version](https://img.shields.io/badge/fork-1.0.0-F4A301?style=flat-square)](BRIGHTNESS.md)
 [![Windows 11 and 10](https://img.shields.io/badge/Windows-11%20%C2%B7%2010-4A4540?style=flat-square&labelColor=201E1C)](#known-limits)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-4A4540?style=flat-square&labelColor=201E1C)](LICENSE)
 
-**[Original project releases](https://github.com/nixesty/pebbly/releases/latest)** &nbsp;·&nbsp;
-[pebbly.bar](https://pebbly.bar) &nbsp;·&nbsp;
+**[Download Pebbly+ for Windows](https://github.com/phoenix21289/pebbly/releases/latest/download/pebbly-setup.exe)** &nbsp;·&nbsp;
+[Release notes](https://github.com/phoenix21289/pebbly/releases/latest) &nbsp;·&nbsp;
 [Türkçe](README.md)
 
 <br>
@@ -104,14 +104,14 @@ language is in General → Language (Windows' language by default).
 
 <img src="assets/readme/en/setup.png" width="440" align="right" alt="The setup window">
 
-1. To build this fork, follow the [Windows build instructions](BRIGHTNESS.md#build-on-windows). The [upstream releases](https://github.com/nixesty/pebbly/releases/latest) contain the original project.
+1. Download [pebbly-setup.exe](https://github.com/phoenix21289/pebbly/releases/latest/download/pebbly-setup.exe). The installer is unsigned. Close the app and its settings window before upgrading.
 2. Run it. It needs no admin rights and installs to `%LOCALAPPDATA%\Programs\Pebbly` (**Change**
    picks another folder).
 3. The options: **Start with Windows**, **Connect to Claude Code** (shown when Claude Code is on
    the PC), **Turn on app notifications** (off by default), **Desktop shortcut**, **Open settings
    when done**.
 
-A Start menu shortcut is always added. Running the setup again updates or repairs Pebbly. Pebbly
+A Start menu shortcut is always added. Running the setup again updates or repairs Pebbly+. Pebbly+
 is uninstalled from Windows' Settings → Apps; the shortcuts, start with Windows and the Claude Code
 hooks go too, and deleting the settings is up to you.
 
@@ -121,12 +121,7 @@ Silent install: `pebbly-setup.exe --quiet` (it leaves the app notifications sett
 Silent uninstall: `"%LOCALAPPDATA%\Programs\Pebbly\pebbly-setup.exe" --uninstall --quiet`.
 
 > [!NOTE]
-> **Coming from Now Bar:** Pebbly used to be called Now Bar. Now Bar 0.5.0 or older moves to Pebbly
-> with the **Update** row in About or with `pebbly-setup.exe`. The settings, log and caches (the
-> `%APPDATA%\NowBar` and `%LOCALAPPDATA%\NowBar` folders become `Pebbly`), start with Windows,
-> the Claude Code connection and the shortcuts stay as they were; `%LOCALAPPDATA%\Programs\NowBar`
-> moves to a `Pebbly` folder beside it. If your own scripts call `nowbar.exe push`, make it
-> `pebbly.exe push`.
+> **Upgrading from Pebbly 0.6.2 or the original project?** Install Pebbly+ manually once. It replaces the existing installation and reuses its settings and history. Future updates come from this fork.
 
 ## Usage
 
@@ -145,7 +140,7 @@ terminal, then `/login`).
 
 ## Apps and scripts
 
-**From a script:** another program or a script can show an activity on the pill. When Pebbly
+**From a script:** another program or a script can show an activity on the pill. When Pebbly+
 isn't running, the command quits without doing anything (its exit code is always 0, no output):
 
 ```
@@ -162,7 +157,7 @@ single HTTP request, with their own icon, colour and up to two buttons. The API 
 this PC (`127.0.0.1:20034`) and stays off until you turn it on (**Turn on app notifications** in
 the setup, or Settings → System → App notifications). The first time an app sends a request, the
 pill asks ("Wants to show notifications"); your answer is remembered. The apps you allow, and what
-they show, are your responsibility; Pebbly only shows it. For developers: [DOCS.md](DOCS.md).
+they show, are your responsibility; Pebbly+ only shows it. For developers: [DOCS.md](DOCS.md).
 
 ```
 curl -H "Content-Type: application/json" -d "{\"app\":\"Backup\",\"title\":\"Backup done\"}" http://127.0.0.1:20034/v1/notify
@@ -185,17 +180,17 @@ addresses and searches it shows in full; for a file, it shows the full path whil
 itself stays in Claude's window. Multi-line commands, questions and plan approval are answered in
 Claude's window. Both stay open; whichever answers first counts. The card waits 60 seconds
 (Settings → System → Live activities). It works in the desktop app's Code tab, the CLI and VS Code;
-if Pebbly moves to another folder, the hooks follow it the next time it starts.
+if Pebbly+ moves to another folder, the hooks follow it the next time it starts.
 
 ## Updates
 
-A minute after it starts, and then once a day, Pebbly asks GitHub for the latest release
+A minute after it starts, and then once a day, Pebbly+ checks [this fork](https://github.com/phoenix21289/pebbly/releases) for the latest release
 (`api.github.com`; nothing is sent but the request). **Check** in Settings → About asks without
 waiting. When there's a newer one, **Update: x.y.z** shows in the tray menu and the About row turns
 into **Update**. A click downloads the two exes, checks them against `SHA256SUMS.txt`, puts them in
-place of the old ones and restarts Pebbly; an open settings window reopens in place with the new
+place of the old ones and restarts Pebbly+; an open settings window reopens in place with the new
 version too. The About row says what is happening and, if it fails, why; if a step fails, the old
-exes stay. If Pebbly is installed in a folder it can't write to (such as Program Files), the
+exes stay. If Pebbly+ is installed in a folder it can't write to (such as Program Files), the
 release page opens instead. Settings → About → Check for updates turns the daily check off.
 
 ## Files
@@ -210,7 +205,7 @@ release page opens instead. Settings → About → Check for updates turns the d
 
 ## Privacy and network
 
-Where Pebbly connects; none of them needs an API key:
+Where Pebbly+ connects; none of them needs an API key:
 
 | What | Where | What goes there |
 |---|---|---|
@@ -223,10 +218,10 @@ Where Pebbly connects; none of them needs an API key:
 
 What stays on this PC: the week's music is counted here; **Copy text** uses Windows' own text
 recognition; **Share** only opens Windows' share window. While the paired Buds aren't connected to
-this PC, Pebbly listens to nearby Bluetooth LE adverts to see the case open (it only listens and
+this PC, Pebbly+ listens to nearby Bluetooth LE adverts to see the case open (it only listens and
 sends nothing); Settings → Galaxy Buds → **Offer to connect when the case opens** turns this off.
 
-With **app notifications** on, Pebbly listens only on `127.0.0.1:20034` and `[::1]`, which only
+With **app notifications** on, Pebbly+ listens only on `127.0.0.1:20034` and `[::1]`, which only
 this PC can reach (if the port is taken, it writes the one Windows gives to
 `%LOCALAPPDATA%\Pebbly\api.json`); with them off, no port is opened. Requests from web pages, the
 network and other Windows users on this PC are refused. ShareX's screenshot folder and Windows'
@@ -240,7 +235,7 @@ permission requests show in the taskbar; keep that in mind while sharing your sc
   a simulation so far.
 - **Galaxy Buds:** tried with Buds2; Buds2 Pro, Buds FE, Buds Core, Buds3, Buds3 FE and Buds4 use
   the same protocol, and Buds Pro is recognised too. The first Galaxy Buds, Buds+ and Buds Live
-  aren't supported. While GalaxyBudsClient or Samsung's Galaxy Buds app uses the connection, Pebbly
+  aren't supported. While GalaxyBudsClient or Samsung's Galaxy Buds app uses the connection, Pebbly+
   can't read the earbuds.
 - Paused media leaves the pill after 10 minutes (Settings → Media → Stay when paused).
 - The settings window shows a sample of each activity's pill, not live data.
@@ -271,7 +266,7 @@ seconds. `cargo lint` runs clippy inside the build. A plain `cargo build` or `ca
 second full copy of the dependencies (tens of GB).
 
 The output goes to `target\quick\`; clone the project to a short path (MSVC's path limit is 260
-characters). `pebbly.exe` and `pebbly-settings.exe` must sit **in the same folder**: Pebbly looks for
+characters). `pebbly.exe` and `pebbly-settings.exe` must sit **in the same folder**: Pebbly+ looks for
 the settings window next to itself. Copy both to `bin\` and run them from there; with start with
 Windows on, the startup entry follows the copy that ran last.
 
@@ -300,24 +295,20 @@ adds the missing strings to that file, empty; `cargo t` fails until each one has
 - `tools\*.ps1`: flicker, idle use, Explorer restarts and other measurements.
   `assets\make_icon.py` redraws the icon.
 
-**Publishing a release:** raise `version` in `Cargo.toml` and run `tools\make-setup.ps1`. It builds
+**Publishing a release:** bump the versions in `Cargo.toml`, `setup/Cargo.toml`, `pebbly.manifest` and `Build-Pebbly.cmd` and run `tools\make-setup.ps1`. It builds
 the release from scratch with the C runtime linked statically (no Visual C++ Redistributable
 needed) into `dist\`, and deletes its build folder at the end (`-Keep` keeps it, `-Jobs` sets how
 many jobs run at once; with the default 2 it takes about half an hour). Then:
 
 ```
-gh release create vX.Y.Z dist\pebbly-setup.exe dist\pebbly.exe dist\pebbly-settings.exe dist\nowbar.exe dist\nowbar-settings.exe dist\SHA256SUMS.txt
+gh release create --repo phoenix21289/pebbly vX.Y.Z dist\pebbly-setup.exe dist\pebbly.exe dist\pebbly-settings.exe dist\SHA256SUMS.txt
 ```
-
-`nowbar.exe` (the setup itself) and `nowbar-settings.exe` are for Now Bar 0.2–0.5's updater,
-which downloads only these names and starts `nowbar.exe`; the setup then moves that copy to
-Pebbly. Every release needs them.
 
 </details>
 
 ## License
 
-Pebbly is licensed under the [GNU General Public License version 3](LICENSE) (GPL-3.0): you may
+Pebbly+ and the original Pebbly are licensed under the [GNU General Public License version 3](LICENSE) (GPL-3.0): you may
 use, change and share the code; if you share a changed version, you have to publish its source
 under the same license. Copyright © 2026 nixesty.
 

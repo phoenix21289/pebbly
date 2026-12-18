@@ -220,7 +220,7 @@ pub fn quit_pebbly(timeout: Duration) -> Result<(), String> {
         // Gone already, or not ours to wait on: give it the time and look again.
         std::thread::sleep(Duration::from_millis(500));
         return match unsafe { FindWindowW(w!("PebblyMain"), None) } {
-            Ok(_) => Err(tr("Pebbly kapanmadı; görev çubuğundan kapatıp tekrar dene.").into()),
+            Ok(_) => Err(tr("Pebbly+ kapanmadı; görev çubuğundan kapatıp tekrar dene.").into()),
             Err(_) => Ok(()),
         };
     };
@@ -231,7 +231,7 @@ pub fn quit_pebbly(timeout: Duration) -> Result<(), String> {
     if waited == WAIT_OBJECT_0 {
         Ok(())
     } else {
-        Err(tr("Pebbly kapanmadı; görev çubuğundan kapatıp tekrar dene.").into())
+        Err(tr("Pebbly+ kapanmadı; görev çubuğundan kapatıp tekrar dene.").into())
     }
 }
 
@@ -277,7 +277,7 @@ pub fn pick_folder(owner: Option<HWND>) -> Option<PathBuf> {
     unsafe {
         let dialog: IFileOpenDialog = CoCreateInstance(&FileOpenDialog, None, CLSCTX_INPROC_SERVER).ok()?;
         dialog.SetOptions(dialog.GetOptions().ok()? | FOS_PICKFOLDERS).ok()?;
-        dialog.SetTitle(w!("Pebbly nereye kurulsun?")).ok()?;
+        dialog.SetTitle(w!("Pebbly+ nereye kurulsun?")).ok()?;
         dialog.Show(owner).ok()?;
         let item = dialog.GetResult().ok()?;
         let name = item.GetDisplayName(SIGDN_FILESYSPATH).ok()?;

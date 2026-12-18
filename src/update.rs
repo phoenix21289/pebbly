@@ -9,7 +9,7 @@ use serde_json::Value;
 
 /// "owner/name" of the repository whose releases are the updates (asked without a token: it
 /// answers once the repository is public); empty: none asked.
-pub const REPO: &str = "nixesty/pebbly";
+pub const REPO: &str = "phoenix21289/pebbly";
 
 /// The files a release must carry: the two exes and their checksums.
 pub const ASSETS: [&str; 3] = ["pebbly.exe", "pebbly-settings.exe", "SHA256SUMS.txt"];
@@ -62,7 +62,7 @@ pub fn is_newer(r: &Release, current: &str) -> bool {
     parse_version(current).is_some_and(|now| r.version > now)
 }
 
-/// Whether the version `latest` ("0.3.0", as update.json keeps it) is newer than `current`.
+/// Whether the version `latest` ("0.3.0", as update-plus.json keeps it) is newer than `current`.
 pub fn newer(latest: &str, current: &str) -> bool {
     matches!((parse_version(latest), parse_version(current)), (Some(l), Some(c)) if l > c)
 }
@@ -79,7 +79,7 @@ pub fn update_line(state: Option<&UpdateState>, current: &str) -> (String, bool)
 /// What the Hakkında row is doing.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Asking {
-    /// Nothing: the row says what update.json says.
+    /// Nothing: the row says what update-plus.json says.
     #[default]
     Idle,
     /// Its own ask to GitHub.
@@ -116,8 +116,8 @@ pub fn about_row(state: Option<&UpdateState>, current: &str, asking: Asking) -> 
                 Outcome::Checksum => trf("{} doğrulanamadı", &[&latest]),
                 Outcome::Swap => trf("{} kurulamadı", &[&latest]),
                 Outcome::Reverted => trf("{} açılamadı · eski sürüm geri kondu", &[&latest]),
-                Outcome::NotRunning => tr("Pebbly çalışmıyor").to_string(),
-                Outcome::Silent => tr("Pebbly yanıt vermedi").to_string(),
+                Outcome::NotRunning => tr("Pebbly+ çalışmıyor").to_string(),
+                Outcome::Silent => tr("Pebbly+ yanıt vermedi").to_string(),
                 _ => tr("GitHub'a ulaşılamadı").to_string(),
             };
             (line, true)
@@ -135,7 +135,7 @@ pub const SILENT_AFTER_MS: i64 = 5 * 60 * 1000;
 /// meanwhile, and the window says so instead).
 pub const RESTART_AFTER_MS: i64 = 3000;
 
-/// The row's next state by update.json at `now` (unix ms), in a window opened at `opened`: an
+/// The row's next state by update-plus.json at `now` (unix ms), in a window opened at `opened`: an
 /// install it asked for ends when Pebbly writes how it went (only what ended after the ask
 /// is that install's), and one installed since the window opened (from the tray too) shows.
 pub fn follow(asking: Asking, state: Option<&UpdateState>, opened: i64, now: i64) -> Asking {
@@ -179,7 +179,7 @@ pub fn rollback(done: &[(PathBuf, PathBuf)]) -> Vec<(PathBuf, PathBuf)> {
     done.iter().rev().map(|(from, to)| (to.clone(), from.clone())).collect()
 }
 
-/// How an update asked for went. Pebbly keeps the last one in update.json for the settings
+/// How an update asked for went. Pebbly keeps the last one in update-plus.json for the settings
 /// window, which adds the two only it can tell.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -204,7 +204,7 @@ pub enum Outcome {
     Silent,
 }
 
-/// `%LOCALAPPDATA%\Pebbly\update.json`: what the last check found, for the settings window.
+/// `%LOCALAPPDATA%\Pebbly\update-plus.json`: what the last check found, for the settings window.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct UpdateState {
     /// The latest release's version ("0.3.0").
@@ -222,6 +222,14 @@ pub struct UpdateState {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn plus_updates_follow_the_fork() {
+        assert_eq!(latest_url(REPO), "https://api.github.com/repos/phoenix21289/pebbly/releases/latest");
+        assert!(newer("v1.0.0", "0.6.2"));
+        assert!(newer("v1.0.1", "1.0.0"));
+        assert!(!newer("v0.6.2", "1.0.0"));
+    }
 
     #[test]
     fn versions_compare_as_numbers() {
@@ -301,8 +309,8 @@ mod tests {
         assert_eq!(row(Some(&newer), Asking::Ended(Outcome::Checksum)), row_of("0.4.2 doğrulanamadı", true, true));
         assert_eq!(row(Some(&newer), Asking::Ended(Outcome::Swap)), row_of("0.4.2 kurulamadı", true, true));
         assert_eq!(row(Some(&newer), Asking::Ended(Outcome::Reverted)), row_of("0.4.2 açılamadı · eski sürüm geri kondu", true, true));
-        assert_eq!(row(Some(&newer), Asking::Ended(Outcome::NotRunning)), row_of("Pebbly çalışmıyor", true, true));
-        assert_eq!(row(Some(&newer), Asking::Ended(Outcome::Silent)), row_of("Pebbly yanıt vermedi", true, true));
+        assert_eq!(row(Some(&newer), Asking::Ended(Outcome::NotRunning)), row_of("Pebbly+ çalışmıyor", true, true));
+        assert_eq!(row(Some(&newer), Asking::Ended(Outcome::Silent)), row_of("Pebbly+ yanıt vermedi", true, true));
         crate::i18n::in_language(crate::i18n::Language::English, || {
             assert_eq!(row(Some(&newer), Asking::Installing(5)).line, "Downloading 0.4.2…");
             assert_eq!(row(None, Asking::Ended(Outcome::Unreachable)).line, "Couldn't reach GitHub");

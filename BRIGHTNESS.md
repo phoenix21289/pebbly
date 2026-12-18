@@ -1,6 +1,6 @@
-# Pebbly 0.6.2 · Battery and brightness
+# Pebbly+ v1.0.0 · Battery and brightness
 
-Unofficial Windows x64 build based on [nixesty/pebbly](https://github.com/nixesty/pebbly).
+An independent Windows x64 fork maintained by [phoenix21289](https://github.com/phoenix21289), based on [nixesty/pebbly](https://github.com/nixesty/pebbly).
 
 ## Build on Windows
 
@@ -9,7 +9,7 @@ Unofficial Windows x64 build based on [nixesty/pebbly](https://github.com/nixest
 3. Run `Build-Pebbly.cmd` in the project root. The first build needs internet access for dependencies.
 4. Exit Pebbly and its settings window, then run `target\quick\pebbly-setup.exe` to install or upgrade.
 
-The installer is unsigned. The built-in updater checks upstream releases and may replace the fork's features if you install an upstream update.
+The installer is unsigned. Install this version manually over Pebbly 0.6.2 to switch to the Pebbly+ update channel. It uses the same installation and data folders. Future updates are checked against [this fork’s releases](https://github.com/phoenix21289/pebbly/releases).
 
 ## Adjust your battery alerts
 Open Settings → System → Battery thresholds in the right pane. Drag each slider or point at the slider and use the mouse wheel for one percentage point at a time. Settings save automatically.
@@ -22,9 +22,9 @@ Critical must stay below Low, and Low below Full. To move Low beyond the current
 
 In Battery, choose whether to show popups when connecting or disconnecting power, reaching the target, and crossing warning levels. Battery display controls the Now Brief row and the optional persistent entry in the pill stack. The Settings previews use example levels of 80% and 62%.
 
-Click the taskbar clock to open Now Brief. Click Battery below Screen time, or click a battery pill while it is visible. Each notification stays in front for four seconds. The dashboard shows your selected levels and the last 24 hours of local samples. Green bars indicate external power, blue indicates battery power, amber indicates Low, and red indicates Critical. Dots mark missing hours. The chart fills in while Pebbly runs.
+Click the taskbar clock to open Now Brief. Click Battery below Screen time, or click a battery pill while it is visible. Each notification stays in front for four seconds. The dashboard shows your selected levels and the last 24 hours of local samples. Green bars indicate external power, blue indicates battery power, amber indicates Low, and red indicates Critical. Dots mark missing hours. The chart fills in while Pebbly+ runs.
 
-Battery history uses %LOCALAPPDATA%\Pebbly\battery.json and contains only timestamps, charge percentages and power source. Session statistics restart when the power source changes or Pebbly starts. Screen time uses Digital Wellbeing when enabled. Average drain requires at least ten minutes and a drop in charge. Time to target is estimated after observing charging for five minutes with a rise in charge. Remaining time, health and cycle count depend on driver support. The battery row hides when no valid battery reading is available.
+Battery history uses %LOCALAPPDATA%\Pebbly\battery.json and contains only timestamps, charge percentages and power source. Session statistics restart when the power source changes or Pebbly+ starts. Screen time uses Digital Wellbeing when enabled. Average drain requires at least ten minutes and a drop in charge. Time to target is estimated after observing charging for five minutes with a rise in charge. Remaining time, health and cycle count depend on driver support. The battery row hides when no valid battery reading is available.
 
 ## Brightness
 
@@ -32,4 +32,4 @@ Settings → System → Brightness enables a separate brightness indicator for d
 
 ## Source and credits
 
-Based on nixesty/pebbly 0.6.0, commit 8268e468188ecd08da68eb5655cdef45ca8f660b. Modified 18 December 2026 to add brightness and battery features. This repository contains the corresponding Rust and Slint code, the original GPL-3.0 license and third-party notices. See [README.en.md](README.en.md) for upstream details and exceptions.
+Based on nixesty/pebbly 0.6.0, commit 8268e468188ecd08da68eb5655cdef45ca8f660b. Modified 18 December 2026 to add brightness and battery features, the Pebbly+ name and independent updates. This repository contains the corresponding Rust and Slint code, the original GPL-3.0 license and third-party notices. See [README.en.md](README.en.md) for upstream details and exceptions.

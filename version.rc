@@ -1,0 +1,23 @@
+1 VERSIONINFO
+FILEVERSION PEBBLY_NUMERIC
+PRODUCTVERSION PEBBLY_NUMERIC
+FILEOS 0x40004L
+FILETYPE 0x1L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "phoenix21289\0"
+            VALUE "FileDescription", PEBBLY_DESCRIPTION
+            VALUE "FileVersion", PEBBLY_VERSION_STRING
+            VALUE "ProductName", "Pebbly+\0"
+            VALUE "ProductVersion", PEBBLY_VERSION_STRING
+            VALUE "LegalCopyright", "Original Pebbly (c) 2026 nixesty. Pebbly+ fork by phoenix21289.\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

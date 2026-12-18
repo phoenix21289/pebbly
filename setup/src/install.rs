@@ -36,11 +36,11 @@ pub fn run(places: &Places, opts: &Options, payload: &[u8], version: &str, progr
     std::fs::create_dir_all(&dir).map_err(|_| NOT_WRITABLE.to_string())?;
 
     if !places.sandbox {
-        progress(tr("Pebbly kapatılıyor"), 0.15);
+        progress(tr("Pebbly+ kapatılıyor"), 0.15);
         quit_pebbly(Duration::from_secs(10))?;
         // Now Bar, the name before: it quits the same way (its own setup's way).
         if !pebbly::legacy::quit_running(Duration::from_secs(10)) {
-            return Err(tr("Pebbly kapanmadı; görev çubuğundan kapatıp tekrar dene.").into());
+            return Err(tr("Pebbly+ kapanmadı; görev çubuğundan kapatıp tekrar dene.").into());
         }
         let mut windows = vec![dir.join("pebbly-settings.exe")];
         if let Some(old) = &places.legacy_dir {
@@ -77,20 +77,25 @@ pub fn run(places: &Places, opts: &Options, payload: &[u8], version: &str, progr
     let exe = dir.join(EXE);
     if !places.portable {
         progress(tr("Kaydediliyor"), 0.6);
+        let upgrading = places.installed().is_some();
         let date = today();
         write_values(&places.uninstall_key, &uninstall_values(&dir, version, folder_kb(&dir), &date))?;
 
         progress(tr("Kısayollar"), 0.7);
-        if let Err(e) = shortcut(&places.start_menu.join("Pebbly.lnk"), &exe) {
-            notes.push(e);
-        }
-        let on_desktop = places.desktop.join("Pebbly.lnk");
-        if opts.desktop {
-            if let Err(e) = shortcut(&on_desktop, &exe) {
-                notes.push(e);
+        // Keep the previous link usable if the new one cannot be created.
+        for (folder, enabled) in [(&places.start_menu, true), (&places.desktop, opts.desktop)] {
+            let link = folder.join(crate::plan::SHORTCUT);
+            if enabled {
+                if let Err(e) = shortcut(&link, &exe) {
+                    notes.push(e);
+                    continue;
+                }
+            } else {
+                let _ = std::fs::remove_file(link);
             }
-        } else {
-            let _ = std::fs::remove_file(&on_desktop);
+            if upgrading {
+                let _ = std::fs::remove_file(folder.join(crate::plan::PREVIOUS_SHORTCUT));
+            }
         }
     }
 
@@ -116,9 +121,9 @@ pub fn run(places: &Places, opts: &Options, payload: &[u8], version: &str, progr
     retire_now_bar(places);
 
     if opts.launch {
-        progress(tr("Pebbly başlatılıyor"), 0.94);
+        progress(tr("Pebbly+ başlatılıyor"), 0.94);
         if !start_and_watch(&exe, &[], Duration::from_secs(2)) {
-            return Err(tr("Pebbly açılmadı. Yeniden başlatıp tekrar dene.").into());
+            return Err(tr("Pebbly+ açılmadı. Yeniden başlatıp tekrar dene.").into());
         }
     }
     for e in crate::plan::EXES {
@@ -190,7 +195,7 @@ fn place(dir: &Path, staged: &Path) -> Result<Vec<(PathBuf, PathBuf)>, String> {
         let moved = std::fs::rename(&from, &to).or_else(|_| std::fs::copy(&from, &to).map(|_| ()));
         if moved.is_err() {
             undo(&done);
-            return Err(tr("Pebbly'nin dosyaları değiştirilemedi; Pebbly'yi kapatıp tekrar dene.").into());
+            return Err(tr("Pebbly+'nin dosyaları değiştirilemedi; Pebbly+'yi kapatıp tekrar dene.").into());
         }
         done.push((from, to));
     }
