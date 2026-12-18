@@ -52,7 +52,7 @@ fn main() {
         return;
     }
     // The language Pebbly's settings pick (Now Bar's before it moves; a first install has none:
-    // Windows' own).
+    // English).
     let settings = pebbly::settings::settings_path();
     let settings = match (settings.exists(), settings.parent().and_then(Path::parent)) {
         (false, Some(roaming)) => roaming.join(pebbly::legacy::NAME).join("settings.json"),
@@ -238,7 +238,8 @@ fn window(places: Places, uninstalling: bool, launch: bool) -> Result<(), slint:
     let ui = SetupWindow::new()?;
     // Windows 10 has no Segoe Fluent Icons: the glyphs would be boxes.
     pebbly::set_slint_faces!(ui.global::<Theme>());
-    let _ = slint::select_bundled_translation(if pebbly::i18n::lang() == pebbly::i18n::Language::English { "en" } else { "" });
+    ui.global::<Theme>().set_rtl(pebbly::i18n::lang() == pebbly::i18n::Language::Arabic);
+    let _ = slint::select_bundled_translation(pebbly::i18n::lang().bundle());
     let (position, scale) = centre_at_mouse();
     stage::fill(&ui, scale);
     describe(&ui, &places, uninstalling);

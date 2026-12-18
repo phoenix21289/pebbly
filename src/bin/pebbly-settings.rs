@@ -409,7 +409,7 @@ fn show_buds(st: &Store, b: &Bridge) {
 }
 
 /// The Dil choice's order.
-const LANGUAGES: [LanguagePick; 3] = [LanguagePick::Auto, LanguagePick::Turkish, LanguagePick::English];
+const LANGUAGES: [LanguagePick; 4] = [LanguagePick::English, LanguagePick::Arabic, LanguagePick::Turkish, LanguagePick::Auto];
 
 /// The Saat biçimi choice's order.
 const CLOCKS: [ClockPick; 3] = [ClockPick::Auto, ClockPick::H24, ClockPick::H12];
@@ -422,11 +422,13 @@ const ANCHORS: [PillAnchor; 4] = [PillAnchor::Auto, PillAnchor::Left, PillAnchor
 fn speak(p: LanguagePick) {
     let l = i18n::chosen(p);
     i18n::set_language(l);
-    let _ = slint::select_bundled_translation(if l == Language::English { "en" } else { "" });
+    let _ = slint::select_bundled_translation(l.bundle());
 }
 
 /// Puts every setting into the window.
 fn fill(ui: &SettingsWindow, s: &Settings, live_apps: &[String]) {
+    speak(s.language);
+    ui.global::<Theme>().set_rtl(i18n::lang() == Language::Arabic);
     let st = ui.global::<Store>();
     st.set_enabled(s.enabled);
     st.set_pill_size(index_of(&[PillSize::Compact, PillSize::Standard, PillSize::Large], &s.pill_size, 1));
@@ -587,7 +589,7 @@ fn read(ui: &SettingsWindow, base: &Settings) -> Settings {
         autostart: st.get_autostart(),
         hotkey_picker: pick(&HOTKEYS, st.get_hotkey(), Hotkey::WinAltN),
         hotkey_question: pick(&QUESTION_HOTKEYS, st.get_question_hotkey(), QuestionHotkey::WinAltC),
-        language: pick(&LANGUAGES, st.get_language(), LanguagePick::Auto),
+        language: pick(&LANGUAGES, st.get_language(), LanguagePick::default()),
         clock: pick(&CLOCKS, st.get_clock(), ClockPick::Auto),
         tray_left_click: if st.get_tray_click() == 1 { TrayClick::Settings } else { TrayClick::Picker },
         card_close_on_leave: st.get_close_on_leave(),
@@ -889,7 +891,9 @@ fn main() -> Result<(), slint::PlatformError> {
                 let _ = std::fs::write(page_request_path(), page.to_string());
             }
             // Its title is in its own language.
-            if let Ok(hwnd) = FindWindowW(None, TITLE).or_else(|_| FindWindowW(None, w!("Pebbly+ Settings"))) {
+            if let Ok(hwnd) = FindWindowW(None, TITLE)
+                .or_else(|_| FindWindowW(None, w!("Pebbly+ Settings")))
+                .or_else(|_| FindWindowW(None, w!("إعدادات Pebbly+"))) {
                 let _ = ShowWindow(hwnd, SW_RESTORE);
                 let _ = SetForegroundWindow(hwnd);
             }
@@ -903,7 +907,6 @@ fn main() -> Result<(), slint::PlatformError> {
     // Windows 10 has no Segoe Fluent Icons: every glyph was a box.
     pebbly::set_slint_faces!(ui.global::<Theme>());
     let loaded = settings::load();
-    speak(loaded.language);
     let bridge = Rc::new(RefCell::new(Bridge { settings: loaded.clone(), saved: loaded, hits: Vec::new(), search_gen: 0, city_gen: 0, removed: None, playing: None, buds: None }));
     BRIDGE.with(|b| *b.borrow_mut() = Some(bridge.clone()));
     let live_apps = live_media_apps();
@@ -1261,12 +1264,15 @@ fn main() -> Result<(), slint::PlatformError> {
             let (ui_weak, bridge, schedule_save) = (ui_weak.clone(), bridge.clone(), schedule_save.clone());
             move |i| {
                 let p = LANGUAGES.get(i.max(0) as usize).copied().unwrap_or_default();
-                speak(p);
-                // The lists the Rust side words, in the new language.
                 if let Some(ui) = ui_weak.upgrade() {
-                    let st = ui.global::<Store>();
-                    show_buds(&st, &bridge.borrow());
-                    show_located(&st);
+                    // Read pending edits and silent sound labels in the old language first.
+                    let b = bridge.borrow();
+                    let mut next = read(&ui, &b.settings);
+                    next.language = p;
+                    fill(&ui, &next, &live_media_apps());
+                    show_buds(&ui.global::<Store>(), &b);
+                    refresh_teams(&ui, &b);
+                    read_libraries(&ui);
                 }
                 schedule_save();
             }
@@ -1653,6 +1659,27 @@ fn refresh_teams(ui: &SettingsWindow, b: &Bridge) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn language_menu_round_trips_and_keeps_silent_alerts() {
+        let ui = SettingsWindow::new().expect("create off-screen settings window");
+        let mut original = Settings::default();
+        original.timer_sound = "none".into();
+        original.match_goal_sound = "none".into();
+        original.settings_page = 1;
+        let st = ui.global::<Store>();
+        for i in [0, 1, 0, 2, 1, 0] {
+            original.language = LANGUAGES[i];
+            fill(&ui, &original, &[]);
+            assert_eq!(st.get_language(), i as i32);
+            assert_eq!(ui.global::<Theme>().get_rtl(), i == 1);
+            let restored = read(&ui, &original);
+            assert_eq!(restored.language, original.language);
+            assert_eq!(restored.timer_sound, "none");
+            assert_eq!(restored.match_goal_sound, "none");
+            assert_eq!(restored.settings_page, 1);
+        }
+    }
 
     #[test]
     fn a_list_edit_is_saved_over_the_file() {

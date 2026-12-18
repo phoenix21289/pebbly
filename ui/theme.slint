@@ -3,6 +3,7 @@
 // state; colour otherwise comes from content (pills, crests, app badges).
 
 export global Theme {
+    in-out property <bool> rtl: false;
     in-out property <bool> dark: true;
     /// The window ground, lit from below the preview panel.
     out property <color> ground: dark ? #161618 : #EDEDEF;

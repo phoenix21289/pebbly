@@ -417,12 +417,23 @@ impl Ink<'_> {
             let weight = st.weight.dwrite();
             let style = DWRITE_FONT_STYLE_NORMAL;
             let stretch = DWRITE_FONT_STRETCH_NORMAL;
-            let locale = &HSTRING::from("tr-TR");
+            let arabic = s.chars().any(|c| matches!(c, '\u{0600}'..='\u{06ff}' | '\u{0750}'..='\u{077f}'));
+            let locale = &HSTRING::from(if arabic { "ar-IQ" } else if crate::i18n::lang() == crate::i18n::Language::Turkish { "tr-TR" } else { "en-US" });
             let fmt = match collection {
                 Some(c) => dw.CreateTextFormat(&family, c, weight, style, stretch, size, locale)?,
                 None => dw.CreateTextFormat(&family, None, weight, style, stretch, size, locale)?,
             };
-            fmt.SetTextAlignment(st.align)?;
+            // Keep the physical anchor of badges and measured runs when changing reading direction.
+            if arabic {
+                fmt.SetReadingDirection(DWRITE_READING_DIRECTION_RIGHT_TO_LEFT)?;
+                fmt.SetTextAlignment(match st.align {
+                    DWRITE_TEXT_ALIGNMENT_LEADING => DWRITE_TEXT_ALIGNMENT_TRAILING,
+                    DWRITE_TEXT_ALIGNMENT_TRAILING => DWRITE_TEXT_ALIGNMENT_LEADING,
+                    other => other,
+                })?;
+            } else {
+                fmt.SetTextAlignment(st.align)?;
+            }
             fmt.SetParagraphAlignment(st.valign)?;
             fmt.SetWordWrapping(if st.wrap { DWRITE_WORD_WRAPPING_WRAP } else { DWRITE_WORD_WRAPPING_NO_WRAP })?;
             if st.ellipsis {

@@ -42,7 +42,7 @@ pub const INDEX: &[Entry] = &[
     e(0, "speed", n_("Hareket"), n_("Animasyon hızı"), n_("Pilin büyüyüp küçülmesi, kartın açılması, içerik geçişleri"), "animasyon hız yavaş hızlı kapalı"),
     e(0, "marquee", n_("Hareket"), n_("Kayan başlık"), n_("Pile sığmayan şarkı adı"), "kayma marquee başlık"),
     e(0, "marquee-speed", n_("Hareket"), n_("Kayma hızı"), n_("Kayan başlığın hızı"), "kayma hız marquee"),
-    e(1, "language", n_("Dil"), n_("Arayüzün dili"), n_("Otomatik: Windows'unki; Türkçe ya da İngilizce"), "dil language english ingilizce türkçe turkish arayüz"),
+    e(1, "language", n_("Dil"), n_("Arayüzün dili"), n_("Varsayılan İngilizce; Arapça ve Türkçe de kullanılabilir"), "dil language english ingilizce türkçe turkish arayüz arabic arapça عربي العربية اللغة إنجليزي"),
     e(1, "clock", n_("Saat"), n_("Saat biçimi"), n_("Otomatik: Windows'unki; 24 ya da 12 saat"), "saat biçim 12 24 öö ös am pm clock format"),
     e(1, "autostart", n_("Başlangıç"), n_("Windows ile başlat"), n_("Oturum açınca Pebbly+ kendiliğinden çalışır"), "başlangıç açılış otomatik"),
     e(1, "hotkey", n_("Kısayol ve tepsi"), n_("Seçici kısayolu"), n_("Zamanlayıcı seçicisini açar"), "klavye tuş hotkey win alt"),
@@ -395,6 +395,9 @@ mod tests {
     #[test]
     fn search_speaks_the_interfaces_language() {
         use crate::i18n::{in_language, Language};
+        in_language(Language::Arabic, || {
+            assert!(search("العربية").iter().any(|h| h.row == "language" && h.title == "لغة الواجهة"));
+        });
         in_language(Language::English, || {
             let hits = search("opacity");
             assert!(hits.iter().any(|h| h.row == "pill-opacity" && h.title == "Background opacity"), "an English word finds the row");

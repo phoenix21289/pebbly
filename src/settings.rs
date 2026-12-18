@@ -158,7 +158,7 @@ pub struct Settings {
     pub enabled: bool,
     // Genel
     pub autostart: bool,
-    /// The interface's language (`Auto`: Windows' own, Turkish or English).
+    /// The interface's language (`Auto`: follow Windows when selected).
     pub language: crate::i18n::LanguagePick,
     /// Times of day on a 24- or 12-hour clock (`Auto`: Windows' own short time).
     pub clock: crate::i18n::ClockPick,
@@ -347,7 +347,7 @@ impl Default for Settings {
         Settings {
             enabled: true,
             autostart: true,
-            language: crate::i18n::LanguagePick::Auto,
+            language: crate::i18n::LanguagePick::default(),
             clock: crate::i18n::ClockPick::Auto,
             hotkey_picker: Hotkey::WinAltN,
             hotkey_question: QuestionHotkey::WinAltC,

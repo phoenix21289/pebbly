@@ -1,7 +1,7 @@
 // Embeds pebbly.manifest: Windows 10/11 support (needed for layered child windows) and
-// Per-Monitor v2 DPI awareness. Embeds the icon (assets/pebbly.ico). Builds the English table
-// `i18n::tr` searches from i18n/en/LC_MESSAGES/pebbly-ui.po. The settings window's Slint UI
-// compiles in its own crate (ui/), with the same .po bundled.
+// Per-Monitor v2 DPI awareness. Embeds the icon (assets/pebbly.ico). Builds the translation tables
+// `i18n::tr` searches from i18n/<locale>/LC_MESSAGES/pebbly-ui.po. The settings window's Slint UI
+// compiles in its own crate (ui/), with the same catalogs bundled.
 //
 // Both are copied into OUT_DIR and linked from there: checkouts that share a target dir (the
 // main one and its worktrees) share this script's output too, and a path into a checkout that
@@ -23,19 +23,20 @@ fn main() {
     println!("cargo:rustc-link-arg-bins=/MANIFEST:EMBED");
     println!("cargo:rustc-link-arg-bins=/MANIFESTINPUT:{}", manifest.display());
     embed_icon(&root.join("assets").join("pebbly.ico"), &out);
-    english_table(&root, &out);
+    translation_table(&root, &out, "en", "EN");
+    translation_table(&root, &out, "ar", "AR");
 }
 
-/// The English strings as a table sorted by their Turkish (OUT_DIR/en.rs, included by i18n).
-fn english_table(root: &Path, out: &Path) {
-    let po = root.join("i18n").join("en").join("LC_MESSAGES").join("pebbly-ui.po");
+/// Sorted by source key for binary searches.
+fn translation_table(root: &Path, out: &Path, locale: &str, symbol: &str) {
+    let po = root.join("i18n").join(locale).join("LC_MESSAGES").join("pebbly-ui.po");
     println!("cargo:rerun-if-changed={}", po.display());
-    let mut entries = parse_po(&std::fs::read_to_string(&po).unwrap_or_default());
+    let mut entries = parse_po(&std::fs::read_to_string(&po).expect("missing translation catalog"));
     entries.sort_by(|a, b| a.0.cmp(&b.0));
     entries.dedup_by(|a, b| a.0 == b.0);
     let rows: String = entries.iter().map(|(tr, en)| format!("    ({tr:?}, {en:?}),\n")).collect();
-    let table = format!("/// (Turkish, English), sorted by the Turkish.\nstatic EN: &[(&str, &str)] = &[\n{rows}];\n");
-    std::fs::write(out.join("en.rs"), table).expect("en.rs");
+    let table = format!("static {symbol}: &[(&str, &str)] = &[\n{rows}];\n");
+    std::fs::write(out.join(format!("{locale}.rs")), table).expect("write translation table");
 }
 
 /// Compiles a one-line resource script with the Windows SDK's rc.exe and links it into every

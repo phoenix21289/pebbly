@@ -1,6 +1,10 @@
-# Pebbly+ v1.0.0 · Battery and brightness
+# Pebbly+ v1.1.0 · Battery and brightness
 
 An independent Windows x64 fork maintained by [phoenix21289](https://github.com/phoenix21289), based on [nixesty/pebbly](https://github.com/nixesty/pebbly).
+
+## Language in the v1.1.0 source
+
+Open **Settings → General → Interface language** and select **English** or **العربية**. The change is saved automatically. English is the default on a fresh install. Turkish and Automatic remain available, and existing language choices are respected.
 
 ## Build on Windows
 

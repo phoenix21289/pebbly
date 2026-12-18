@@ -1,0 +1,4031 @@
+# Arabic for Pebbly+. Keep the Turkish source keys and contexts in sync with the English catalog.
+# Used by Rust and Slint. Translate placeholders without changing their indices.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+msgid "Otomatik"
+msgstr "تلقائي"
+
+msgid "{} dk"
+msgstr "{} د"
+
+#: ui/pages.slint
+msgid "Dil"
+msgstr "اللغة"
+
+#: ui/pages.slint
+msgid "Arayüzün dili"
+msgstr "لغة الواجهة"
+
+#: ui/pages.slint
+msgid "Otomatik: Windows'unki"
+msgstr "تلقائي حسب ويندوز"
+
+#: src/activities/buds.rs
+msgid "Gürültü engelleme"
+msgstr "إلغاء الضوضاء"
+
+#: src/activities/buds.rs
+msgid "Kapalı"
+msgstr "إيقاف"
+
+#: src/activities/buds.rs
+msgid "Ortam sesi"
+msgstr "الصوت المحيط"
+
+#: src/activities/buds.rs
+msgid "Uyarlanabilir"
+msgstr "تكيّفي"
+
+#: src/activities/buds.rs
+msgid "bilinmeyen model"
+msgstr "طراز غير معروف"
+
+#: src/activities/buds.rs
+msgid "Kutu {}"
+msgstr "العلبة {}"
+
+#: src/activities/games.rs
+msgid "{} MB/sn"
+msgstr "{} م.ب/ث"
+
+#: src/activities/games.rs
+msgid "{} KB/sn"
+msgstr "{} ك.ب/ث"
+
+#: src/activities/games.rs
+msgid "{} sa"
+msgstr "{} س"
+
+#: src/activities/games.rs
+msgid "{} sa {} dk"
+msgstr "{} س {} د"
+
+#: src/activities/games.rs
+msgid "1 dk'dan az kaldı"
+msgstr "بقي أقل من دقيقة"
+
+#: src/activities/games.rs
+msgid "~{} kaldı"
+msgstr "بقي نحو {}"
+
+#: src/activities/games.rs
+msgid "Duraklatıldı · {}"
+msgstr "متوقف مؤقتًا · {}"
+
+#: src/activities/games.rs
+msgid "Duraklatıldı"
+msgstr "متوقف مؤقتًا"
+
+#: src/activities/games.rs
+msgid "Güncelleniyor · {}"
+msgstr "جارٍ التحديث · {}"
+
+#: src/activities/games_worker.rs
+msgid "kurulu oyun yok"
+msgstr "لا توجد ألعاب مثبتة"
+
+#: src/activities/games_worker.rs
+msgid "{} oyun · {}{}"
+msgstr "{} ألعاب · {}{}"
+
+#: src/activities/timer.rs
+msgid "{} sn"
+msgstr "{} ث"
+
+#: src/activities/wellbeing.rs
+msgid "dünle aynı"
+msgstr "مثل أمس"
+
+#: src/activities/wellbeing.rs
+msgid "dünden {} az"
+msgstr "أقل من أمس بـ {}"
+
+#: src/activities/wellbeing.rs
+msgid "dünden {} fazla"
+msgstr "أكثر من أمس بـ {}"
+
+#: src/activities/wellbeing.rs
+msgid "{} saati geçtin"
+msgstr "أكثر من {} س"
+
+#: src/activities/wellbeing.rs
+msgid "{} dakikayı geçtin"
+msgstr "أكثر من {} د"
+
+#: src/activities/wellbeing.rs
+msgid "{} saat {} dakikayı geçtin"
+msgstr "أكثر من {} س {} د"
+
+#: src/activities/wellbeing.rs
+msgid "Dosya Gezgini"
+msgstr "مستكشف الملفات"
+
+#: src/activities/wellbeing.rs
+msgid "Pt"
+msgstr "ن"
+
+#: src/activities/wellbeing.rs
+msgid "Sa"
+msgstr "ث"
+
+#: src/activities/wellbeing.rs
+msgid "Ça"
+msgstr "ر"
+
+#: src/activities/wellbeing.rs
+msgid "Pe"
+msgstr "خ"
+
+#: src/activities/wellbeing.rs
+msgid "Cu"
+msgstr "ج"
+
+#: src/activities/wellbeing.rs
+msgid "Ct"
+msgstr "س"
+
+#: src/activities/wellbeing.rs
+msgid "Pz"
+msgstr "ح"
+
+msgctxt "hava"
+msgid "Kapalı"
+msgstr "غائم"
+
+#: src/activities/brief.rs
+msgid "Günaydın"
+msgstr "صباح الخير"
+
+#: src/activities/brief.rs
+msgid "İyi günler"
+msgstr "مساء الخير"
+
+#: src/activities/brief.rs
+msgid "İyi akşamlar"
+msgstr "مساء الخير"
+
+#: src/activities/brief.rs
+msgid "İyi geceler"
+msgstr "طابت ليلتك"
+
+#: src/activities/brief.rs
+msgid "Pazartesi"
+msgstr "الاثنين"
+
+#: src/activities/brief.rs
+msgid "Salı"
+msgstr "الثلاثاء"
+
+#: src/activities/brief.rs
+msgid "Çarşamba"
+msgstr "الأربعاء"
+
+#: src/activities/brief.rs
+msgid "Perşembe"
+msgstr "الخميس"
+
+#: src/activities/brief.rs
+msgid "Cuma"
+msgstr "الجمعة"
+
+#: src/activities/brief.rs
+msgid "Cumartesi"
+msgstr "السبت"
+
+#: src/activities/brief.rs
+msgid "Pazar"
+msgstr "الأحد"
+
+#: src/activities/brief.rs
+msgid "Ocak"
+msgstr "كانون الثاني"
+
+#: src/activities/brief.rs
+msgid "Şubat"
+msgstr "شباط"
+
+#: src/activities/brief.rs
+msgid "Mart"
+msgstr "آذار"
+
+#: src/activities/brief.rs
+msgid "Nisan"
+msgstr "نيسان"
+
+#: src/activities/brief.rs
+msgid "Mayıs"
+msgstr "أيار"
+
+#: src/activities/brief.rs
+msgid "Haziran"
+msgstr "حزيران"
+
+#: src/activities/brief.rs
+msgid "Temmuz"
+msgstr "تموز"
+
+#: src/activities/brief.rs
+msgid "Ağustos"
+msgstr "آب"
+
+#: src/activities/brief.rs
+msgid "Eylül"
+msgstr "أيلول"
+
+#: src/activities/brief.rs
+msgid "Ekim"
+msgstr "تشرين الأول"
+
+#: src/activities/brief.rs
+msgid "Kasım"
+msgstr "تشرين الثاني"
+
+#: src/activities/brief.rs
+msgid "Aralık"
+msgstr "كانون الأول"
+
+#: src/activities/brief.rs
+msgid "kar"
+msgstr "ثلوج"
+
+#: src/activities/brief.rs
+msgid "yağmur"
+msgstr "أمطار"
+
+#: src/activities/brief.rs
+msgid "{} civarı {}"
+msgstr "{1} قرابة {0}"
+
+#: src/activities/brief.rs
+msgid "Devre arası"
+msgstr "بين الشوطين"
+
+#: src/activities/brief.rs
+msgid "Canlı"
+msgstr "مباشر"
+
+#: src/activities/brief.rs
+msgid "{} · Canlı"
+msgstr "{} · مباشر"
+
+#: src/activities/brief.rs
+msgid "Bitti"
+msgstr "تم"
+
+#: src/activities/brief.rs
+msgid "Dün"
+msgstr "أمس"
+
+#: src/activities/brief.rs
+msgid "Bugün"
+msgstr "اليوم"
+
+#: src/activities/weather.rs
+msgctxt "hava"
+msgid "Açık"
+msgstr "صافٍ"
+
+#: src/activities/weather.rs
+msgctxt "hava"
+msgid "Az bulutlu"
+msgstr "صافٍ غالبًا"
+
+#: src/activities/weather.rs
+msgctxt "hava"
+msgid "Parçalı bulutlu"
+msgstr "غائم جزئيًا"
+
+#: src/activities/weather.rs
+msgctxt "hava"
+msgid "Sisli"
+msgstr "ضباب"
+
+#: src/activities/weather.rs
+msgctxt "hava"
+msgid "Çiseleme"
+msgstr "رذاذ"
+
+#: src/activities/weather.rs
+msgctxt "hava"
+msgid "Yağmurlu"
+msgstr "ممطر"
+
+#: src/activities/weather.rs
+msgctxt "hava"
+msgid "Karlı"
+msgstr "مثلج"
+
+#: src/activities/weather.rs
+msgctxt "hava"
+msgid "Sağanak"
+msgstr "زخات مطر"
+
+#: src/activities/weather.rs
+msgctxt "hava"
+msgid "Kar sağanağı"
+msgstr "زخات ثلج"
+
+#: src/activities/weather.rs
+msgctxt "hava"
+msgid "Gök gürültülü"
+msgstr "عاصفة رعدية"
+
+#: src/activities/weather.rs
+msgid "~1 saat içinde"
+msgstr "بعد نحو ساعة"
+
+#: src/activities/weather.rs
+msgid "~{} dk içinde"
+msgstr "بعد نحو {} د"
+
+#: src/activities/weather.rs
+msgid "Konum bulunamadı"
+msgstr "الموقع غير متاح"
+
+#: src/activities/weather.rs
+msgid "Windows'ta konum kapalı"
+msgstr "خدمة الموقع معطلة في ويندوز"
+
+#: src/activities/weather.rs
+msgid "Bulunuyor…"
+msgstr "جارٍ البحث…"
+
+#: src/activities/weather.rs
+msgid "Pzt"
+msgstr "الاثنين"
+
+#: src/activities/weather.rs
+msgid "Sal"
+msgstr "الثلاثاء"
+
+#: src/activities/weather.rs
+msgid "Çar"
+msgstr "الأربعاء"
+
+#: src/activities/weather.rs
+msgid "Per"
+msgstr "الخميس"
+
+#: src/activities/weather.rs
+msgid "Cum"
+msgstr "الجمعة"
+
+#: src/activities/weather.rs
+msgid "Cmt"
+msgstr "السبت"
+
+#: src/activities/weather.rs
+msgid "Paz"
+msgstr "الأحد"
+
+#: src/activities/weather.rs
+msgid "Oca"
+msgstr "ك٢"
+
+#: src/activities/weather.rs
+msgid "Şub"
+msgstr "شباط"
+
+#: src/activities/weather.rs
+msgid "Mar"
+msgstr "آذار"
+
+#: src/activities/weather.rs
+msgid "Nis"
+msgstr "نيسان"
+
+#: src/activities/weather.rs
+msgid "May"
+msgstr "أيار"
+
+#: src/activities/weather.rs
+msgid "Haz"
+msgstr "حزيران"
+
+#: src/activities/weather.rs
+msgid "Tem"
+msgstr "تموز"
+
+#: src/activities/weather.rs
+msgid "Ağu"
+msgstr "آب"
+
+#: src/activities/weather.rs
+msgid "Eyl"
+msgstr "أيلول"
+
+#: src/activities/weather.rs
+msgid "Eki"
+msgstr "ت١"
+
+#: src/activities/weather.rs
+msgid "Kas"
+msgstr "ت٢"
+
+#: src/activities/weather.rs
+msgid "Ara"
+msgstr "ك١"
+
+#: src/activities/weather_alert.rs
+msgid "Fırtına"
+msgstr "عاصفة"
+
+#: src/activities/weather_alert.rs
+msgid "şu an"
+msgstr "الآن"
+
+#: src/activities/weather_alert.rs
+msgid "Kuvvetli rüzgâr"
+msgstr "رياح قوية"
+
+#: src/activities/weather_alert.rs
+msgid "{} km/sa · şimdi"
+msgstr "{} كم/س · الآن"
+
+#: src/activities/weather_alert.rs
+msgid "{} km/sa · {}"
+msgstr "{} كم/س · {}"
+
+#: src/activities/weather_alert.rs
+msgid "Aşırı sıcak"
+msgstr "حر شديد"
+
+#: src/activities/weather_alert.rs
+msgid "bugün {}°"
+msgstr "اليوم {}°"
+
+#: src/activities/weather_alert.rs
+msgid "sabah {}°"
+msgstr "صباحًا {}°"
+
+#: src/activities/weather_alert.rs
+msgid "gece {}°"
+msgstr "الليلة {}°"
+
+#: src/activities/weather_alert.rs
+msgid "Don"
+msgstr "صقيع"
+
+#: src/activities/weather_alert.rs
+msgid "Hava kalitesi çok kötü"
+msgstr "جودة الهواء سيئة جدًا"
+
+#: src/activities/weather_alert.rs
+msgid "Hava kalitesi kötü"
+msgstr "جودة الهواء سيئة"
+
+#: src/app.rs
+msgctxt "maç"
+msgid " (KK)"
+msgstr " (عكسي)"
+
+#: src/app.rs
+msgid "Başlıyor"
+msgstr "على وشك البدء"
+
+#: src/app.rs
+msgid "{} dk sonra"
+msgstr "بعد {} د"
+
+#: src/app.rs
+msgid "{} sa {} dk sonra"
+msgstr "بعد {} س {} د"
+
+#: src/app.rs
+msgid "Uzatma arası"
+msgstr "استراحة الوقت الإضافي"
+
+#: src/app.rs
+msgid "Penaltılar{}"
+msgstr "ركلات الترجيح{}"
+
+#: src/app.rs
+msgid "Maç sonu"
+msgstr "نهاية المباراة"
+
+#: src/app.rs
+msgid "Uzatmalar sonunda"
+msgstr "بعد الوقت الإضافي"
+
+#: src/app.rs
+msgid "Penaltılarla{}"
+msgstr "بركلات الترجيح{}"
+
+#: src/app.rs
+msgid "Ertelendi"
+msgstr "مؤجلة"
+
+#: src/app.rs
+msgid "İptal edildi"
+msgstr "ملغاة"
+
+#: src/app.rs
+msgid "Tatil edildi"
+msgstr "توقفت المباراة"
+
+#: src/app.rs
+msgid "Teknik ekip"
+msgstr "الجهاز الفني"
+
+#: src/app.rs
+msgid "Ekran süresi · {}"
+msgstr "وقت الشاشة · {}"
+
+#: src/app.rs
+msgid "Bugün · {}"
+msgstr "اليوم · {}"
+
+#: src/app.rs
+msgid "Süre doldu"
+msgstr "انتهى الوقت"
+
+#: src/app.rs
+msgid "Zamanlayıcı"
+msgstr "المؤقت"
+
+#: src/app.rs
+msgid "Zamanlayıcı · {}"
+msgstr "المؤقت · {}"
+
+#: src/app.rs
+msgid "Güncellendi"
+msgstr "تم التحديث"
+
+#: src/app.rs
+msgid "{} oynadın"
+msgstr "مدة اللعب {}"
+
+#: src/app.rs
+msgid "Başladı {}"
+msgstr "بدأ {}"
+
+#: src/app.rs
+msgid "Oynamaya hazır"
+msgstr "جاهز للعب"
+
+#: src/app.rs
+msgid "İndiriliyor · {}"
+msgstr "جارٍ التنزيل · {}"
+
+#: src/app.rs
+msgid "Oynuyor · {}"
+msgstr "جارٍ اللعب · {}"
+
+#: src/app.rs
+msgid "Çalışıyor · {}"
+msgstr "قيد التشغيل · {}"
+
+#: src/app.rs
+msgid "Rafa bırak"
+msgstr "أفلت على الرف"
+
+#: src/app.rs
+msgid "Geçiliyor…"
+msgstr "جارٍ التبديل…"
+
+#: src/app.rs
+msgid "Geçilemedi · tekrar deneyin"
+msgstr "تعذر التبديل · أعد المحاولة"
+
+#: src/app.rs
+msgid "Şu anda çalıyor"
+msgstr "قيد التشغيل الآن"
+
+#: src/app.rs
+msgid "{} · En düşük {} · En yüksek {}"
+msgstr "{} · الصغرى {} · العظمى {}"
+
+#: src/activities/brief.rs
+msgctxt "maç"
+msgid "Bitti"
+msgstr "النتيجة النهائية"
+
+#: src/activities/claude.rs
+msgid "Okuyor"
+msgstr "قراءة"
+
+#: src/activities/claude.rs
+msgid "Düzenliyor"
+msgstr "تحرير"
+
+#: src/activities/claude.rs
+msgid "Yazıyor"
+msgstr "كتابة"
+
+#: src/activities/claude.rs
+msgid "Çalıştırıyor"
+msgstr "تنفيذ"
+
+#: src/activities/claude.rs
+msgid "Arıyor"
+msgstr "بحث"
+
+#: src/activities/claude.rs
+msgid "Alt ajan"
+msgstr "وكيل فرعي"
+
+#: src/activities/claude.rs
+msgid "Araç"
+msgstr "أداة"
+
+#: src/activities/claude.rs
+msgid "Bitti · {}"
+msgstr "تم · {}"
+
+#: src/activities/claude.rs
+msgid "Bitti · {} · {} dosya"
+msgstr "تم · {} · ملفات {}"
+
+#: src/activities/claude.rs
+msgid "Kota doldu"
+msgstr "بلغت حد الاستخدام"
+
+#: src/activities/claude.rs
+msgid "Sunucu yoğun"
+msgstr "الخادم مشغول"
+
+#: src/activities/claude.rs
+msgid "Oturum açılmalı"
+msgstr "يلزم تسجيل الدخول"
+
+#: src/activities/claude.rs
+msgid "Ödeme sorunu"
+msgstr "مشكلة في الفوترة"
+
+#: src/activities/claude.rs
+msgid "Yanıt sınırı aşıldı"
+msgstr "الرد طويل جدًا"
+
+#: src/activities/claude.rs
+msgid "Bir hata oldu"
+msgstr "حدث خطأ"
+
+#: src/activities/claude.rs
+msgid "{} (+{} satır)"
+msgstr "{} ({} سطر إضافي)"
+
+#: src/activities/claude.rs
+msgid "Bir soru"
+msgstr "سؤال"
+
+#: src/activities/claude.rs
+msgid "Plan onayı"
+msgstr "الموافقة على الخطة"
+
+#: src/activities/live.rs
+msgid "İzin verildi"
+msgstr "مسموح"
+
+#: src/activities/live.rs
+msgid "Reddedildi"
+msgstr "مرفوض"
+
+#: src/activities/live.rs
+msgid "Düşünüyor"
+msgstr "يفكر"
+
+#: src/activities/live.rs
+msgid "İzin istiyor"
+msgstr "يطلب الإذن"
+
+#: src/activities/live.rs
+msgid "Soru soruyor"
+msgstr "يطرح سؤالًا"
+
+#: src/activities/live.rs
+msgid "Plan onayı bekliyor"
+msgstr "بانتظار الموافقة على الخطة"
+
+#: src/activities/live.rs
+msgid "İzin istiyor: {}"
+msgstr "يطلب الإذن لـ {}"
+
+#: src/activities/live.rs
+msgid "Yanıtını bekliyor"
+msgstr "بانتظار إجابتك"
+
+#: src/activities/live.rs
+msgid "Bekliyor"
+msgstr "بانتظار الرد"
+
+#: src/activities/media.rs
+msgid "Medya Oynatıcı"
+msgstr "مشغّل الوسائط"
+
+#: src/render/card.rs
+msgid "Dahili"
+msgstr "مدمج"
+
+#: src/render/card.rs
+msgid "Sanal"
+msgstr "افتراضي"
+
+#: src/render/card.rs
+msgid "{} · Sol {} · Sağ {}"
+msgstr "{} · يسار {} · يمين {}"
+
+#: src/render/card.rs
+msgid "+{} dk"
+msgstr "+{} د"
+
+#: src/render/card.rs
+msgid "İzin istiyor · {}"
+msgstr "طلب إذن · {}"
+
+#: src/render/card.rs
+msgid "Claude'un penceresinde yanıtla"
+msgstr "أجب في نافذة Claude"
+
+#: src/render/card.rs
+msgid "Pencereye git"
+msgstr "انتقل إلى النافذة"
+
+#: src/render/card.rs
+msgid "Reddet"
+msgstr "رفض"
+
+#: src/render/card.rs
+msgid "İzin ver"
+msgstr "سماح"
+
+#: src/render/card.rs
+msgid "Henüz gol yok"
+msgstr "لا أهداف بعد"
+
+#: src/render/card.rs
+msgid "Son 5 maç"
+msgstr "آخر 5 مباريات"
+
+#: src/render/card.rs
+msgid "Bu bilgisayara bağlı"
+msgstr "متصل بهذا الكمبيوتر"
+
+#: src/render/card.rs
+msgid "Sol"
+msgstr "اليسرى"
+
+#: src/render/card.rs
+msgid "Sağ"
+msgstr "اليمنى"
+
+#: src/render/card.rs
+msgid "Kutu"
+msgstr "العلبة"
+
+#: src/render/card.rs
+msgid "Temizle"
+msgstr "مسح"
+
+#: src/render/card.rs
+msgid "Dijital Denge"
+msgstr "الرفاهية الرقمية"
+
+#: src/render/card.rs
+msgid "Bugün henüz ekran süresi yok"
+msgstr "لا استخدام للشاشة اليوم بعد"
+
+#: src/render/card.rs
+msgid "Ses çıkışı"
+msgstr "مخرج الصوت"
+
+#: src/render/card.rs
+msgid "Sessiz"
+msgstr "مكتوم"
+
+#: src/render/card.rs
+msgid "Kapak"
+msgstr "الغلاف"
+
+#: src/render/card.rs
+msgid "Sözler"
+msgstr "الكلمات"
+
+#: src/render/card.rs
+msgid "Kronometre"
+msgstr "ساعة الإيقاف"
+
+#: src/render/card.rs
+msgid "Başlat'a basınca saymaya başlar"
+msgstr "يبدأ العد عند الضغط على بدء"
+
+#: src/render/card.rs
+msgid "sa"
+msgstr "س"
+
+#: src/render/card.rs
+msgid "dk"
+msgstr "د"
+
+#: src/render/card.rs
+msgid "sn"
+msgstr "ث"
+
+#: src/render/card.rs
+msgid "Başlat"
+msgstr "بدء"
+
+#: src/render/pill.rs
+msgid "Kamera, mikrofon"
+msgstr "الكاميرا والميكروفون"
+
+#: src/render/pill.rs
+msgid "Kamera"
+msgstr "الكاميرا"
+
+#: src/render/pill.rs
+msgid "Mikrofon"
+msgstr "الميكروفون"
+
+#: src/render/pill.rs
+msgid "Ekran görüntüsü"
+msgstr "لقطة شاشة"
+
+#: src/render/pill.rs
+msgid "Kar"
+msgstr "ثلوج"
+
+#: src/render/pill.rs
+msgid "Yağmur"
+msgstr "أمطار"
+
+#: src/render/pill.rs
+msgid "Pil azaldı"
+msgstr "البطارية منخفضة"
+
+#: src/render/pill.rs
+msgid "Şarj oluyor"
+msgstr "جارٍ الشحن"
+
+#: src/render/pill.rs
+msgid "GOL!"
+msgstr "هدف!"
+
+#: src/render/pill.rs
+msgid "Gol"
+msgstr "هدف"
+
+#: src/render/pill.rs
+msgid "Gol iptal"
+msgstr "هدف ملغى"
+
+#: src/render/pill.rs
+msgid "Kırmızı kart"
+msgstr "بطاقة حمراء"
+
+#: ui/pages.slint
+msgctxt "tema"
+msgid "Açık"
+msgstr "فاتح"
+
+#: ui/pages.slint
+msgid "%{}"
+msgstr "{}%"
+
+#: ui/pages.slint
+msgid "Pil"
+msgstr "الشريط"
+
+#: ui/pages.slint
+msgid "önde ve arkada"
+msgstr "في الأمام والخلف"
+
+#: ui/pages.slint
+msgid "Medya"
+msgstr "الوسائط"
+
+#: ui/pages.slint
+msgid "önde"
+msgstr "في الأمام"
+
+#: ui/pages.slint
+msgid "arkada"
+msgstr "في الخلف"
+
+#: ui/pages.slint
+msgid "Pil boyutu"
+msgstr "حجم الشريط"
+
+#: ui/pages.slint
+msgid "3 seçenek"
+msgstr "3 خيارات"
+
+#: ui/pages.slint
+msgid "Küçük"
+msgstr "صغير"
+
+#: ui/pages.slint
+msgid "Normal"
+msgstr "عادي"
+
+#: ui/pages.slint
+msgid "Büyük"
+msgstr "كبير"
+
+#: ui/pages.slint
+msgid "Kart boyutu"
+msgstr "حجم البطاقة"
+
+#: ui/pages.slint
+msgid "2 seçenek"
+msgstr "خياران"
+
+#: ui/pages.slint
+msgid "Kompakt"
+msgstr "مصغّر"
+
+#: ui/pages.slint
+msgid "bütün kartlar %88"
+msgstr "كل البطاقات بحجم 88%"
+
+#: ui/pages.slint
+msgid "Konum"
+msgstr "الموضع"
+
+#: ui/pages.slint
+msgid "Opaklık"
+msgstr "التعتيم"
+
+#: ui/pages.slint
+msgid "Arkadakileri göster"
+msgstr "إظهار الأشرطة الخلفية"
+
+#: ui/pages.slint
+msgid "Renk"
+msgstr "اللون"
+
+#: ui/pages.slint
+msgid "Duvar kâğıdından"
+msgstr "من الخلفية"
+
+#: ui/pages.slint
+msgid "Vurgu duvar kâğıdının renginde"
+msgstr "لون تمييز من خلفية الشاشة"
+
+#: ui/pages.slint
+msgid "Duvar kâğıdı gri: seçtiğin renk"
+msgstr "للخلفية الرمادية يُستخدم اللون المختار"
+
+#: ui/pages.slint
+msgid "Vurgu rengi"
+msgstr "لون التمييز"
+
+#: ui/pages.slint
+msgid "Seçince duvar kâğıdı kapanır"
+msgstr "اختيار لون يعطل لون الخلفية"
+
+#: ui/pages.slint
+msgid "Kapak rengini kullan"
+msgstr "استخدام لون الغلاف"
+
+#: ui/pages.slint
+msgid "Kart"
+msgstr "البطاقة"
+
+#: ui/pages.slint
+msgid "Bulanıklık"
+msgstr "التمويه"
+
+#: ui/pages.slint
+msgid "Koyuluk"
+msgstr "درجة السواد"
+
+#: ui/pages.slint
+msgid "Doygunluk"
+msgstr "التشبّع"
+
+#: ui/pages.slint
+msgid "Hareket"
+msgstr "الحركة"
+
+#: ui/pages.slint
+msgid "Animasyon hızı"
+msgstr "سرعة الحركة"
+
+#: ui/pages.slint
+msgid "Yavaş"
+msgstr "بطيئة"
+
+#: ui/pages.slint
+msgid "Hızlı"
+msgstr "سريعة"
+
+#: ui/pages.slint
+msgid "Kısayollar"
+msgstr "الاختصارات"
+
+#: ui/pages.slint
+msgid "1 kısayol"
+msgstr "اختصار واحد"
+
+#: ui/pages.slint
+msgid "Zamanlayıcı seçicisi"
+msgstr "اختيار المؤقت"
+
+#: ui/pages.slint
+msgid "seçiciyi açar"
+msgstr "يفتح قائمة الاختيار"
+
+#: ui/pages.slint
+msgid "Tepsi simgesi"
+msgstr "أيقونة شريط المهام"
+
+#: ui/pages.slint
+msgid "sol tık"
+msgstr "نقرة يسرى"
+
+#: ui/pages.slint
+msgid "Bu pencere"
+msgstr "هذه النافذة"
+
+#: ui/pages.slint
+msgid "3 tema"
+msgstr "3 سمات"
+
+#: ui/pages.slint
+msgid "Sistem"
+msgstr "النظام"
+
+#: ui/pages.slint
+msgid "Windows'a uyar"
+msgstr "حسب ويندوز"
+
+#: ui/pages.slint
+msgid "Koyu"
+msgstr "داكن"
+
+#: ui/pages.slint
+msgid "her zaman koyu"
+msgstr "داكن دائمًا"
+
+#: ui/pages.slint
+msgid "her zaman açık"
+msgstr "فاتح دائمًا"
+
+#: ui/pages.slint
+msgid "Başlangıç"
+msgstr "بدء التشغيل"
+
+#: ui/pages.slint
+msgid "Windows ile başlat"
+msgstr "التشغيل مع ويندوز"
+
+#: ui/pages.slint
+msgid "Kısayol ve tepsi"
+msgstr "الاختصار والأيقونة"
+
+#: ui/pages.slint
+msgid "Seçici kısayolu"
+msgstr "اختصار قائمة الاختيار"
+
+#: ui/pages.slint
+msgid "Tepsiye sol tık"
+msgstr "النقر الأيسر على الأيقونة"
+
+#: ui/pages.slint
+msgid "Seçici"
+msgstr "قائمة الاختيار"
+
+#: ui/pages.slint
+msgid "Ayarlar"
+msgstr "الإعدادات"
+
+#: ui/pages.slint
+msgid "Fare"
+msgstr "الماوس"
+
+#: ui/pages.slint
+msgid "Ayrılınca kartı kapat"
+msgstr "إغلاق البطاقة عند مغادرتها"
+
+#: ui/pages.slint
+msgid "Gecikme"
+msgstr "التأخير"
+
+#: ui/pages.slint
+msgid " ms"
+msgstr " ملّي ثانية"
+
+#: ui/pages.slint
+msgid "Tekerlek gezer"
+msgstr "التبديل بعجلة الماوس"
+
+#: ui/pages.slint
+msgid "Pilin ve kartın üstünde"
+msgstr "فوق الشريط والبطاقة"
+
+#: ui/pages.slint
+msgid "Seçtiğim önde kalsın"
+msgstr "إبقاء اختياري في المقدمة"
+
+#: ui/pages.slint
+msgid "Yeni bir şey olana dek"
+msgstr "حتى يحدث شيء جديد"
+
+#: ui/pages.slint
+msgid "Uygulamalar"
+msgstr "التطبيقات"
+
+#: ui/pages.slint
+msgid " uygulama · tıkla: göster / gizle"
+msgstr " تطبيقات · انقر للإظهار أو الإخفاء"
+
+#: ui/pages.slint
+msgid "Henüz uygulama yok"
+msgstr "لا توجد تطبيقات بعد"
+
+#: ui/pages.slint
+msgid "bir şey çalınca burada görünür"
+msgstr "تظهر هنا عند تشغيل الوسائط"
+
+#: ui/pages.slint
+msgid "şu an çalıyor"
+msgstr "قيد التشغيل الآن"
+
+#: ui/pages.slint
+msgid "Gösteriliyor"
+msgstr "ظاهر"
+
+#: ui/pages.slint
+msgid "Gizli"
+msgstr "مخفي"
+
+#: ui/pages.slint
+msgid "Pil düğmeleri"
+msgstr "أزرار الشريط"
+
+#: ui/pages.slint
+msgid "Üç düğme"
+msgstr "ثلاثة أزرار"
+
+#: ui/pages.slint
+msgid "önceki, oynat, sonraki"
+msgstr "السابق والتشغيل والتالي"
+
+#: ui/pages.slint
+msgid "Sadece oynat"
+msgstr "التشغيل فقط"
+
+#: ui/pages.slint
+msgid "başlığa daha çok yer"
+msgstr "مساحة أكبر للعنوان"
+
+#: ui/pages.slint
+msgid "Düğmesiz"
+msgstr "بلا أزرار"
+
+#: ui/pages.slint
+msgid "yalnızca başlık"
+msgstr "العنوان فقط"
+
+#: ui/pages.slint
+msgid "Medya pili"
+msgstr "شريط الوسائط"
+
+#: ui/pages.slint
+msgid "şu anki ayarlarla"
+msgstr "بالإعدادات الحالية"
+
+#: ui/pages.slint
+msgid "Örnek"
+msgstr "مثال"
+
+#: ui/pages.slint
+msgid "sanatçıyla"
+msgstr "مع اسم الفنان"
+
+#: ui/pages.slint
+msgid "sanatçısız"
+msgstr "بلا اسم الفنان"
+
+#: ui/pages.slint
+msgid "Etkinlik"
+msgstr "النشاط"
+
+#: ui/pages.slint
+msgid "Sanatçıyı göster"
+msgstr "إظهار اسم الفنان"
+
+#: ui/pages.slint
+msgid "Ses dalgası"
+msgstr "الموجة الصوتية"
+
+#: ui/pages.slint
+msgid "Kapağın yanında, sesle oynar"
+msgstr "تتحرك مع الصوت بجانب الغلاف"
+
+#: ui/pages.slint
+msgid "Kayan başlık"
+msgstr "تمرير العنوان"
+
+#: ui/pages.slint
+msgid "Değişince"
+msgstr "عند تغيّره"
+
+#: ui/pages.slint
+msgid "Üstündeyken"
+msgstr "عند مرور المؤشر"
+
+#: ui/pages.slint
+msgid "Kayma hızı"
+msgstr "سرعة التمرير"
+
+#: ui/pages.slint
+msgid "Dalgalı çubuk"
+msgstr "شريط متموّج"
+
+#: ui/pages.slint
+msgid "Şarkı sözleri"
+msgstr "كلمات الأغنية"
+
+#: ui/pages.slint
+msgid "Eşzamanlı, lrclib.net'ten"
+msgstr "متزامنة من lrclib.net"
+
+#: ui/pages.slint
+msgid "Orta tıkla oynat"
+msgstr "التشغيل بالنقر الأوسط"
+
+#: ui/pages.slint
+msgid "Duraklayınca kal"
+msgstr "البقاء عند الإيقاف المؤقت"
+
+#: ui/pages.slint
+msgid "1 dk"
+msgstr "دقيقة"
+
+#: ui/pages.slint
+msgid "5 dk"
+msgstr "5 دقائق"
+
+#: ui/pages.slint
+msgid "10 dk"
+msgstr "10 دقائق"
+
+#: ui/pages.slint
+msgid "30 dk"
+msgstr "30 دقيقة"
+
+#: ui/pages.slint
+msgid "Hep"
+msgstr "دائمًا"
+
+#: ui/pages.slint
+msgid "Ses çıkışları"
+msgstr "مخارج الصوت"
+
+#: ui/pages.slint
+msgid "Kullanılıyor"
+msgstr "قيد الاستخدام"
+
+#: ui/pages.slint
+msgid "Pilde"
+msgstr "في الشريط"
+
+#: ui/pages.slint
+msgid "örnek"
+msgstr "مثال"
+
+#: ui/pages.slint
+msgid "kapalı"
+msgstr "معطّل"
+
+#: ui/pages.slint
+msgid "Hazır süreler"
+msgstr "المدد المحفوظة"
+
+#: ui/pages.slint
+msgid " süre · en çok altı"
+msgstr " مدد · ست كحد أقصى"
+
+#: ui/pages.slint
+msgid " dakika"
+msgstr " دقائق"
+
+#: ui/pages.slint
+msgid "seçicide"
+msgstr "في قائمة الاختيار"
+
+#: ui/pages.slint
+msgid "Süre ekle"
+msgstr "إضافة مدة"
+
+#: ui/pages.slint
+msgid "dakika yaz, Enter"
+msgstr "اكتب الدقائق واضغط Enter"
+
+#: ui/pages.slint
+msgid "Süre dolunca"
+msgstr "عند انتهاء الوقت"
+
+#: ui/pages.slint
+msgid "Alarm sesi"
+msgstr "صوت المنبّه"
+
+#: ui/pages.slint
+msgid "Kartı aç"
+msgstr "فتح البطاقة"
+
+#: ui/pages.slint
+msgid "Ekle düğmesi"
+msgstr "زر الإضافة"
+
+#: ui/pages.slint
+msgid "Saliseyi göster"
+msgstr "إظهار أعشار الثانية"
+
+#: ui/pages.slint
+msgid "Bağlanınca öne gel"
+msgstr "الإظهار في المقدمة عند الاتصال"
+
+#: ui/pages.slint
+msgid "4 seçenek"
+msgstr "4 خيارات"
+
+#: ui/pages.slint
+msgid "öne gelmez"
+msgstr "يبقى في مكانه"
+
+#: ui/pages.slint
+msgid "saniye önde"
+msgstr "ثوانٍ في المقدمة"
+
+#: ui/pages.slint
+msgid "Hayır"
+msgstr "لا"
+
+#: ui/pages.slint
+msgid " sn"
+msgstr " ث"
+
+#: ui/pages.slint
+msgid "Kulaklık"
+msgstr "سماعات الأذن"
+
+#: ui/pages.slint
+msgid "Bağlanan ilk Buds"
+msgstr "أول سماعات Buds تتصل"
+
+#: ui/pages.slint
+msgid "Yalnız bu cihaz"
+msgstr "هذا الجهاز فقط"
+
+#: ui/pages.slint
+msgid "Pil uyarısı"
+msgstr "تحذير البطارية"
+
+#: ui/pages.slint
+msgid "Düşük pil"
+msgstr "انخفاض البطارية"
+
+#: ui/pages.slint
+msgid "Altında öne gelir"
+msgstr "تظهر في المقدمة دون هذا المستوى"
+
+#: ui/pages.slint
+msgid "Kutu pilini göster"
+msgstr "إظهار بطارية العلبة"
+
+#: ui/pages.slint
+msgid "Bir kulaklık kutudayken"
+msgstr "عندما تكون سماعة في العلبة"
+
+#: ui/pages.slint
+msgid "Müzik"
+msgstr "الموسيقى"
+
+#: ui/pages.slint
+msgid "Kulaktan çıkınca duraklat"
+msgstr "إيقاف مؤقت عند نزع السماعة"
+
+#: ui/pages.slint
+msgid "Geri takınca devam eder"
+msgstr "يُستأنف التشغيل عند ارتدائها"
+
+#: ui/pages.slint
+msgid "Sonuçlar"
+msgstr "النتائج"
+
+#: ui/pages.slint
+msgid "aranıyor…"
+msgstr "جارٍ البحث…"
+
+#: ui/pages.slint
+msgid "ESPN'e ulaşılamadı"
+msgstr "تعذر الاتصال بـ ESPN"
+
+#: ui/pages.slint
+msgid " takım · ESPN"
+msgstr " فرق · ESPN"
+
+#: ui/pages.slint
+msgid "Takım bulunamadı"
+msgstr "لم يُعثر على فريق"
+
+#: ui/pages.slint
+msgid "başka bir ad dene"
+msgstr "جرّب اسمًا آخر"
+
+#: ui/pages.slint
+msgid "Takipte"
+msgstr "تتابعها"
+
+#: ui/pages.slint
+msgid "Maç pili"
+msgstr "شريط المباراة"
+
+#: ui/pages.slint
+msgid "Örnek maç"
+msgstr "مباراة تجريبية"
+
+#: ui/pages.slint
+msgid "canlı, örnek"
+msgstr "مثال مباشر"
+
+#: ui/pages.slint
+msgid "Takip ettiklerin"
+msgstr "تتابع"
+
+#: ui/pages.slint
+msgid " takım"
+msgstr " فرق"
+
+#: ui/pages.slint
+msgid "Takım ekle"
+msgstr "إضافة فريق"
+
+#: ui/pages.slint
+msgid "yukarıda ara"
+msgstr "ابحث أعلاه"
+
+#: ui/pages.slint
+msgid "Canlı maç"
+msgstr "مباراة مباشرة"
+
+#: ui/pages.slint
+msgid "Ne zaman"
+msgstr "التوقيت"
+
+#: ui/pages.slint
+msgid "Maçtan önce"
+msgstr "قبل المباراة"
+
+#: ui/pages.slint
+msgid "Başlayınca"
+msgstr "عند بدايتها"
+
+#: ui/pages.slint
+msgid "Bitince kalsın"
+msgstr "البقاء بعد النهاية"
+
+#: ui/pages.slint
+msgid "Anlar"
+msgstr "التنبيهات"
+
+#: ui/pages.slint
+msgid "Rakip golünde de an"
+msgstr "تنبيه لأهداف الخصم أيضًا"
+
+#: ui/pages.slint
+msgid "Gol olunca pil kısa süre büyür"
+msgstr "يكبر الشريط لحظيًا عند تسجيل هدف"
+
+#: ui/pages.slint
+msgid "Gol sesi"
+msgstr "صوت الهدف"
+
+#: ui/pages.slint
+msgid "Takımın gol atınca"
+msgstr "عند تسجيل فريقك هدفًا"
+
+#: ui/pages.slint
+msgid "İstisnalar"
+msgstr "الاستثناءات"
+
+#: ui/pages.slint
+msgid " uygulama · tam ekranda da görünür"
+msgstr " تطبيقات · تظهر بملء الشاشة أيضًا"
+
+#: ui/pages.slint
+msgid "Henüz istisna yok"
+msgstr "لا استثناءات بعد"
+
+#: ui/pages.slint
+msgid "yukarıya bir uygulama adı yaz"
+msgstr "اكتب اسم التطبيق أعلاه"
+
+#: ui/pages.slint
+msgid "Görünür"
+msgstr "ظاهر"
+
+#: ui/pages.slint
+msgid "Açık uygulamalar"
+msgstr "التطبيقات المفتوحة"
+
+#: ui/pages.slint
+msgid "tıkla: istisna yap"
+msgstr "انقر للاستثناء"
+
+#: ui/pages.slint
+msgid "Ekle"
+msgstr "إضافة"
+
+#: ui/pages.slint
+msgid "Tam ekranda gizle"
+msgstr "الإخفاء بملء الشاشة"
+
+#: ui/pages.slint
+msgid "Oyun, video ya da sunum açıkken"
+msgstr "أثناء عرض لعبة أو فيديو أو عرض تقديمي بملء الشاشة"
+
+#: ui/pages.slint
+msgid "Maç verileri"
+msgstr "بيانات المباراة"
+
+#: ui/pages.slint
+msgid "skor, dakika, armalar"
+msgstr "النتيجة والدقيقة والشعارات"
+
+#: ui/pages.slint
+msgid "Esin kaynağı"
+msgstr "مستوحى من"
+
+#: ui/pages.slint
+msgid "Samsung'un Now Bar'ı"
+msgstr "Now Bar من سامسونج"
+
+#: ui/pages.slint
+msgid "Güncelleme"
+msgstr "التحديثات"
+
+#: ui/pages.slint
+msgid "günde bir kez GitHub'dan"
+msgstr "يوميًا من GitHub"
+
+#: ui/pages.slint
+msgid "denetim kapalı"
+msgstr "البحث معطّل"
+
+#: ui/pages.slint
+msgid "Güncelle"
+msgstr "التحديث"
+
+#: ui/pages.slint
+msgid "Sürüm"
+msgstr "الإصدار"
+
+#: ui/pages.slint
+msgid "Dosyalar"
+msgstr "الملفات"
+
+#: ui/pages.slint
+msgid "sorun bildirirken işine yarar"
+msgstr "مفيدة عند الإبلاغ عن خطأ"
+
+#: ui/pages.slint
+msgid "Günlük"
+msgstr "السجل"
+
+#: ui/pages.slint
+msgid "Ayar dosyası"
+msgstr "ملف الإعدادات"
+
+#: ui/pages.slint
+msgid "Güncellemeleri denetle"
+msgstr "البحث عن تحديثات"
+
+#: ui/pages.slint
+msgid "Günde bir kez GitHub'a sorar"
+msgstr "يتحقق من GitHub مرة يوميًا"
+
+#: ui/pages.slint
+msgid "Sıfırla"
+msgstr "إعادة الضبط"
+
+#: ui/pages.slint
+msgid "Bütün ayarlar ilk hallerine döner; takımlar, gizlenen uygulamalar ve istisnalar da silinir."
+msgstr "ستعود كل الإعدادات إلى قيمها الافتراضية وتُحذف الفرق والتطبيقات المخفية والاستثناءات."
+
+#: ui/pages.slint
+msgid "Varsayılanlara dön…"
+msgstr "استعادة الإعدادات الافتراضية…"
+
+#: ui/pages.slint
+msgid "7 etkinlik · tıkla: aç / kapat"
+msgstr "7 أنشطة · انقر للتفعيل أو التعطيل"
+
+#: ui/pages.slint
+msgid "Ses seviyesi"
+msgstr "مستوى الصوت"
+
+#: ui/pages.slint
+msgid "ses değişince, bir an"
+msgstr "لحظيًا عند تغيّره"
+
+#: ui/pages.slint
+msgid "Şarj"
+msgstr "الشحن"
+
+#: ui/pages.slint
+msgid "takınca ve pil azalınca"
+msgstr "عند التوصيل وانخفاض البطارية"
+
+#: ui/pages.slint
+msgid "Mikrofon / kamera"
+msgstr "الميكروفون والكاميرا"
+
+#: ui/pages.slint
+msgid "kullanılırken"
+msgstr "أثناء الاستخدام"
+
+#: ui/pages.slint
+msgid "Diğer kulaklıklar"
+msgstr "سماعات أخرى"
+
+#: ui/pages.slint
+msgid "Bluetooth, piliyle"
+msgstr "بلوتوث مع مستوى البطارية"
+
+#: ui/pages.slint
+msgid "Saat ve hava"
+msgstr "الساعة والطقس"
+
+#: ui/pages.slint
+msgid "boştayken"
+msgstr "عند الخمول"
+
+#: ui/pages.slint
+msgid "hep"
+msgstr "دائمًا"
+
+#: ui/pages.slint
+msgid "yığında"
+msgstr "ضمن المجموعة"
+
+#: ui/pages.slint
+msgid "Şehir"
+msgstr "المدينة"
+
+#: ui/pages.slint
+msgid "Aranıyor…"
+msgstr "جارٍ البحث…"
+
+#: ui/pages.slint
+msgid "Bağlantı kurulamadı"
+msgstr "تعذر الاتصال"
+
+#: ui/pages.slint
+msgid "Bulunamadı"
+msgstr "لا نتائج"
+
+#: ui/pages.slint
+msgid "Birini seç"
+msgstr "اختر واحدًا"
+
+#: ui/pages.slint
+msgid "Ad yaz, Enter"
+msgstr "اكتب اسمًا واضغط Enter"
+
+#: ui/pages.slint
+msgid "İzmir, Berlin…"
+msgstr "بغداد، أربيل…"
+
+#: ui/pages.slint
+msgid "Ses seviyesini göster"
+msgstr "إظهار مستوى الصوت"
+
+#: ui/pages.slint
+msgid "Ses değişince kısa bir an pilde"
+msgstr "لحظيًا عند تغيّره"
+
+#: ui/pages.slint
+msgid "Şarjı göster"
+msgstr "إظهار الشحن"
+
+#: ui/pages.slint
+msgid "Takınca ve pil azalınca bir an"
+msgstr "عند التوصيل وانخفاض البطارية"
+
+#: ui/pages.slint
+msgid "Altına inince uyarır"
+msgstr "تحذير دون هذا المستوى"
+
+#: ui/pages.slint
+msgid "Kullanımı göster"
+msgstr "إظهار الاستخدام"
+
+#: ui/pages.slint
+msgid "Bir uygulama kullanırken pilde"
+msgstr "في الشريط أثناء استخدام أي تطبيق لهما"
+
+#: ui/pages.slint
+msgid "Kulaklıkları göster"
+msgstr "إظهار السماعات"
+
+#: ui/pages.slint
+msgid "Galaxy Buds dışındakiler, piliyle"
+msgstr "سماعات غير Galaxy Buds مع مستوى البطارية"
+
+#: ui/pages.slint
+msgid "Ekran görüntüleri"
+msgstr "لقطات الشاشة"
+
+#: ui/pages.slint
+msgid "Pilde göster"
+msgstr "إظهار في الشريط"
+
+#: ui/pages.slint
+msgid "ShareX ve Ekran Alıntısı Aracı"
+msgstr "ShareX وأداة القص"
+
+#: ui/pages.slint
+msgid "Rafa ekle"
+msgstr "إضافة إلى الرف"
+
+#: ui/pages.slint
+msgid "Sonra sürükleyip atmak için"
+msgstr "للسحب والإفلات لاحقًا"
+
+#: ui/pages.slint
+msgid "Canlı etkinlikler"
+msgstr "الأنشطة المباشرة"
+
+#: ui/pages.slint
+msgid "Betikler ve Claude Code pilde"
+msgstr "البرامج النصية وClaude Code في الشريط"
+
+#: ui/pages.slint
+msgid "Claude izinleri"
+msgstr "أذونات Claude"
+
+#: ui/pages.slint
+msgid "Kartta İzin ver / Reddet"
+msgstr "السماح أو الرفض من البطاقة"
+
+#: ui/pages.slint
+msgid "Bekleme"
+msgstr "الانتظار"
+
+#: ui/pages.slint
+msgid "Sonra Claude sorar"
+msgstr "بعدها يسأل Claude"
+
+#: ui/pages.slint
+msgid "Sabah aç"
+msgstr "الفتح صباحًا"
+
+#: ui/pages.slint
+msgid "Günün ilk kilit açılışında"
+msgstr "عند أول فتح للقفل يوميًا"
+
+#: ui/pages.slint
+msgid "Adın"
+msgstr "اسمك"
+
+#: ui/pages.slint
+msgid "Selamlamada"
+msgstr "في التحية"
+
+#: ui/pages.slint
+msgid "Ad"
+msgstr "الاسم"
+
+#: ui/pages.slint
+msgid "Boşta göster"
+msgstr "الإظهار عند الخمول"
+
+#: ui/pages.slint
+msgid "Etkinlik yokken pil gizlenmez"
+msgstr "يبقى الشريط عند غياب الأنشطة"
+
+#: ui/pages.slint
+msgid "Hep göster"
+msgstr "الإظهار دائمًا"
+
+#: ui/pages.slint
+msgid "Diğerlerinin arkasında, yığında"
+msgstr "خلف بقية الأنشطة في المجموعة"
+
+#: ui/pages.slint
+msgid "Hava efektleri"
+msgstr "تأثيرات الطقس"
+
+#: ui/pages.slint
+msgid "Kar, yağmur, güneş, yıldız"
+msgstr "ثلوج وأمطار وشمس ونجوم"
+
+#: ui/pages.slint
+msgid "Konumumu kullan"
+msgstr "استخدام موقعي"
+
+#: ui/pages.slint
+msgid "Seçili şehir öncelikli"
+msgstr "الأولوية للمدينة المختارة"
+
+#: ui/pages.slint
+msgid "Yağmur uyarısı"
+msgstr "تنبيه المطر"
+
+#: ui/pages.slint
+msgid "Başlamadan önce bir an"
+msgstr "قبل هطوله بقليل"
+
+#: ui/pages.slint
+msgid "Bir şehir seç"
+msgstr "اختر مدينة"
+
+#: ui/pages.slint
+msgid "Hava uyarıları"
+msgstr "تنبيهات الطقس"
+
+#: ui/pages.slint
+msgid "Fırtına, rüzgâr, sıcak, don, hava kalitesi"
+msgstr "عواصف ورياح وحر وصقيع وجودة الهواء"
+
+#: ui/pages.slint
+msgid "2 an · tıkla: aç / kapat"
+msgstr "تنبيهان · انقر للتفعيل أو التعطيل"
+
+#: ui/pages.slint
+msgid "İndirmeler"
+msgstr "التنزيلات"
+
+#: ui/pages.slint
+msgid "ilerleme, hız"
+msgstr "التقدّم والسرعة"
+
+#: ui/pages.slint
+msgid "Oyun süresi"
+msgstr "وقت اللعب"
+
+#: ui/pages.slint
+msgid "oynarken ve sonra"
+msgstr "أثناء اللعب وبعده"
+
+#: ui/pages.slint
+msgid "Kütüphaneler"
+msgstr "المكتبات"
+
+#: ui/pages.slint
+msgid "bu bilgisayarda"
+msgstr "على هذا الكمبيوتر"
+
+#: ui/pages.slint
+msgid "bulunamadı"
+msgstr "غير موجود"
+
+#: ui/pages.slint
+msgid "Mağazalar"
+msgstr "المتاجر"
+
+#: ui/pages.slint
+msgid "Kayıt defteri ve kütüphane dosyaları"
+msgstr "سجل ويندوز وملفات المكتبات"
+
+#: ui/pages.slint
+msgid "Yeni Epic launcher'ın klasörü"
+msgstr "مجلد مشغّل Epic الجديد"
+
+#: ui/pages.slint
+msgid "İlerleme, hız ve duraklatma"
+msgstr "التقدّم والسرعة والإيقاف المؤقت"
+
+#: ui/pages.slint
+msgid "Tam ekran değilken pilde"
+msgstr "في الشريط خارج وضع ملء الشاشة"
+
+#: ui/pages.slint
+msgid "Tam ekran"
+msgstr "ملء الشاشة"
+
+#: ui/pages.slint
+msgid "Oyun içi ada"
+msgstr "شريط داخل اللعبة"
+
+#: ui/pages.slint
+msgid "Acil anlar üstte, tıklamayı geçirir"
+msgstr "تنبيهات عاجلة تمر النقرات عبرها"
+
+#: ui/pages.slint
+msgid "Henüz ekran süresi yok"
+msgstr "لا يوجد وقت شاشة بعد"
+
+#: ui/pages.slint
+msgid "uygulamalar öndeyken sayılır"
+msgstr "يُحسب وقت التطبيق في المقدمة"
+
+#: ui/pages.slint
+msgid "Sınır yok"
+msgstr "بلا حد"
+
+#: ui/pages.slint
+msgid "1 sa"
+msgstr "ساعة"
+
+#: ui/pages.slint
+msgid "2 sa"
+msgstr "ساعتان"
+
+#: ui/pages.slint
+msgid "3 sa"
+msgstr "3 ساعات"
+
+#: ui/pages.slint
+msgid "4 sa"
+msgstr "4 ساعات"
+
+#: ui/pages.slint
+msgid "Ekran süresini say"
+msgstr "حساب وقت الشاشة"
+
+#: ui/pages.slint
+msgid "Bu bilgisayarda kalır, bir hafta"
+msgstr "محفوظ محليًا لأسبوع"
+
+#: ui/pages.slint
+msgid "Now Brief'te göster"
+msgstr "إظهار في الملخص اليومي"
+
+#: ui/pages.slint
+msgid "Dünün ya da bugünün toplamı"
+msgstr "إجمالي اليوم أو أمس"
+
+#: ui/pages.slint
+msgid "Sınırlar"
+msgstr "الحدود"
+
+#: ui/pages.slint
+msgid "Sınır uyarıları"
+msgstr "تنبيهات الحدود"
+
+#: ui/pages.slint
+msgid "Sınırı geçince pilde bir an"
+msgstr "تنبيه في الشريط عند تجاوز الحد"
+
+#: ui/pills.slint
+msgid " · Şarj oluyor"
+msgstr " · جارٍ الشحن"
+
+#: ui/pills.slint
+msgid " · Kutu %60"
+msgstr " · العلبة 60%"
+
+#: ui/pills.slint
+msgid " · Çar 21 Eki · 18°"
+msgstr " · الأربعاء 21 تشرين الأول · 18°"
+
+#: ui/pills.slint
+msgid " · Çar 21 Eki"
+msgstr " · الأربعاء 21 تشرين الأول"
+
+#: ui/pills.slint
+msgid " · %48 · 18 MB/sn"
+msgstr " · 48% · 18 م.ب/ث"
+
+#: ui/pills.slint
+msgid " · 2 sa 14 dk oynadın"
+msgstr " · لعبت 2 س 14 د"
+
+#: ui/settings.slint
+msgid "Pebbly+ Ayarları"
+msgstr "إعدادات Pebbly+"
+
+#: ui/settings.slint
+msgid "Aç"
+msgstr "فتح"
+
+#: ui/settings.slint
+msgid "Takip et"
+msgstr "متابعة"
+
+#: ui/settings.slint
+msgid "Takım ara…"
+msgstr "البحث عن فريق…"
+
+#: ui/settings.slint
+msgid "Uygulama ekle, ör. vlc.exe"
+msgstr "أضف تطبيقًا مثل vlc.exe"
+
+#: ui/settings.slint
+msgid "Ayar ara…"
+msgstr "البحث في الإعدادات…"
+
+#: ui/settings.slint
+msgid "Kaydedildi"
+msgstr "تم الحفظ"
+
+#: ui/settings.slint
+msgid "Değişiklikler anında uygulanır"
+msgstr "تُطبّق التغييرات فورًا"
+
+#: ui/settings.slint
+msgid "Açık"
+msgstr "مفعّل"
+
+#: ui/settings.slint
+msgid "Görünüm"
+msgstr "المظهر"
+
+#: ui/settings.slint
+msgid "Genel"
+msgstr "عام"
+
+#: ui/settings.slint
+msgid "Etkinlikler"
+msgstr "الأنشطة"
+
+#: ui/settings.slint
+msgid "Oyunlar"
+msgstr "الألعاب"
+
+#: ui/settings.slint
+msgid "Hakkında"
+msgstr "حول التطبيق"
+
+#: ui/settings.slint
+msgid " ayar"
+msgstr " إعدادات"
+
+#: ui/settings.slint
+msgid "başka bir kelime dene"
+msgstr "جرّب كلمة أخرى"
+
+#: ui/settings.slint
+msgid "Eylemler"
+msgstr "الإجراءات"
+
+#: ui/settings.slint
+msgid "Ayar dosyasını aç"
+msgstr "فتح ملف الإعدادات"
+
+#: ui/settings.slint
+msgid "Günlüğü aç"
+msgstr "فتح السجل"
+
+#: ui/settings.slint
+msgid "Son silineni geri al"
+msgstr "تراجع عن آخر إزالة"
+
+#: ui/settings.slint
+msgid "Varsayılanlara dönülsün mü?"
+msgstr "استعادة الإعدادات الافتراضية؟"
+
+#: ui/settings.slint
+msgid "Bütün ayarlar ilk hallerine döner; takip ettiğin takımlar, gizlediğin uygulamalar ve istisnalar da silinir."
+msgstr "ستُستعاد الإعدادات الافتراضية وتُحذف الفرق التي تتابعها والتطبيقات المخفية والاستثناءات."
+
+#: ui/settings.slint
+msgid "Vazgeç"
+msgstr "إلغاء"
+
+#: src/main.rs
+msgid "Claude Code hook'ları kuruldu. Yeni oturumlarda pilde görünür."
+msgstr "تم ربط Claude Code. تظهر الجلسات الجديدة في الشريط."
+
+#: src/main.rs
+msgid "Claude Code hook'ları kaldırıldı."
+msgstr "أُلغي ربط Claude Code."
+
+#: src/main.rs
+msgid "Kullanım: pebbly.exe claude-hooks install | remove"
+msgstr "الاستخدام ‎pebbly.exe claude-hooks install | remove‎"
+
+#: src/main.rs
+msgid "Claude Code ayarları yazılamadı: {}"
+msgstr "تعذّر حفظ إعدادات Claude Code. {}"
+
+#: src/main.rs
+msgid "Claude Code ayarlarındaki \"hooks\" alanı tanınmadı; dosyaya dokunulmadı."
+msgstr "حقل \"hooks\" في إعدادات Claude Code غير معروف لـ Pebbly+. بقي الملف دون تغيير."
+
+#: src/main.rs
+msgid "Pebbly+ açılamadı: {}\nAyrıntılar: {}"
+msgstr "تعذّر تشغيل Pebbly+. {}\nالتفاصيل {}"
+
+#: src/settings_ui.rs
+msgid "Galaxy Buds"
+msgstr "Galaxy Buds"
+
+#: src/settings_ui.rs
+msgid "Yükseklik 32 DIP"
+msgstr "الارتفاع 32 DIP"
+
+#: src/settings_ui.rs
+msgid "Zemin opaklığı"
+msgstr "عتامة الخلفية"
+
+#: src/settings_ui.rs
+msgid "Zamanlayıcı, kronometre, Buds ve maç pillerinde; medya pili kapağın renginde kalır"
+msgstr "للمؤقت وساعة الإيقاف والسماعات والمباريات. تحتفظ الوسائط بلون الغلاف"
+
+#: src/settings_ui.rs
+msgid "Arkadaki etkinlikleri göster"
+msgstr "إظهار الأنشطة الخلفية"
+
+#: src/settings_ui.rs
+msgid "Öndeki pilin sağından taşan ince şeritler"
+msgstr "تظهر أطرافها يمين الشريط الأمامي"
+
+#: src/settings_ui.rs
+msgid "Vurgu rengi duvar kâğıdının renginden gelir; gri bir duvar kâğıdında seçtiğin renk"
+msgstr "يُستمد اللون من الخلفية. إذا كانت رمادية يُستخدم اللون المختار"
+
+#: src/settings_ui.rs
+msgid "Zamanlayıcı, kronometre ve seçici"
+msgstr "المؤقت وساعة الإيقاف وقائمة الاختيار"
+
+#: src/settings_ui.rs
+msgid "Medya pili ve kartı albüm kapağının rengini alır; kapalıyken uygulamanın rengini"
+msgstr "يستخدم شريط الوسائط وبطاقتها لون الغلاف أو لون التطبيق عند التعطيل"
+
+#: src/settings_ui.rs
+msgid "Kompakt ya da büyük"
+msgstr "مصغّر أو كبير"
+
+#: src/settings_ui.rs
+msgid "Kartın arkasındaki masaüstü bulanıklaşır"
+msgstr "تمويه سطح المكتب خلف البطاقة"
+
+#: src/settings_ui.rs
+msgid "Malzeme koyuluğu"
+msgstr "درجة تعتيم الخلفية"
+
+#: src/settings_ui.rs
+msgid "Bulanık zeminin ne kadar karartılacağı"
+msgstr "درجة دكنة الخلفية المموهة"
+
+#: src/settings_ui.rs
+msgid "Renk doygunluğu"
+msgstr "تشبّع اللون"
+
+#: src/settings_ui.rs
+msgid "Bulanık zeminin renk canlılığı"
+msgstr "مدى حيوية ألوان الخلفية المموهة"
+
+#: src/settings_ui.rs
+msgid "Pilin büyüyüp küçülmesi, kartın açılması, içerik geçişleri"
+msgstr "تمدّد الشريط وانكماشه وفتح البطاقة وتغيّر المحتوى"
+
+#: src/settings_ui.rs
+msgid "Pile sığmayan şarkı adı"
+msgstr "عند تجاوز عنوان الأغنية عرض الشريط"
+
+#: src/settings_ui.rs
+msgid "Kayan başlığın hızı"
+msgstr "سرعة مرور العنوان"
+
+#: src/settings_ui.rs
+msgid "Varsayılan İngilizce; Arapça ve Türkçe de kullanılabilir"
+msgstr "الإنجليزية افتراضيًا، والعربية والتركية متاحتان"
+
+#: src/settings_ui.rs
+msgid "Oturum açınca Pebbly+ kendiliğinden çalışır"
+msgstr "يعمل Pebbly+ تلقائيًا عند تسجيل الدخول"
+
+#: src/settings_ui.rs
+msgid "Zamanlayıcı seçicisini açar"
+msgstr "يفتح قائمة المؤقت"
+
+#: src/settings_ui.rs
+msgid "Tepsi simgesine sol tık"
+msgstr "النقر الأيسر على أيقونة شريط المهام"
+
+#: src/settings_ui.rs
+msgid "Zamanlayıcı seçicisi ya da ayarlar"
+msgstr "قائمة المؤقت أو الإعدادات"
+
+#: src/settings_ui.rs
+msgid "Kart ve etkileşim"
+msgstr "البطاقة والتفاعل"
+
+#: src/settings_ui.rs
+msgid "Fare ayrılınca kartı kapat"
+msgstr "إغلاق البطاقة عند مغادرة المؤشر"
+
+#: src/settings_ui.rs
+msgid "Fare karttan uzaklaşınca kart kapanır"
+msgstr "تُغلق البطاقة عند ابتعاد المؤشر"
+
+#: src/settings_ui.rs
+msgid "Kapanma gecikmesi"
+msgstr "مهلة الإغلاق"
+
+#: src/settings_ui.rs
+msgid "Fare ayrıldıktan sonra kartın kapanma süresi"
+msgstr "مدة انتظار البطاقة قبل إغلاقها بعد ابتعاد المؤشر"
+
+#: src/settings_ui.rs
+msgid "Tekerlek ve kaydırma etkinlik değiştirir"
+msgstr "تبديل النشاط بالعجلة والتمرير"
+
+#: src/settings_ui.rs
+msgid "Pilin ve kartın üstünde; dokunmatik yüzeyde iki parmakla"
+msgstr "فوق الشريط والبطاقة أو بإصبعين على لوحة اللمس"
+
+#: src/settings_ui.rs
+msgid "Seçtiğim etkinlik önde kalsın"
+msgstr "إبقاء النشاط المختار في المقدمة"
+
+#: src/settings_ui.rs
+msgid "Tekerlekle öne aldığın etkinlik yeni bir şey olana dek önde kalır"
+msgstr "يبقى النشاط الذي تختاره بالعجلة في المقدمة حتى يحدث شيء جديد"
+
+#: src/settings_ui.rs
+msgid "Tema"
+msgstr "السمة"
+
+#: src/settings_ui.rs
+msgid "Pil ve kartlar her zaman koyudur"
+msgstr "يبقى الشريط والبطاقات باللون الداكن"
+
+#: src/settings_ui.rs
+msgid "Medyayı göster"
+msgstr "إظهار الوسائط"
+
+#: src/settings_ui.rs
+msgid "Çalan şarkı pilde; tıklayınca medya kartı"
+msgstr "الأغنية الحالية في الشريط. انقر لفتح بطاقة الوسائط"
+
+#: src/settings_ui.rs
+msgid "Başlık, düğmelere kadar uzar"
+msgstr "يمتد العنوان حتى الأزرار"
+
+#: src/settings_ui.rs
+msgid "Başlığın yanında, soluk"
+msgstr "بجانب العنوان بلون خافت"
+
+#: src/settings_ui.rs
+msgid "Kapakla başlık arasındaki çubuklar sesle birlikte oynar"
+msgstr "تتحرك الأعمدة بين الغلاف والعنوان مع الصوت"
+
+#: src/settings_ui.rs
+msgid "Dalgalı ilerleme çubuğu"
+msgstr "شريط تقدّم متموّج"
+
+#: src/settings_ui.rs
+msgid "Çalarken dalgalanır; kapalıyken düz çizgi"
+msgstr "يتموّج أثناء التشغيل ويستقيم عند التعطيل"
+
+#: src/settings_ui.rs
+msgid "Kartta «Sözler» çipi; eşzamanlı sözler lrclib.net'ten gelir"
+msgstr "زر للكلمات في البطاقة مع مزامنة من lrclib.net"
+
+#: src/settings_ui.rs
+msgid "Davranış"
+msgstr "السلوك"
+
+#: src/settings_ui.rs
+msgid "Orta tıkla oynat/durdur"
+msgstr "التشغيل والإيقاف المؤقت بالنقر الأوسط"
+
+#: src/settings_ui.rs
+msgid "Medya pilinin üstünde farenin orta tuşu"
+msgstr "زر الماوس الأوسط فوق شريط الوسائط"
+
+#: src/settings_ui.rs
+msgid "Duraklatınca pilde kalma süresi"
+msgstr "مدة البقاء في الشريط عند الإيقاف المؤقت"
+
+#: src/settings_ui.rs
+msgid "Sonra pil kaybolur; çalınca geri gelir"
+msgstr "يختفي الشريط ثم يعود عند استئناف التشغيل"
+
+#: src/settings_ui.rs
+msgid "Pilde gösterilecek medya uygulamaları"
+msgstr "تطبيقات الوسائط التي تظهر في الشريط"
+
+#: src/settings_ui.rs
+msgid "Ses çıkışı seçicisi"
+msgstr "اختيار مخرج الصوت"
+
+#: src/settings_ui.rs
+msgid "Medya kartındaki çıkış sayfasında görünen cihazlar"
+msgstr "الأجهزة الظاهرة في صفحة المخارج ببطاقة الوسائط"
+
+#: src/settings_ui.rs
+msgid "Geri sayım; süre dolunca alarm"
+msgstr "عد تنازلي مع منبّه عند انتهاء الوقت"
+
+#: src/settings_ui.rs
+msgid "İleri sayım ve tur"
+msgstr "عد تصاعدي مع تسجيل اللفات"
+
+#: src/settings_ui.rs
+msgid "Windows'un alarm ve zil sesleri"
+msgstr "أصوات المنبّه والرنين في ويندوز"
+
+#: src/settings_ui.rs
+msgid "Süre dolunca kart kendiliğinden açılır"
+msgstr "تفتح البطاقة تلقائيًا عند انتهاء الوقت"
+
+#: src/settings_ui.rs
+msgid "Biten zamanlayıcının kartında"
+msgstr "في بطاقة المؤقت المنتهي"
+
+#: src/settings_ui.rs
+msgid "Seçicideki çipler, dakika olarak (1–180)"
+msgstr "المدد المتاحة بالدقائق من 1 إلى 180"
+
+#: src/settings_ui.rs
+msgid "Kartta 00:12,4 gibi; kapalıyken saniyede bir güncellenir"
+msgstr "مثل 00:12.4 في البطاقة. عند التعطيل يُحدّث الوقت كل ثانية"
+
+#: src/settings_ui.rs
+msgid "Buds'ı göster"
+msgstr "إظهار سماعات Buds"
+
+#: src/settings_ui.rs
+msgid "Kulaklığın pili; bağlanınca ve pil azalınca pilde"
+msgstr "بطارية السماعات في الشريط عند الاتصال وانخفاض الشحن"
+
+#: src/settings_ui.rs
+msgid "Hangi Buds: bağlanan ilki ya da seçilen eşleşmiş cihaz"
+msgstr "أول سماعات تتصل أو جهاز مقترن تختاره"
+
+#: src/settings_ui.rs
+msgid "Düşük pil uyarısı"
+msgstr "تحذير انخفاض البطارية"
+
+#: src/settings_ui.rs
+msgid "Bunun altında Buds öne gelir, halkalar kırmızı olur"
+msgstr "دون هذا المستوى تظهر السماعات في المقدمة وتحمرّ الحلقات"
+
+#: src/settings_ui.rs
+msgid "Kulaklık bağlanınca pil kısa süre önde"
+msgstr "يظهر الشريط في المقدمة لحظة اتصال السماعات"
+
+#: src/settings_ui.rs
+msgid "Bir kulaklık çıkınca müzik durur, geri takınca devam eder"
+msgstr "تتوقف الموسيقى عند نزع سماعة وتُستأنف عند إعادتها"
+
+#: src/settings_ui.rs
+msgid "Canlı maçı göster"
+msgstr "إظهار المباريات المباشرة"
+
+#: src/settings_ui.rs
+msgid "Yalnızca takip ettiğin takımlar"
+msgstr "للفرق التي تتابعها فقط"
+
+#: src/settings_ui.rs
+msgid "Sonuçlar ESPN'den gelir"
+msgstr "النتائج من ESPN"
+
+#: src/settings_ui.rs
+msgid "Takip edilenler"
+msgstr "تتم متابعته"
+
+#: src/settings_ui.rs
+msgid "Takip edilen takımlar"
+msgstr "الفرق المتابَعة"
+
+#: src/settings_ui.rs
+msgid "Takip ettiğin takımlar"
+msgstr "الفرق التي تتابعها"
+
+#: src/settings_ui.rs
+msgid "Maçtan önce göster"
+msgstr "الإظهار قبل المباراة"
+
+#: src/settings_ui.rs
+msgid "Pilde başlama saatiyle"
+msgstr "في الشريط مع موعد البداية"
+
+#: src/settings_ui.rs
+msgid "Maç bitince kalma süresi"
+msgstr "مدة البقاء بعد المباراة"
+
+#: src/settings_ui.rs
+msgid "Maç sonu pilde kalma süresi"
+msgstr "مدة عرض النتيجة النهائية في الشريط"
+
+#: src/settings_ui.rs
+msgid "Rakip golünde de an göster"
+msgstr "تنبيه لأهداف الخصم أيضًا"
+
+#: src/settings_ui.rs
+msgid "Pil kısa süre büyür, parıltı olmadan"
+msgstr "يكبر الشريط لحظيًا بلا توهّج"
+
+#: src/settings_ui.rs
+msgid "Takımın gol atınca kısa bir ses çalar"
+msgstr "صوت قصير عند تسجيل فريقك هدفًا"
+
+#: src/settings_ui.rs
+msgid "Pil ve kartlar, tam ekran bir uygulama öndeyken gizlenir"
+msgstr "يختفي الشريط والبطاقات عند استخدام تطبيق بملء الشاشة"
+
+#: src/settings_ui.rs
+msgid "Bu uygulamalar tam ekran olsa da Pebbly+ görünür kalır"
+msgstr "يبقى Pebbly+ ظاهرًا عند عرض هذه التطبيقات بملء الشاشة"
+
+#: src/settings_ui.rs
+msgid "Yeni sürüm varsa indirir, doğrular ve Pebbly+'yi yeniden başlatır"
+msgstr "ينزّل الإصدار الجديد ويتحقق منه ثم يعيد تشغيل Pebbly+"
+
+#: src/settings_ui.rs
+msgid "Günde bir kez GitHub'a yeni sürüm var mı diye sorar"
+msgstr "يتحقق يوميًا من توفر إصدار جديد على GitHub"
+
+#: src/settings_ui.rs
+msgid "Pebbly+'nin günlük dosyası"
+msgstr "ملف سجل Pebbly+"
+
+#: src/settings_ui.rs
+msgid "settings.json"
+msgstr "settings.json"
+
+#: src/settings_ui.rs
+msgid "Varsayılanlara dön"
+msgstr "استعادة الإعدادات الافتراضية"
+
+#: src/settings_ui.rs
+msgid "Takımlar ve listeler de sıfırlanır"
+msgstr "تُعاد تهيئة الفرق والقوائم أيضًا"
+
+#: src/settings_ui.rs
+msgid "Ses değişince seviye kısa bir an pilde görünür"
+msgstr "يظهر مستوى الصوت لحظيًا في الشريط عند تغيّره"
+
+#: src/settings_ui.rs
+msgid "Şarj aleti takılınca ve pil azalınca pil kısa bir an öne gelir"
+msgstr "يظهر الشريط في المقدمة عند توصيل الشاحن وانخفاض البطارية"
+
+#: src/settings_ui.rs
+msgid "Dizüstünün pili bunun altına inince bir kez uyarır"
+msgstr "تنبيه مرة واحدة عند انخفاض بطارية الحاسوب عن هذا المستوى"
+
+#: src/settings_ui.rs
+msgid "Mikrofon ve kamera kullanımı"
+msgstr "استخدام الميكروفون والكاميرا"
+
+#: src/settings_ui.rs
+msgid "Bir uygulama mikrofonu ya da kamerayı kullanırken pilde, uygulamanın adıyla"
+msgstr "يظهر اسم التطبيق في الشريط عند استخدام الميكروفون أو الكاميرا"
+
+#: src/settings_ui.rs
+msgid "pebbly.exe push ve Claude Code'un hook'ları pilde bir etkinlik gösterir"
+msgstr "يعرض أمر pebbly.exe push وتكامل Claude Code نشاطًا في الشريط"
+
+#: src/settings_ui.rs
+msgid "Ekran görüntüsünü göster"
+msgstr "إظهار لقطات الشاشة"
+
+#: src/settings_ui.rs
+msgid "ShareX ya da Ekran Alıntısı Aracı yeni bir görüntü kaydedince pilde kısa bir an; sürükleyip atabilirsin"
+msgstr "تظهر لقطة ShareX أو أداة القص لحظيًا في الشريط ويمكن سحبها منه"
+
+#: src/settings_ui.rs
+msgid "Ekran görüntülerini rafa ekle"
+msgstr "إضافة لقطات الشاشة إلى الرف"
+
+#: src/settings_ui.rs
+msgid "Yeni görüntüler rafa düşer, sonra sürükleyip atmak için"
+msgstr "توضع الصور الجديدة على الرف لسحبها وإفلاتها لاحقًا"
+
+#: src/settings_ui.rs
+msgid "Claude izin isteyince kartında İzin ver / Reddet çıkar"
+msgstr "تظهر خيارات السماح والرفض في بطاقة Claude عند طلب الإذن"
+
+#: src/settings_ui.rs
+msgid "İzin için bekleme"
+msgstr "بانتظار الإذن"
+
+#: src/settings_ui.rs
+msgid "Kart bu kadar cevap bekler, sonra Claude kendi penceresinde sorar"
+msgstr "تنتظر البطاقة ردك لهذه المدة ثم يسأل Claude في نافذته"
+
+#: src/settings_ui.rs
+msgid "Diğer kulaklıkları göster"
+msgstr "إظهار السماعات الأخرى"
+
+#: src/settings_ui.rs
+msgid "Galaxy Buds dışındaki Bluetooth kulaklıklar, pilleriyle"
+msgstr "سماعات بلوتوث غير Galaxy Buds مع مستوى شحنها"
+
+#: src/settings_ui.rs
+msgid "Now Brief"
+msgstr "الملخص اليومي"
+
+#: src/settings_ui.rs
+msgid "Sabah Now Brief"
+msgstr "الملخص الصباحي"
+
+#: src/settings_ui.rs
+msgid "Günün ilk kilit açılışında günaydın kartı: hava, maçlar, müzik"
+msgstr "بطاقة صباحية للطقس والمباريات والموسيقى عند أول فتح للقفل"
+
+#: src/settings_ui.rs
+msgid "Selamlamadaki adın"
+msgstr "اسمك في التحية"
+
+#: src/settings_ui.rs
+msgid "Boşsa Windows hesabındaki ad"
+msgstr "عند تركه فارغًا يُستخدم اسم حسابك في ويندوز"
+
+#: src/settings_ui.rs
+msgid "Boşta saat ve hava"
+msgstr "الساعة والطقس عند الخمول"
+
+#: src/settings_ui.rs
+msgid "Etkinlik yokken pil gizlenmez; saati, tarihi ve havayı gösterir"
+msgstr "يعرض الشريط الوقت والتاريخ والطقس عند غياب الأنشطة"
+
+#: src/settings_ui.rs
+msgid "Havayı hep göster"
+msgstr "إظهار الطقس دائمًا"
+
+#: src/settings_ui.rs
+msgid "Başka etkinlikler varken hava yığının en arkasında durur"
+msgstr "يبقى الطقس في الخلف عند وجود أنشطة أخرى"
+
+#: src/settings_ui.rs
+msgid "Kar, yağmur, güneş ve yıldızlar havanın arkasında hareket eder"
+msgstr "تتحرك الثلوج والأمطار والشمس والنجوم في الخلفية"
+
+#: src/settings_ui.rs
+msgid "Şehrinde yağmur ya da kar başlamadan önce pil bir an öne gelir"
+msgstr "يظهر الشريط في المقدمة قبيل هطول المطر أو الثلج في موقعك"
+
+#: src/settings_ui.rs
+msgid "Fırtına, kuvvetli rüzgâr, aşırı sıcak, don ve kötü hava kalitesi öncesinde pil bir an öne gelir"
+msgstr "تنبيه قبل العواصف والرياح الشديدة والحر الشديد والصقيع وتردي جودة الهواء"
+
+#: src/settings_ui.rs
+msgid "Steam ve Epic'te ilerleme, hız ve duraklatma; bitince Güncellendi"
+msgstr "تقدّم التنزيل وسرعته وتوقفه في Steam وEpic وإشعار عند الاكتمال"
+
+#: src/settings_ui.rs
+msgid "Oyun açıkken pilde; kapanınca ne kadar oynadığın"
+msgstr "تظهر اللعبة في الشريط ثم مدة اللعب عند إغلاقها"
+
+#: src/settings_ui.rs
+msgid "Tam ekranda gol, Claude'un izni, biten zamanlayıcı gibi acil anlar ekranın üstünde birkaç saniye; tıklamayı engellemez"
+msgstr "تظهر التنبيهات العاجلة أعلى الشاشة لثوانٍ أثناء ملء الشاشة، مثل الأهداف وأذونات Claude وانتهاء المؤقت. تمر النقرات إلى التطبيق"
+
+#: src/settings_ui.rs
+msgid "Steam"
+msgstr "Steam"
+
+#: src/settings_ui.rs
+msgid "Steam'in kayıt defteri ve kütüphane dosyaları"
+msgstr "سجل Steam وملفات المكتبة"
+
+#: src/settings_ui.rs
+msgid "Epic Games"
+msgstr "Epic Games"
+
+#: src/settings_ui.rs
+msgid "Ekran süresi"
+msgstr "وقت الشاشة"
+
+#: src/settings_ui.rs
+msgid "Hangi uygulamanın ne kadar önde kaldığı; bu bilgisayarda kalır"
+msgstr "مدة وجود كل تطبيق في المقدمة. تُحفظ محليًا"
+
+#: src/settings_ui.rs
+msgid "Brief'te dünün ya da bugünün ekran süresi"
+msgstr "وقت الشاشة اليوم أو أمس في الملخص"
+
+#: src/settings_ui.rs
+msgid "Uygulama sınırları"
+msgstr "حدود التطبيقات"
+
+#: src/settings_ui.rs
+msgid "Bir uygulama günlük sınırını geçince pilde bir an"
+msgstr "تنبيه في الشريط عند تجاوز التطبيق حده اليومي"
+
+#: src/settings_ui.rs
+msgid "Şehir seçilmemişse hava bilgisayarın bulunduğu yerin; konum Windows'tan, yer adı OpenStreetMap'ten"
+msgstr "إذا لم تختر مدينة، يُستخدم موقع ويندوز واسم المكان من OpenStreetMap"
+
+#: src/settings_ui.rs
+msgid "Hava için şehir"
+msgstr "مدينة الطقس"
+
+#: src/settings_ui.rs
+msgid "Sıcaklık ve gökyüzü bu şehrin; veriler Open-Meteo'dan gelir"
+msgstr "درجة الحرارة وحالة السماء لهذه المدينة من Open-Meteo"
+
+#: src/settings_ui.rs
+msgid "Geçersiz ad"
+msgstr "اسم غير صالح"
+
+#: src/settings_ui.rs
+msgid "{} zaten listede"
+msgstr "{} موجود في القائمة"
+
+#: src/settings_ui.rs
+msgid "Adsız cihaz"
+msgstr "جهاز بلا اسم"
+
+#: src/settings_ui.rs
+msgid "{} · eşleşmemiş"
+msgstr "{} · غير مقترن"
+
+#: src/update.rs
+msgid "{} · denetlenmedi"
+msgstr "{} · لم يتم التحقق"
+
+#: src/update.rs
+msgid "{} hazır · şimdiki {}"
+msgstr "{} جاهز · الحالي {}"
+
+#: src/update.rs
+msgid "{} · güncel"
+msgstr "{} · أحدث إصدار"
+
+#: src/bin/pebbly-settings.rs
+msgid "Şu an çalıyor"
+msgstr "قيد التشغيل الآن"
+
+#: src/bin/pebbly-settings.rs
+msgid "Sürüm {}"
+msgstr "الإصدار {}"
+
+#: src/platform/tray.rs
+msgid "Güncelle: {}"
+msgstr "التحديث {}"
+
+#: src/platform/tray.rs
+msgid "Maç sayfasını aç"
+msgstr "فتح صفحة المباراة"
+
+#: src/platform/tray.rs
+msgid "Maçı gizle"
+msgstr "إخفاء المباراة"
+
+#: src/platform/tray.rs
+msgid "Zamanlayıcı başlat"
+msgstr "بدء مؤقت"
+
+#: src/platform/tray.rs
+msgid "Kronometre başlat"
+msgstr "بدء ساعة الإيقاف"
+
+#: src/platform/tray.rs
+msgid "Ayarlar…"
+msgstr "الإعدادات…"
+
+#: src/platform/tray.rs
+msgid "Çıkış"
+msgstr "خروج"
+
+#: ui/pages.slint
+msgid "{} dk {} sn"
+msgstr "{} د {} ث"
+
+#: ui/pages.slint
+msgid "Hemen"
+msgstr "فورًا"
+
+#: ui/pages.slint
+msgid "Seçiciyi açar"
+msgstr "يفتح قائمة الاختيار"
+
+#: ui/pages.slint
+msgid "Ayarları açar"
+msgstr "يفتح الإعدادات"
+
+#: src/activities/basketball.rs
+msgid "DA"
+msgstr "استراحة"
+
+#: src/activities/basketball.rs
+msgid "Ç{} sonu"
+msgstr "نهاية الربع {}"
+
+#: src/activities/basketball.rs
+msgid "Ç{} {}"
+msgstr "الربع {} {}"
+
+#: src/activities/basketball.rs
+msgid "UZ{}"
+msgstr "إضافي {}"
+
+#: src/activities/basketball.rs
+msgid "UZ"
+msgstr "إضافي"
+
+#: src/activities/basketball.rs
+msgid "{} sonu"
+msgstr "نهاية {}"
+
+#: src/activities/basketball.rs
+msgid "{}. çeyrek sonu"
+msgstr "نهاية الربع {}"
+
+#: src/activities/basketball.rs
+msgid "{}. çeyrek · {}"
+msgstr "الربع {} · {}"
+
+#: src/activities/basketball.rs
+msgid "{}. uzatma"
+msgstr "إضافي {}"
+
+#: src/activities/basketball.rs
+msgid "Uzatma"
+msgstr "وقت إضافي"
+
+#: src/activities/football.rs
+msgctxt "maç"
+msgid "UZ"
+msgstr "إضافي"
+
+#: src/activities/football.rs
+msgid "Şampiyonlar Ligi"
+msgstr "دوري أبطال أوروبا"
+
+#: src/activities/football.rs
+msgid "Avrupa Ligi"
+msgstr "الدوري الأوروبي"
+
+#: src/activities/football.rs
+msgid "Konferans Ligi"
+msgstr "دوري المؤتمر"
+
+#: src/activities/football.rs
+msgid "UEFA Süper Kupa"
+msgstr "كأس السوبر الأوروبي"
+
+#: src/activities/football.rs
+msgid "UEFA Uluslar Ligi"
+msgstr "دوري الأمم الأوروبية"
+
+#: src/activities/football.rs
+msgid "Dünya Kupası Elemeleri"
+msgstr "تصفيات كأس العالم"
+
+#: src/activities/football.rs
+msgid "Dünya Kupası"
+msgstr "كأس العالم"
+
+#: src/activities/football.rs
+msgid "EURO Elemeleri"
+msgstr "تصفيات أمم أوروبا"
+
+#: src/activities/football.rs
+msgid "Hazırlık Maçı"
+msgstr "ودية"
+
+#: src/activities/football.rs
+msgid "{} · Ön Eleme"
+msgstr "{} · تصفيات"
+
+#: src/activities/football.rs
+msgid "İY"
+msgstr "استراحة"
+
+#: src/activities/football.rs
+msgid "MS"
+msgstr "انتهت"
+
+#: src/activities/football.rs
+msgid "ERT"
+msgstr "مؤجلة"
+
+#: src/activities/football.rs
+msgid "İPT"
+msgstr "ملغاة"
+
+#: src/activities/football.rs
+msgid "TAT"
+msgstr "توقفت"
+
+#: src/render/card.rs
+msgid "ŞL"
+msgstr "الأبطال"
+
+#: src/render/card.rs
+msgid "AL"
+msgstr "الأوروبي"
+
+#: src/render/card.rs
+msgid "KL"
+msgstr "المؤتمر"
+
+#: setup/src/install.rs
+msgid "Bu setup dosyasız derlendi (PEBBLY_SETUP_PAYLOAD olmadan)."
+msgstr "بُني المثبّت بلا ملفات. لم يُحدّد PEBBLY_SETUP_PAYLOAD."
+
+#: setup/src/install.rs
+msgid "Bu klasöre yazılamıyor; başka bir yer seç."
+msgstr "تعذرت الكتابة في هذا المجلد. اختر موقعًا آخر."
+
+#: setup/src/install.rs
+msgid "Hazırlanıyor"
+msgstr "جارٍ التحضير"
+
+#: setup/src/install.rs
+msgid "Pebbly+ kapatılıyor"
+msgstr "جارٍ إغلاق Pebbly+"
+
+#: setup/src/install.rs
+msgid "Dosyalar kopyalanıyor"
+msgstr "جارٍ نسخ الملفات"
+
+#: setup/src/install.rs
+msgid "Kaydediliyor"
+msgstr "جارٍ التسجيل"
+
+#: setup/src/install.rs
+msgid "Windows'la başlatma"
+msgstr "التشغيل مع ويندوز"
+
+#: setup/src/install.rs
+msgid "Claude Code bağlanamadı: ayar dosyası açık ya da okunamıyor."
+msgstr "تعذّر ربط Claude Code. ملف إعداداته مفتوح أو غير قابل للقراءة."
+
+#: setup/src/install.rs
+msgid "Pebbly+ başlatılıyor"
+msgstr "جارٍ تشغيل Pebbly+"
+
+#: setup/src/install.rs
+msgid "Pebbly+ açılmadı. Yeniden başlatıp tekrar dene."
+msgstr "تعذّر تشغيل Pebbly+. أعد التشغيل وحاول مجددًا."
+
+#: setup/src/install.rs
+msgid "Ayarlar yazılamadı: {}"
+msgstr "تعذّر حفظ الإعدادات. {}"
+
+#: setup/src/install.rs
+msgid "Windows'la başlatma ayarlanamadı: {}"
+msgstr "تعذّر ضبط التشغيل مع ويندوز. {}"
+
+#: setup/src/install.rs
+msgid "Pebbly+'nin dosyaları değiştirilemedi; Pebbly+'yi kapatıp tekrar dene."
+msgstr "تعذّر استبدال ملفات Pebbly+. أغلق التطبيق وحاول مجددًا."
+
+#: setup/src/main.rs
+msgid "Kurulum dosyası bozuk; yeniden indir."
+msgstr "ملف التثبيت تالف. أعد تنزيله."
+
+#: setup/src/main.rs
+msgid "Kurulum penceresi açılamadı: {}"
+msgstr "تعذّر فتح نافذة التثبيت. {}"
+
+#: setup/src/main.rs
+msgid "Pebbly+'yi kaldır"
+msgstr "إلغاء تثبيت Pebbly+"
+
+#: setup/src/main.rs
+msgid "Pebbly+, kısayolları ve Claude Code bağlantısı kaldırılacak."
+msgstr "سيُزال Pebbly+ واختصاراته وربطه بـ Claude Code."
+
+#: setup/src/main.rs
+msgid "Kaldır"
+msgstr "إلغاء التثبيت"
+
+#: setup/src/main.rs
+msgid "Görev çubuğunda canlı etkinlikler"
+msgstr "الأنشطة المباشرة في شريط المهام"
+
+#: setup/src/main.rs
+msgid "Kur"
+msgstr "تثبيت"
+
+#: setup/src/main.rs
+msgid "v{} kurulu · v{} sürümüne güncellenecek"
+msgstr "الإصدار {} مثبّت · سيُحدّث إلى {}"
+
+#: setup/src/main.rs
+msgid "Bu sürüm zaten kurulu; dosyalar yeniden yazılacak."
+msgstr "هذا الإصدار مثبّت بالفعل. ستُستبدل ملفاته."
+
+#: setup/src/main.rs
+msgid "Onar"
+msgstr "إصلاح"
+
+#: setup/src/main.rs
+msgid "Daha yeni bir sürüm kurulu (v{})."
+msgstr "يتوفر إصدار أحدث على الجهاز (v{})."
+
+#: setup/src/main.rs
+msgid "Yine de kur"
+msgstr "التثبيت على أي حال"
+
+#: setup/src/main.rs
+msgid "Pebbly+ görev çubuğunda. Her şeyi ayarlar penceresinden değiştirebilirsin."
+msgstr "يعمل Pebbly+ في شريط المهام. يمكنك تخصيصه من الإعدادات."
+
+#: setup/src/main.rs
+msgid "Dosyalar yerinde; Pebbly+ başlatılmadı."
+msgstr "اكتمل نسخ الملفات دون تشغيل Pebbly+."
+
+#: setup/src/main.rs
+msgid "Kapat"
+msgstr "إغلاق"
+
+#: setup/src/main.rs
+msgid "Bitir"
+msgstr "إنهاء"
+
+#: setup/src/main.rs
+msgid "Tekrar dene"
+msgstr "إعادة المحاولة"
+
+#: setup/src/main.rs
+msgid "Pebbly+ kapanmadı; görev çubuğundan kapatıp tekrar dene."
+msgstr "لم يُغلق Pebbly+. أغلقه من شريط المهام وحاول مجددًا."
+
+#: setup/src/main.rs
+msgid "Dosyalar siliniyor"
+msgstr "جارٍ حذف الملفات"
+
+#: setup/src/stage.rs
+msgid "Çalan şarkı, kontroller ve şarkı sözleri"
+msgstr "الأغنية الحالية وأزرار التحكم والكلمات"
+
+#: setup/src/stage.rs
+msgid "Ne yaptığı, görev listesi ve izin istekleri"
+msgstr "ما يفعله وقائمة مهامه وطلبات الإذن"
+
+#: setup/src/stage.rs
+msgid "Skor, dakika ve goller anında"
+msgstr "النتيجة والدقيقة والأهداف لحظة بلحظة"
+
+#: setup/src/stage.rs
+msgid "Kulaklıkların ve kutunun pili"
+msgstr "بطارية السماعات والعلبة"
+
+#: setup/src/stage.rs
+msgid "Raf"
+msgstr "الرف"
+
+#: setup/src/stage.rs
+msgid "Dosyaları bırak, sonra istediğin yere sürükle"
+msgstr "أفلت الملفات ثم اسحبها إلى أي مكان"
+
+#: setup/src/system.rs
+msgid "Kayıt yazılamadı: {}"
+msgstr "تعذّرت الكتابة في سجل ويندوز. {}"
+
+#: setup/src/system.rs
+msgid "Kısayol oluşturulamadı: {}"
+msgstr "تعذّر إنشاء الاختصار. {}"
+
+#: setup/src/system.rs
+msgid "Kaldırıcı başlatılamadı: {}"
+msgstr "تعذّر تشغيل أداة إلغاء التثبيت. {}"
+
+#: setup/src/uninstall.rs
+msgid "Kısayollar ve kayıtlar"
+msgstr "الاختصارات وسجل ويندوز"
+
+#: setup/src/uninstall.rs
+msgid "Bazı dosyalar silinemedi (açık olabilirler). Yeniden başlattıktan sonra klasörü elle silebilirsin."
+msgstr "تعذّرت إزالة بعض الملفات. قد تكون مفتوحة. يمكنك حذف المجلد بعد إعادة التشغيل."
+
+#: setup/ui/setup.slint
+msgid "Pebbly+ kurulumu"
+msgstr "تثبيت Pebbly+"
+
+#: setup/ui/setup.slint
+msgid "Windows'la başlat"
+msgstr "التشغيل مع ويندوز"
+
+#: setup/ui/setup.slint
+msgid "Claude Code'a bağlan"
+msgstr "الربط بـ Claude Code"
+
+#: setup/ui/setup.slint
+msgid "Masaüstü kısayolu"
+msgstr "اختصار سطح المكتب"
+
+#: setup/ui/setup.slint
+msgid "Bitince ayarları aç"
+msgstr "فتح الإعدادات بعد الانتهاء"
+
+#: setup/ui/setup.slint
+msgid "Ayarlarımı da sil"
+msgstr "حذف إعداداتي أيضًا"
+
+#: setup/ui/setup.slint
+msgid "Pebbly+ kaldırıldı"
+msgstr "تم إلغاء تثبيت Pebbly+"
+
+#: setup/ui/setup.slint
+msgid "Pebbly+ kuruldu"
+msgstr "تم تثبيت Pebbly+"
+
+#: setup/ui/setup.slint
+msgid "Kaldırma tamamlanamadı"
+msgstr "تعذّر إكمال إلغاء التثبيت"
+
+#: setup/ui/setup.slint
+msgid "Kurulum tamamlanamadı"
+msgstr "تعذّر إكمال التثبيت"
+
+#: setup/ui/setup.slint
+msgid "Değiştir"
+msgstr "تغيير"
+
+#: src/render/pill.rs
+msgid "{} dosya"
+msgstr "{} ملفات"
+
+#: ui/pages.slint
+msgid "Windows 11 gerekir"
+msgstr "يتطلب ويندوز 11"
+
+#: src/main.rs
+msgid "Pebbly+, Windows 10 sürüm 1809 veya sonrasını gerektirir."
+msgstr "يتطلب Pebbly+ ويندوز 10 بإصدار 1809 أو أحدث."
+
+#: src/render/card.rs
+msgid "Bildirim göstermek istiyor"
+msgstr "يريد عرض الإشعارات"
+
+#: src/render/card.rs
+msgid "Yalnızca güvendiğin uygulamalara izin ver."
+msgstr "اسمح للتطبيقات الموثوقة فقط."
+
+#: src/render/card.rs
+msgid "Sustur"
+msgstr "كتم"
+
+#: src/settings_ui.rs
+msgid "Uygulama bildirimleri"
+msgstr "إشعارات التطبيقات"
+
+#: src/settings_ui.rs
+msgid "Diğer uygulamalar 127.0.0.1:20034 üzerinden pilde bildirim gösterebilir; önce sana sorulur"
+msgstr "يمكن للتطبيقات عرض إشعارات في الشريط عبر 127.0.0.1:20034 بعد إذنك"
+
+#: src/settings_ui.rs
+msgid "İzin verilen uygulamalar"
+msgstr "التطبيقات المسموح بها"
+
+#: src/settings_ui.rs
+msgid "Sorduklarında verdiğin cevaplar; tıkla: izin ver / engelle"
+msgstr "قراراتك السابقة. انقر للسماح أو الحظر"
+
+#: ui/pages.slint
+msgid " uygulama · tıkla: izin ver / engelle"
+msgstr " تطبيقات · انقر للسماح أو الحظر"
+
+#: ui/pages.slint
+msgid "bir uygulama sorunca burada görünür"
+msgstr "يظهر التطبيق هنا بعد طلب الإذن"
+
+#: ui/pages.slint
+msgid "sağdan aç"
+msgstr "فعّل الخيار على اليمين"
+
+#: ui/pages.slint
+msgid "İzinli"
+msgstr "مسموح"
+
+#: ui/pages.slint
+msgid "Engelli"
+msgstr "محظور"
+
+#: ui/pages.slint
+msgid "Açıkken, izin verdiğin uygulamalar pilde bildirim gösterebilir. Hangi uygulamalara izin verdiğin ve gösterdikleri senin sorumluluğunda; Pebbly+ yalnızca gösterir."
+msgstr "عند التفعيل يمكن للتطبيقات التي تسمح لها عرض إشعارات في الشريط. أنت مسؤول عن اختيار التطبيقات ومحتواها. يقتصر دور Pebbly+ على العرض."
+
+#: setup/ui/setup.slint
+msgid "Uygulama bildirimlerini aç"
+msgstr "تفعيل إشعارات التطبيقات"
+
+#: setup/ui/setup.slint
+msgid "İzin verdiğin uygulamalar ve gösterdikleri senin sorumluluğunda"
+msgstr "أنت مسؤول عن التطبيقات التي تسمح لها والمحتوى الذي تعرضه"
+
+#: src/app.rs
+msgid "Sen yokken"
+msgstr "أثناء غيابك"
+
+#: src/settings_ui.rs
+msgid "Kilidi açınca, kilitliyken olanlar pilde bir an ve bir listede: Claude, goller, yağmur, indirmeler"
+msgstr "عند فتح القفل يظهر تنبيه ثم قائمة بما حدث أثناء القفل، مثل نشاط Claude والأهداف والمطر والتنزيلات"
+
+#: src/activities/away.rs
+msgid "1 şey"
+msgstr "حدث واحد"
+
+#: src/activities/away.rs
+msgid "{} şey"
+msgstr "{} أحداث"
+
+#: src/activities/away.rs
+msgid "Claude bitti · {}"
+msgstr "أنهى Claude المهمة · {}"
+
+#: src/activities/away.rs
+msgid "{} bitti"
+msgstr "اكتمل {}"
+
+#: src/activities/away.rs
+msgid "Kar başladı"
+msgstr "بدأ تساقط الثلج"
+
+#: src/activities/away.rs
+msgid "Yağmur başladı"
+msgstr "بدأ هطول المطر"
+
+#: src/activities/away.rs
+msgid "{} indirmesi bitti"
+msgstr "اكتمل تنزيل {}"
+
+#: src/activities/away.rs
+msgid "Zamanlayıcı bitti"
+msgstr "انتهى المؤقت"
+
+#: src/activities/away.rs
+msgid "Pil {} kaldı"
+msgstr "البطارية {}"
+
+#: src/render/card.rs
+msgid "+{} daha"
+msgstr "و{} أخرى"
+
+#: ui/pages.slint
+msgid "Kilidi açınca, kilitliyken olanlar"
+msgstr "ملخص ما حدث عند فتح القفل"
+
+#: src/app.rs
+msgid "Paylaşılamadı"
+msgstr "تعذّرت المشاركة"
+
+#: src/activities/shelf.rs
+msgid "Paylaş"
+msgstr "مشاركة"
+
+#: src/activities/shelf.rs
+msgid "Metni kopyala"
+msgstr "نسخ النص"
+
+#: src/activities/shelf.rs
+msgid "Küçült"
+msgstr "تصغير"
+
+#: src/activities/shelf.rs
+msgid "Zip yap"
+msgstr "ضغط ZIP"
+
+#: src/app.rs
+msgid "Okunuyor…"
+msgstr "جارٍ القراءة…"
+
+#: src/app.rs
+msgid "Metin bulunamadı"
+msgstr "لم يُعثر على نص"
+
+#: src/app.rs
+msgid "Kopyalandı"
+msgstr "تم النسخ"
+
+#: src/app.rs
+msgid "Kopyalandı · {} tanıyıcı yok"
+msgstr "تم النسخ · لا يوجد تعرّف على {}"
+
+#: src/app.rs
+msgid "Kopyalanamadı"
+msgstr "تعذّر النسخ"
+
+#: src/app.rs
+msgid "Metin tanıma yok"
+msgstr "التعرّف على النص غير متاح"
+
+#: src/app.rs
+msgid "Açılamadı"
+msgstr "تعذّر الفتح"
+
+#: src/activities/shelf_tools.rs
+msgid "küçük"
+msgstr "صغير"
+
+#: src/activities/shelf_tools.rs
+msgid "{} ve {} dosya"
+msgstr "{} و{} أخرى"
+
+#: src/app.rs
+msgid "Küçültülüyor…"
+msgstr "جارٍ التصغير…"
+
+#: src/app.rs
+msgid "Sıkıştırılıyor…"
+msgstr "جارٍ الضغط…"
+
+#: src/app.rs
+msgid "Zaten küçük"
+msgstr "صغير بالفعل"
+
+#: src/app.rs
+msgid "Küçültülemedi"
+msgstr "تعذّر التصغير"
+
+#: src/app.rs
+msgid "Zip hazır"
+msgstr "ملف ZIP جاهز"
+
+#: src/app.rs
+msgid "{} küçültüldü"
+msgstr "تم تصغير {}"
+
+#: src/app.rs
+msgid "Küçültüldü"
+msgstr "تم التصغير"
+
+#: src/app.rs
+msgid "Zip yapılamadı"
+msgstr "تعذّر الضغط"
+
+#: src/app.rs
+msgid "Zip için çok büyük"
+msgstr "الحجم أكبر من حد ZIP"
+
+#: src/settings_ui.rs
+msgid "Pilde şarkı sözü"
+msgstr "الكلمات في الشريط"
+
+#: src/settings_ui.rs
+msgid "Eşzamanlı söz varken pilde şarkının adı yerine o anki satır kayar"
+msgstr "عند المزامنة يظهر السطر الحالي بدلًا من عنوان الأغنية في الشريط"
+
+#: ui/pages.slint
+msgid "Şarkı sözü"
+msgstr "الكلمات"
+
+#: ui/pages.slint
+msgid "Adın yerine o anki satır"
+msgstr "السطر الحالي بدلًا من العنوان"
+
+#: src/app.rs
+msgid "Haftanın müziği · {}"
+msgstr "موسيقى الأسبوع · {}"
+
+#: src/settings_ui.rs
+msgid "Haftanın müziği"
+msgstr "موسيقى الأسبوع"
+
+#: src/settings_ui.rs
+msgid "En çok dinlenen şarkılar ve sanatçılar; çalanlar bu bilgisayarda sayılır, internete gitmez"
+msgstr "الأغاني والفنانون الأكثر استماعًا. تُحسب البيانات على جهازك ولا تُرسل إلى الإنترنت"
+
+#: src/activities/music.rs
+msgid "1 kez"
+msgstr "مرة واحدة"
+
+#: src/activities/music.rs
+msgid "{} kez"
+msgstr "{} مرات تشغيل"
+
+#: src/activities/music.rs
+msgid "1 parça"
+msgstr "أغنية واحدة"
+
+#: src/activities/music.rs
+msgid "{} parça"
+msgstr "{} أغانٍ"
+
+#: src/activities/music.rs
+msgid "{} · en çok {}"
+msgstr "{} · غالبًا {}"
+
+#: src/render/card.rs
+msgid "Bu hafta"
+msgstr "هذا الأسبوع"
+
+#: src/render/card.rs
+msgid "Bu hafta henüz müzik yok"
+msgstr "لم تستمع إلى موسيقى هذا الأسبوع بعد"
+
+#: ui/pages.slint
+msgid "Çalanlar bu bilgisayarda sayılır"
+msgstr "محسوب على هذا الجهاز"
+
+#: src/activities/transfer.rs
+msgid "Kopyalanıyor"
+msgstr "جارٍ النسخ"
+
+#: src/activities/transfer.rs
+msgid "Taşınıyor"
+msgstr "جارٍ النقل"
+
+#: src/activities/transfer.rs
+msgid "Siliniyor"
+msgstr "جارٍ الحذف"
+
+#: src/activities/transfer.rs
+msgid "Kopyalama bitti"
+msgstr "اكتمل النسخ"
+
+#: src/activities/transfer.rs
+msgid "Taşıma bitti"
+msgstr "اكتمل النقل"
+
+#: src/activities/transfer.rs
+msgid "Silme bitti"
+msgstr "اكتمل الحذف"
+
+#: src/activities/transfer.rs
+msgid "{} · 1 dk'dan az"
+msgstr "{} · أقل من دقيقة"
+
+#: src/settings_ui.rs
+msgid "Dosya kopyalama"
+msgstr "نسخ الملفات"
+
+#: src/settings_ui.rs
+msgid "Kopyalama ilerlemesi"
+msgstr "تقدّم النسخ"
+
+#: src/settings_ui.rs
+msgid "Explorer kopyalar, taşır ya da silerken pilde yüzde ve kalan süre; penceresi küçültülse de"
+msgstr "يعرض الشريط النسبة والوقت المتبقي عند نسخ الملفات أو نقلها أو حذفها في المستكشف حتى لو صغّرت النافذة"
+
+#: ui/pages.slint
+msgid "İlerlemeyi göster"
+msgstr "إظهار التقدّم"
+
+#: ui/pages.slint
+msgid "Explorer'ın penceresi küçültülse de"
+msgstr "حتى عند تصغير النافذة"
+
+#: src/app.rs
+msgid "Claude Code bu bilgisayarda bulunamadı."
+msgstr "لم يُعثر على Claude Code على هذا الجهاز."
+
+#: src/app.rs
+msgid "Claude Code'a giriş yapılmamış: terminalde claude yazıp /login ile bir kez gir."
+msgstr "سجّل الدخول إلى Claude Code بكتابة claude في الطرفية ثم استخدام ‎/login‎."
+
+#: src/app.rs
+msgid "Claude yanıt veremedi."
+msgstr "تعذّر على Claude الرد."
+
+#: src/app.rs
+msgid "Yanıt gelmedi."
+msgstr "لم يصل رد."
+
+#: src/app.rs
+msgid "Kopyala"
+msgstr "نسخ"
+
+#: src/settings_ui.rs
+msgid "Claude'a sor"
+msgstr "اسأل Claude"
+
+#: src/settings_ui.rs
+msgid "Kartta bir yazı kutusu açar, cevap Claude Code'dan akar; pile Ctrl ile tıklamak da açar"
+msgstr "يفتح مربع نص في البطاقة وتظهر الإجابة من Claude Code. يمكنك أيضًا الضغط على Ctrl والنقر على الشريط"
+
+#: src/render/card.rs
+msgid "Enter ile sor"
+msgstr "اضغط Enter للسؤال"
+
+#: src/render/card.rs
+msgid "Bir şey sor…"
+msgstr "اطرح سؤالًا…"
+
+#: src/render/card.rs
+msgid "Düşünüyor…"
+msgstr "يفكر…"
+
+#: ui/pages.slint
+msgid "2 kısayol"
+msgstr "اختصاران"
+
+#: ui/pages.slint
+msgid "soru kartını açar"
+msgstr "يفتح بطاقة السؤال"
+
+#: ui/pages.slint
+msgid "ya da Ctrl + pile tık"
+msgstr "أو انقر على الشريط مع Ctrl"
+
+#: src/update.rs
+msgid "Denetleniyor…"
+msgstr "جارٍ التحقق…"
+
+#: src/update.rs
+msgid "{} indiriliyor…"
+msgstr "جارٍ تنزيل {}…"
+
+#: src/update.rs
+msgid "{} kuruldu · yeniden başlıyor"
+msgstr "تم تثبيت {} · جارٍ إعادة التشغيل"
+
+#: src/update.rs
+msgid "{} indirilemedi"
+msgstr "تعذّر تنزيل {}"
+
+#: src/update.rs
+msgid "{} doğrulanamadı"
+msgstr "تعذّر التحقق من {}"
+
+#: src/update.rs
+msgid "{} kurulamadı"
+msgstr "تعذّر تثبيت {}"
+
+#: src/update.rs
+msgid "{} açılamadı · eski sürüm geri kondu"
+msgstr "تعذّر بدء {} · تم استرجاع الإصدار السابق"
+
+#: src/update.rs
+msgid "Pebbly+ çalışmıyor"
+msgstr "تطبيق Pebbly+ لا يعمل"
+
+#: src/update.rs
+msgid "Pebbly+ yanıt vermedi"
+msgstr "لم يستجب Pebbly+"
+
+#: src/update.rs
+msgid "GitHub'a ulaşılamadı"
+msgstr "تعذّر الاتصال بـ GitHub"
+
+#: ui/pages.slint
+msgid "Denetle"
+msgstr "تحقق"
+
+#: src/activities/buds.rs
+msgid "Gürültü kontrolü"
+msgstr "التحكم بالضوضاء"
+
+#: src/activities/buds.rs
+msgid "Ses düzeyi"
+msgstr "مستوى الصوت"
+
+#: src/activities/buds.rs
+msgid "Sesli komut"
+msgstr "أمر صوتي"
+
+#: src/activities/buds.rs
+msgid "iyi oturuyor"
+msgstr "ملائمة جيدة"
+
+#: src/activities/buds.rs
+msgid "oturmuyor"
+msgstr "غير محكمة"
+
+#: src/activities/buds.rs
+msgid "ölçülemedi"
+msgstr "لم تُفحص"
+
+#: src/activities/buds.rs
+msgid "Ölçülüyor…"
+msgstr "جارٍ القياس…"
+
+#: src/activities/buds.rs
+msgid "İkisi de iyi oturuyor"
+msgstr "السماعتان ملائمتان"
+
+#: src/activities/buds.rs
+msgid "Sol: {} · Sağ: {}"
+msgstr "اليسرى {} · اليمنى {}"
+
+#: src/activities/buds.rs
+msgid "Test tamamlanamadı"
+msgstr "لم يكتمل الفحص"
+
+#: src/activities/buds.rs
+msgid "İki kulaklığı da tak"
+msgstr "ضع السماعتين في أذنيك"
+
+#: src/activities/buds.rs
+msgid "Bir ses çalar, oturuşu ölçer"
+msgstr "يشغّل نغمة ويفحص الملاءمة"
+
+#: src/activities/buds.rs
+msgid "Durdur"
+msgstr "إيقاف"
+
+#: src/activities/buds.rs
+msgid "Yeniden"
+msgstr "إعادة"
+
+#: src/render/card.rs
+msgid "Dokunmatik kontroller"
+msgstr "عناصر تحكم اللمس"
+
+#: src/render/card.rs
+msgid "Dokunup tutma"
+msgstr "اللمس المطوّل"
+
+#: src/render/card.rs
+msgid "Uyum testi"
+msgstr "اختبار الملاءمة"
+
+#: src/activities/buds.rs
+msgid "Bilgisayarda"
+msgstr "على الكمبيوتر"
+
+#: src/activities/buds_controls.rs
+msgid "Bas güçlendirme"
+msgstr "تعزيز الجهير"
+
+#: src/activities/buds_controls.rs
+msgid "Yumuşak"
+msgstr "ناعم"
+
+#: src/activities/buds_controls.rs
+msgid "Dinamik"
+msgstr "ديناميكي"
+
+#: src/activities/buds_controls.rs
+msgid "Net"
+msgstr "نقي"
+
+#: src/activities/buds_controls.rs
+msgid "Tiz güçlendirme"
+msgstr "تعزيز الترددات العالية"
+
+#: src/activities/buds_controls.rs
+msgid "Yaklaşık {}"
+msgstr "حول {}"
+
+#: src/render/card/buds.rs
+msgid "Ekolayzer"
+msgstr "معادل الصوت"
+
+#: src/render/card/buds.rs
+msgid "Kulaklığımı bul"
+msgstr "العثور على سماعاتي"
+
+#: src/render/card/buds.rs
+msgid "Dokunmatik"
+msgstr "اللمس"
+
+#: src/render/card/buds.rs
+msgid "Gelişmiş ayarlar"
+msgstr "إعدادات متقدمة"
+
+#: src/render/card/buds.rs
+msgid "Şarjda"
+msgstr "جارٍ الشحن"
+
+#: src/render/card/buds.rs
+msgid "Kulakta"
+msgstr "في الأذن"
+
+#: src/render/card/buds.rs
+msgid "Kutuda"
+msgstr "في العلبة"
+
+#: src/render/card/buds.rs
+msgid "Dışarıda"
+msgstr "بالخارج"
+
+#: src/render/card/buds.rs
+msgid "Bağlı değil"
+msgstr "غير متصلة"
+
+#: src/render/card/buds.rs
+msgid "Mikrofonu kapat"
+msgstr "كتم الميكروفون"
+
+#: src/render/card/buds.rs
+msgid "Oynat / duraklat"
+msgstr "تشغيل أو إيقاف مؤقت"
+
+#: src/render/card/buds.rs
+msgid "Sonraki parça"
+msgstr "المقطع التالي"
+
+#: src/render/card/buds.rs
+msgid "{} dinleme"
+msgstr "{} من الاستماع"
+
+#: src/render/card/buds.rs
+msgid "Çalıyor"
+msgstr "ترنّ"
+
+#: src/render/card/buds.rs
+msgid "Ortam sesi düzeyi"
+msgstr "مستوى الصوت المحيط"
+
+#: src/render/card/buds.rs
+msgid "Düşük"
+msgstr "منخفض"
+
+#: src/render/card/buds.rs
+msgid "Yüksek"
+msgstr "مرتفع"
+
+#: src/render/card/buds.rs
+msgid "Tek kulaklıkla gürültü kontrolü"
+msgstr "التحكم بالضوضاء بسماعة واحدة"
+
+#: src/render/card/buds.rs
+msgid "Ortam sesini özelleştir"
+msgstr "تخصيص الصوت المحيط"
+
+#: src/render/card/buds.rs
+msgid "Ton"
+msgstr "النغمة"
+
+#: src/render/card/buds.rs
+msgid "Kulaklıklar çalıyor"
+msgstr "السماعتان ترنّان"
+
+#: src/render/card/buds.rs
+msgid "Kulaklıklar yüksek sesle öter"
+msgstr "تصدر السماعتان رنينًا عاليًا"
+
+#: src/render/card/buds.rs
+msgid "Önce kulaklıkları kulağından çıkar"
+msgstr "أخرج السماعات من أذنيك أولًا"
+
+#: src/render/card/buds.rs
+msgid "Solu sustur"
+msgstr "كتم اليسرى"
+
+#: src/render/card/buds.rs
+msgid "Sol susturuldu"
+msgstr "اليسرى مكتومة"
+
+#: src/render/card/buds.rs
+msgid "Sağı sustur"
+msgstr "كتم اليمنى"
+
+#: src/render/card/buds.rs
+msgid "Sağ susturuldu"
+msgstr "اليمنى مكتومة"
+
+#: src/render/card/buds.rs
+msgid "Basılı tutunca bilgisayar şunu yapar:"
+msgstr "إجراء الضغط المطوّل على الكمبيوتر"
+
+#: src/render/card/buds.rs
+msgid "Kenara çift dokunma"
+msgstr "النقر مرتين على الحافة"
+
+#: src/render/card/buds.rs
+msgid "Solda sesi kısar, sağda açar"
+msgstr "خفض الصوت باليسرى ورفعه باليمنى"
+
+#: src/render/card/buds.rs
+msgid "Görüşmede kendi sesini duy"
+msgstr "سماع صوتك في المكالمات"
+
+#: src/render/card/buds.rs
+msgid "Konuşurken sesin kulaklıktan da gelir"
+msgstr "تسمع صوتك أثناء الحديث"
+
+#: src/render/card/buds.rs
+msgid "Kesintisiz bağlantı"
+msgstr "اتصال سلس"
+
+#: src/render/card/buds.rs
+msgid "Galaxy cihazların arasında kendiliğinden geçer"
+msgstr "تبديل تلقائي بين أجهزة Galaxy"
+
+#: src/render/card/buds.rs
+msgid "Model"
+msgstr "الطراز"
+
+#: src/render/card/buds.rs
+msgid "Yazılım sürümü"
+msgstr "إصدار البرنامج"
+
+#: src/render/card/buds.rs
+msgid "Sol kulaklık"
+msgstr "السماعة اليسرى"
+
+#: src/render/card/buds.rs
+msgid "Sağ kulaklık"
+msgstr "السماعة اليمنى"
+
+#: src/settings_ui.rs
+msgid "Bağlantı"
+msgstr "الاتصال"
+
+#: src/settings_ui.rs
+msgid "Kutu açılınca bağlanmayı öner"
+msgstr "اقتراح الاتصال عند فتح العلبة"
+
+#: src/settings_ui.rs
+msgid "Bağlı değilken pilde sorar"
+msgstr "يظهر طلب في الشريط عند انقطاع الاتصال"
+
+#: src/activities/buds_nearby.rs
+msgid "Bağlansın mı?"
+msgstr "هل تريد الاتصال؟"
+
+#: src/activities/buds_nearby.rs
+msgid "Bağlanıyor…"
+msgstr "جارٍ الاتصال…"
+
+#: src/activities/buds_nearby.rs
+msgid "Bağlandı"
+msgstr "متصل"
+
+#: src/activities/buds_nearby.rs
+msgid "Bağlanamadı"
+msgstr "تعذّر الاتصال"
+
+#: src/render/card/buds.rs
+msgid "Kutu açıldı"
+msgstr "فُتحت العلبة"
+
+#: src/render/card/buds.rs
+msgid "Bu bilgisayara bağlansın mı?"
+msgstr "الاتصال بهذا الكمبيوتر؟"
+
+#: src/render/card/buds.rs
+msgid "Şimdi değil"
+msgstr "ليس الآن"
+
+#: src/render/card/buds.rs
+msgid "Bağlan"
+msgstr "اتصال"
+
+#: src/render/card/buds.rs
+msgid "Bağlantıyı kes"
+msgstr "قطع الاتصال"
+
+#: setup/src/install.rs
+msgid "Now Bar'dan taşınıyor"
+msgstr "الانتقال من Now Bar"
+
+#: setup/src/main.rs
+msgid "Now Bar v{} kurulu · Pebbly+'ye geçecek"
+msgstr "إصدار Now Bar المثبّت {} · الانتقال إلى Pebbly+"
+
+#: src/i18n.rs
+msgid "{} ÖÖ"
+msgstr "{} ص"
+
+#: src/i18n.rs
+msgid "{} ÖS"
+msgstr "{} م"
+
+#: src/settings_ui.rs
+msgid "Saat"
+msgstr "الساعة"
+
+#: src/settings_ui.rs
+msgid "Saat biçimi"
+msgstr "تنسيق الوقت"
+
+#: src/settings_ui.rs
+msgid "Otomatik: Windows'unki; 24 ya da 12 saat"
+msgstr "حسب ويندوز أو بنظام 24 أو 12 ساعة"
+
+#: ui/pages.slint
+msgid "24 saat"
+msgstr "24 ساعة"
+
+#: ui/pages.slint
+msgid "12 saat"
+msgstr "12 ساعة"
+
+#: src/settings_ui.rs
+msgid "Görev çubuğunun solu, ortası ya da sağı; Otomatik simgelere göre"
+msgstr "يسار شريط المهام أو وسطه أو يمينه. الوضع التلقائي يتبع الأيقونات"
+
+#: src/settings_ui.rs
+msgid "Kaydırma"
+msgstr "الإزاحة"
+
+#: src/settings_ui.rs
+msgid "Konumundan sola ya da sağa"
+msgstr "إلى يمين موضعه أو يساره"
+
+#: ui/pages.slint
+msgid "Otomatik: simgelere göre"
+msgstr "تلقائي حسب الأيقونات"
+
+#: ui/pages.slint
+msgid "Orta"
+msgstr "الوسط"
+
+#: src/settings_ui.rs
+msgid "Ekran"
+msgstr "الشاشة"
+
+#: src/settings_ui.rs
+msgid "Pilin olduğu görev çubuğu: ana ekranınki ya da başka bir ekranınki"
+msgstr "عرض الشريط في شريط مهام الشاشة الرئيسية أو شاشة أخرى"
+
+#: src/settings_ui.rs
+msgid "Ana ekran"
+msgstr "الرئيسية"
+
+#: src/settings_ui.rs
+msgid "Ekran {}"
+msgstr "الشاشة {}"
+
+#: src/settings_ui.rs
+msgid "Tek görev çubuğu"
+msgstr "شريط مهام واحد فقط"
+
+#: src/settings_ui.rs
+msgid "Başka ekrana geç"
+msgstr "النقل إلى شاشة أخرى"
+
+#: src/settings_ui.rs
+msgid "Pilin ekranı tam ekranken pil, görev çubuğu olan başka bir ekrana geçer; uygulama kapanınca döner"
+msgstr "عند ملء الشاشة ينتقل الشريط إلى شاشة أخرى فيها شريط مهام ويعود عند إغلاق التطبيق"
+
+#: ui/pages.slint
+msgid "Görev çubuğu olan bir ekrana"
+msgstr "إلى شاشة فيها شريط مهام"
+
+#: src/settings_ui.rs
+msgid "Uygulamaya geç"
+msgstr "فتح التطبيق"
+
+#: src/settings_ui.rs
+msgid "Kapağa ya da uygulamanın adına tıklayınca çalan uygulamanın penceresi öne gelir"
+msgstr "انقر على الغلاف أو اسم التطبيق لإحضار نافذة المشغّل إلى المقدمة"
+
+#: ui/pages.slint
+msgid "Kapağa ya da ada tıklayınca"
+msgstr "انقر على الغلاف أو الاسم"
+
+#: ui/pages.slint src/settings_ui.rs
+msgid "Parlaklık"
+msgstr "سطوع الشاشة"
+
+#: ui/pages.slint
+msgid "parlaklık değişince, bir an"
+msgstr "لحظيًا عند تغيّره"
+
+#: ui/pages.slint src/settings_ui.rs
+msgid "Parlaklığı göster"
+msgstr "إظهار السطوع"
+
+#: ui/pages.slint
+msgid "Parlaklık değişince kısa bir an pilde"
+msgstr "لحظيًا عند تغيّره"
+
+#: src/settings_ui.rs
+msgid "Ekran parlaklığı değişince seviye kısa bir an pilde görünür"
+msgstr "يعرض الشريط مستوى سطوع الشاشة لحظيًا عند تغيّره"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Batarya"
+msgstr "البطارية"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Güç değişiklikleri ve pil uyarıları"
+msgstr "تغيّر مصدر الطاقة وتنبيهات البطارية"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Pil bildirimleri"
+msgstr "إشعارات البطارية"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Kısa süre pilde göster"
+msgstr "إظهار لحظي في الشريط"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Şarja takınca"
+msgstr "عند توصيل الشاحن"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Şarjdan çıkarınca"
+msgstr "عند فصل الشاحن"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Hedefe ulaşınca"
+msgstr "عند بلوغ النسبة المستهدفة"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Düşük ve kritik pil"
+msgstr "تنبيهات الانخفاض والمستوى الحرج"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Şarj hedefi"
+msgstr "حد الشحن الكامل"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Şarjı sınırlamaz"
+msgstr "للتنبيه فقط"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Kritik pil"
+msgstr "مستوى البطارية الحرج"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Bu düzeyde veya altında"
+msgstr "عند هذا المستوى أو أقل"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Pil göstergesi"
+msgstr "عرض البطارية"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Özette göster"
+msgstr "إظهار في الملخص اليومي"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Pili hep göster"
+msgstr "إبقاء ضمن مجموعة الأشرطة"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Pil düzeyleri"
+msgstr "حدود البطارية"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Pilde çalışıyor"
+msgstr "على البطارية"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Prize takılı"
+msgstr "موصول بالكهرباء"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Hedefe ulaşıldı"
+msgstr "بلغت النسبة المستهدفة"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Tam dolu"
+msgstr "اكتمل الشحن"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Kritik düzey"
+msgstr "حرج"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Son 24 saat"
+msgstr "آخر 24 ساعة"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Şimdi"
+msgstr "الآن"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "24 sa önce"
+msgstr "قبل 24 س"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "12 sa önce"
+msgstr "قبل 12 س"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "6 sa önce"
+msgstr "قبل 6 س"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "18 sa önce"
+msgstr "قبل 18 س"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Kalan süre"
+msgstr "الوقت المتبقي"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Pil kullanımı"
+msgstr "الاستهلاك"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Ortalama tüketim"
+msgstr "متوسط الاستهلاك"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Güç kaynağı"
+msgstr "مصدر الطاقة"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Pil gücü"
+msgstr "البطارية"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Şebeke"
+msgstr "الكهرباء"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Pilde geçen süre"
+msgstr "مدة العمل على البطارية"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Şarj süresi"
+msgstr "مدة التوصيل"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Hedef"
+msgstr "الهدف"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Kritik"
+msgstr "حرج"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "{} kaldı"
+msgstr "بقي {}"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "{} / sa"
+msgstr "{} في الساعة"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "İzlenen süre"
+msgstr "مدة الرصد"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Pil sağlığı"
+msgstr "صحة البطارية"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Döngü sayısı"
+msgstr "عدد دورات الشحن"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Hedefe kalan süre"
+msgstr "الوقت حتى الهدف"

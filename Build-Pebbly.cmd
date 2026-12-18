@@ -1,10 +1,10 @@
 @echo off
 setlocal
 pushd "%~dp0" || exit /b 1
-set "PEBBLY_VERSION=1.0.0"
+set "PEBBLY_VERSION=1.1.0"
 set "CARGO_TARGET_DIR=%CD%\target"
 set "PEBBLY_SETUP_PAYLOAD="
-title Pebbly+ v1.0.0 - Build installer
+title Pebbly+ v1.1.0 - Build installer
 where cargo >nul 2>nul
 if errorlevel 1 (
     echo Please install Rust stable for Windows MSVC and Visual Studio C++ Build Tools first.

@@ -244,7 +244,7 @@ export component Pill inherits Rectangle {
             width: parent.width - (root.kind == 1 || root.kind == 2 ? 70 : 48) * root.u;
             height: root.ph;
             // The Buds and charging pills use the media pill's pair: "%80 · Şarj oluyor".
-            spacing: (root.kind == 3 || root.kind == 6 ? 0 : 7) * root.u;
+            spacing: (root.kind == 3 || root.kind == 6 ? (Theme.rtl ? 5 : 0) : 7) * root.u;
             alignment: start;
             PLabel {
                 text: root.kind == 1 ? "04:32" : root.kind == 2 ? (Store.tenths ? "00:12,4" : "00:12") : root.kind == 6 ? @tr("%{}", root.battery-pct) : root.kind == 7 ? "Discord" : @tr("%{}", 85) + " · " + @tr("%{}", 80);
@@ -253,7 +253,7 @@ export component Pill inherits Rectangle {
                 font-weight: root.kind == 3 || root.kind == 6 ? 600 : 700;
             }
             if root.kind != 3 || Store.buds-case: PLabel {
-                text: root.kind == 1 ? @tr("Zamanlayıcı") : root.kind == 2 ? @tr("Kronometre") : root.kind == 6 ? " · " + root.battery-caption : root.kind == 7 ? @tr("Mikrofon") : @tr(" · Kutu %60");
+                text: root.kind == 1 ? @tr("Zamanlayıcı") : root.kind == 2 ? @tr("Kronometre") : root.kind == 6 ? (Theme.rtl ? root.battery-caption : " · " + root.battery-caption) : root.kind == 7 ? @tr("Mikrofon") : @tr(" · Kutu %60");
                 font-size: (root.kind == 3 || root.kind == 6 ? 12.5 : 12) * root.u;
                 color: root.kind == 3 || root.kind == 6 ? #FFFFFFB3 : #FFFFFFCC;
                 overflow: elide;

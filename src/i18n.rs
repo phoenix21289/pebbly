@@ -1,6 +1,4 @@
-//! The interface's language. Every string in the code is Turkish (the source); English comes from
-//! `i18n/en/LC_MESSAGES/pebbly-ui.po`, built into a table at compile time. The settings window's
-//! Slint strings use the same file through Slint's bundled translations.
+//! Turkish source strings with English and Arabic catalogs shared by Rust, Settings and Setup.
 
 use std::cell::Cell;
 use std::fmt::Display;
@@ -14,9 +12,10 @@ pub use po::parse_po;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Language {
-    #[default]
     Turkish,
+    #[default]
     English,
+    Arabic,
 }
 
 impl Language {
@@ -25,21 +24,29 @@ impl Language {
         match self {
             Language::Turkish => "tr",
             Language::English => "en",
+            Language::Arabic => "ar",
         }
+    }
+
+    /// Slint uses the empty locale for the original source strings.
+    pub fn bundle(self) -> &'static str {
+        if self == Self::Turkish { "" } else { self.code() }
     }
 }
 
-/// The settings' choice: Windows' own language, or one of the two.
+/// English on first launch. Retain Auto for users who follow Windows.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum LanguagePick {
     #[default]
-    Auto,
-    Turkish,
     English,
+    Arabic,
+    Turkish,
+    Auto,
 }
 
-static LANGUAGE: AtomicU8 = AtomicU8::new(0);
+// Unit tests use source text unless they opt into another language.
+static LANGUAGE: AtomicU8 = AtomicU8::new(if cfg!(test) { Language::Turkish as u8 } else { Language::English as u8 });
 
 thread_local! {
     /// A test's language (tests run in parallel threads; the process-wide one stays Turkish).
@@ -47,33 +54,41 @@ thread_local! {
 }
 
 include!(concat!(env!("OUT_DIR"), "/en.rs"));
+include!(concat!(env!("OUT_DIR"), "/ar.rs"));
 
 /// The language the interface speaks now.
 pub fn lang() -> Language {
-    OVERRIDE.with(Cell::get).unwrap_or(if LANGUAGE.load(Ordering::Relaxed) == 1 { Language::English } else { Language::Turkish })
+    OVERRIDE.with(Cell::get).unwrap_or_else(|| match LANGUAGE.load(Ordering::Relaxed) {
+        n if n == Language::Arabic as u8 => Language::Arabic,
+        n if n == Language::Turkish as u8 => Language::Turkish,
+        _ => Language::English,
+    })
 }
 
 pub fn set_language(l: Language) {
-    LANGUAGE.store(u8::from(l == Language::English), Ordering::Relaxed);
+    LANGUAGE.store(l as u8, Ordering::Relaxed);
 }
 
-/// The language a setting picks: for `Auto`, Turkish only on a Turkish Windows.
-pub fn pick(p: LanguagePick, windows_turkish: bool) -> Language {
+fn pick(p: LanguagePick, windows_language: u16) -> Language {
     match p {
         LanguagePick::Turkish => Language::Turkish,
         LanguagePick::English => Language::English,
-        LanguagePick::Auto if windows_turkish => Language::Turkish,
-        LanguagePick::Auto => Language::English,
+        LanguagePick::Arabic => Language::Arabic,
+        LanguagePick::Auto => match windows_language & 0x3ff {
+            0x1f => Language::Turkish,
+            0x01 => Language::Arabic,
+            _ => Language::English,
+        },
     }
 }
 
-/// The language a setting gives on this PC: `PEBBLY_LANG` ("tr" or "en": the dev sheets and the
-/// setup's shots in either language) first, else [`pick`] with Windows' own.
+/// PEBBLY_LANG overrides the persisted choice for off-screen previews.
 pub fn chosen(p: LanguagePick) -> Language {
     match std::env::var("PEBBLY_LANG").as_deref() {
+        Ok("ar") => Language::Arabic,
         Ok("en") => Language::English,
         Ok("tr") => Language::Turkish,
-        _ => pick(p, windows_is_turkish()),
+        _ => pick(p, unsafe { GetUserDefaultUILanguage() }),
     }
 }
 
@@ -90,22 +105,27 @@ pub fn in_language<R>(l: Language, f: impl FnOnce() -> R) -> R {
 }
 
 /// `s` in the interface's language: the English for it, or `s` itself (in Turkish, and for a
-/// string the `.po` doesn't have yet).
-pub fn tr(s: &str) -> &str {
-    if lang() == Language::Turkish {
-        return s;
+fn translated<'a>(ctx: Option<&str>, s: &'a str) -> &'a str {
+    let lookup = |table: &'static [(&'static str, &'static str)]| {
+        table.binary_search_by(|(key, _)| match ctx {
+            Some(c) => key.bytes().cmp(c.bytes().chain(std::iter::once(4u8)).chain(s.bytes())),
+            None => (*key).cmp(s),
+        }).ok().map(|i| table[i].1)
+    };
+    match lang() {
+        Language::Turkish => s,
+        Language::English => lookup(EN).unwrap_or(s),
+        Language::Arabic => lookup(AR).or_else(|| lookup(EN)).unwrap_or(s),
     }
-    EN.binary_search_by(|(turkish, _)| (*turkish).cmp(s)).map_or(s, |i| EN[i].1)
 }
 
-/// `s` in the interface's language where the same Turkish means another thing elsewhere ("Kapalı":
-/// "Off" for a switch, "Overcast" for the sky): the `.po` entry with `ctx` as its msgctxt.
+pub fn tr(s: &str) -> &str {
+    translated(None, s)
+}
+
+/// Disambiguate identical source words such as "Kapalı" (off or overcast).
 pub fn trc<'a>(ctx: &str, s: &'a str) -> &'a str {
-    if lang() == Language::Turkish {
-        return s;
-    }
-    let key = || ctx.bytes().chain(std::iter::once(4u8)).chain(s.bytes());
-    EN.binary_search_by(|(k, _)| k.bytes().cmp(key())).map_or(s, |i| EN[i].1)
+    translated(Some(ctx), s)
 }
 
 /// `pattern` in the interface's language, its holes filled with `args` (see [`fill`]).
@@ -123,7 +143,7 @@ pub const fn n_(s: &str) -> &str {
 pub fn percent(v: impl Display) -> String {
     match lang() {
         Language::Turkish => format!("%{v}"),
-        Language::English => format!("{v}%"),
+        Language::English | Language::Arabic => format!("{v}%"),
     }
 }
 
@@ -131,7 +151,7 @@ pub fn percent(v: impl Display) -> String {
 pub fn decimal_sep() -> char {
     match lang() {
         Language::Turkish => ',',
-        Language::English => '.',
+        Language::English | Language::Arabic => '.',
     }
 }
 
@@ -140,7 +160,7 @@ pub fn decimal1(v: f64) -> String {
     let s = format!("{v:.1}");
     match lang() {
         Language::Turkish => s.replace('.', ","),
-        Language::English => s,
+        Language::English | Language::Arabic => s,
     }
 }
 
@@ -180,12 +200,6 @@ pub fn fill(pattern: &str, args: &[&dyn Display]) -> String {
 extern "system" {
     fn GetUserDefaultUILanguage() -> u16;
     fn GetLocaleInfoEx(locale: *const u16, lctype: u32, data: *mut u16, len: i32) -> i32;
-}
-
-/// Windows' user interface language is Turkish.
-pub fn windows_is_turkish() -> bool {
-    // LANG_TURKISH in the low 10 bits of the language id.
-    unsafe { GetUserDefaultUILanguage() & 0x3FF == 0x1F }
 }
 
 /// The settings' choice for times of day: Windows' own clock, or one of the two.
@@ -354,10 +368,44 @@ mod tests {
 
     #[test]
     fn the_language_follows_the_setting_or_windows() {
-        assert_eq!(pick(LanguagePick::Auto, true), Language::Turkish);
-        assert_eq!(pick(LanguagePick::Auto, false), Language::English);
-        assert_eq!(pick(LanguagePick::English, true), Language::English);
-        assert_eq!(pick(LanguagePick::Turkish, false), Language::Turkish);
+        assert_eq!(pick(LanguagePick::Auto, 0x041f), Language::Turkish);
+        assert_eq!(pick(LanguagePick::Auto, 0x0801), Language::Arabic);
+        assert_eq!(pick(LanguagePick::Auto, 0x0409), Language::English);
+        assert_eq!(pick(LanguagePick::default(), 0x0801), Language::English);
+        assert_eq!(pick(LanguagePick::Arabic, 0x0409), Language::Arabic);
+        assert_eq!(pick(LanguagePick::Turkish, 0x0409), Language::Turkish);
+    }
+
+    #[test]
+    fn arabic_catalog_and_language_switch() {
+        assert_eq!(AR.len(), EN.len());
+        for ((k, text), (source, en)) in AR.iter().zip(EN) {
+            assert_eq!(k, source);
+            assert!(!text.trim().is_empty(), "{k}");
+            assert_eq!(text.matches('{').count(), en.matches('{').count(), "{k}");
+        }
+        in_language(Language::Arabic, || {
+            assert_eq!(lang().bundle(), "ar");
+            assert_eq!(tr("Dil"), "اللغة");
+            assert_eq!(trc("hava", "Kapalı"), "غائم");
+            assert_eq!(trf("{} dk", &[&5]), "5 د");
+            assert_eq!(percent(64), "64%");
+            in_twelve_hour(|| assert_eq!(time_of_day(57600), "4:00 م"));
+            in_language(Language::English, || assert_eq!(tr("Dil"), "Language"));
+            assert_eq!(tr("Dil"), "اللغة");
+        });
+    }
+
+    #[test]
+    fn saved_choice_survives_reopening() {
+        use crate::settings::Settings;
+        let mut s: Settings = serde_json::from_str("{}").unwrap();
+        assert_eq!(s.language, LanguagePick::English);
+        for p in [LanguagePick::Arabic, LanguagePick::English, LanguagePick::Turkish, LanguagePick::Auto] {
+            s.language = p;
+            let restored: Settings = serde_json::from_str(&serde_json::to_string(&s).unwrap()).unwrap();
+            assert_eq!(restored.language, p);
+        }
     }
 
     /// The string literal starting at `text[at]` (a quote), escapes undone, and where it ends.

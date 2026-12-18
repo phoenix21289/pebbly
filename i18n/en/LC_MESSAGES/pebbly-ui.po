@@ -2178,8 +2178,8 @@ msgid "Kayan başlığın hızı"
 msgstr "How fast the title scrolls"
 
 #: src/settings_ui.rs
-msgid "Otomatik: Windows'unki; Türkçe ya da İngilizce"
-msgstr "Automatic: Windows' own; Turkish or English"
+msgid "Varsayılan İngilizce; Arapça ve Türkçe de kullanılabilir"
+msgstr "English by default. Arabic and Turkish are also available."
 
 #: src/settings_ui.rs
 msgid "Oturum açınca Pebbly+ kendiliğinden çalışır"
