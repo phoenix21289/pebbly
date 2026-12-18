@@ -354,7 +354,7 @@ export component SettingsWindow inherits Window {
                             title: @tr("Sistem");
                             glyph: "\u{E770}";
                             current: Store.page == 8;
-                            off: !Store.volume-moment && !Store.power-moment && !Store.privacy-on && !Store.headsets-on;
+                            off: !Store.volume-moment && !Store.brightness-moment && !Store.power-moment && !Store.privacy-on && !Store.headsets-on;
                             clicked => { root.go(8); }
                         }
                         SideItem {

@@ -248,9 +248,19 @@ pub struct Settings {
     // Sistem
     /// The pill shows the level for a moment when the volume changes.
     pub volume_moment: bool,
+    /// Show system brightness changes independently of volume.
+    pub brightness_moment: bool,
     /// The pill shows the battery for a moment on plug-in and when it runs low.
     pub power_moment: bool,
     pub power_low_pct: u8,
+    pub power_full_pct: u8,
+    pub power_critical_pct: u8,
+    pub power_in_brief: bool,
+    pub power_pinned: bool,
+    pub power_plug: bool,
+    pub power_unplug: bool,
+    pub power_target: bool,
+    pub power_alerts: bool,
     /// An app using the microphone or the camera shows in the pill.
     pub privacy_on: bool,
     /// Battery of Bluetooth headsets other than the Galaxy Buds.
@@ -398,8 +408,17 @@ impl Default for Settings {
             match_opponent_moment: true,
             match_goal_sound: "tada".into(),
             volume_moment: true,
+            brightness_moment: true,
             power_moment: true,
             power_low_pct: 15,
+            power_full_pct: 100,
+            power_critical_pct: 5,
+            power_in_brief: true,
+            power_pinned: false,
+            power_plug: true,
+            power_unplug: true,
+            power_target: true,
+            power_alerts: true,
             privacy_on: true,
             headsets_on: true,
             idle_clock: true,
@@ -468,7 +487,9 @@ impl Settings {
         self.buds_front_on_connect_s = self.buds_front_on_connect_s.min(60);
         self.match_show_before_min = self.match_show_before_min.min(180);
         self.match_keep_after_min = self.match_keep_after_min.min(120);
-        self.power_low_pct = self.power_low_pct.clamp(5, 50);
+        self.power_low_pct = self.power_low_pct.clamp(2, 99);
+        self.power_critical_pct = self.power_critical_pct.clamp(1, self.power_low_pct - 1);
+        self.power_full_pct = self.power_full_pct.clamp(self.power_low_pct + 1, 100);
         self.wellbeing_limits.retain(|l| l.minutes > 0 && !l.exe.trim().is_empty());
         for l in &mut self.wellbeing_limits {
             l.minutes = l.minutes.min(24 * 60);
@@ -931,7 +952,7 @@ mod tests {
     #[test]
     fn new_settings_default_and_clamp() {
         let old: Settings = serde_json::from_str(r#"{"enabled": true, "media_card_wave": false}"#).unwrap();
-        assert!(old.media_lyrics && old.media_waveform && old.volume_moment && old.power_moment && old.privacy_on && old.headsets_on);
+        assert!(old.media_lyrics && old.media_waveform && old.volume_moment && old.brightness_moment && old.power_moment && old.privacy_on && old.headsets_on);
         assert!(old.weather_in_stack && old.weather_effects, "an older file: the weather in the stack, moving");
         assert!(old.brief_morning && old.brief_name.is_empty(), "an older file: the morning brief, the Windows name");
         let s = Settings { brief_name: "  Ekin Mehmet Ali Yılmaz Uzun Bir Ad  ".into(), ..Settings::default() }.sanitized();
@@ -941,9 +962,15 @@ mod tests {
         assert!(old.island_on, "an older file: the island over fullscreen apps");
         assert_eq!(old.power_low_pct, 15);
         let s = Settings { power_low_pct: 99, settings_page: 8, ..Settings::default() }.sanitized();
-        assert_eq!((s.power_low_pct, s.settings_page), (50, 8), "Sistem is page 8");
+        assert_eq!((s.power_low_pct, s.settings_page), (99, 8), "Sistem is page 8");
         let s = Settings { power_low_pct: 1, settings_page: crate::settings_ui::LAST_PAGE + 1, ..Settings::default() }.sanitized();
-        assert_eq!((s.power_low_pct, s.settings_page), (5, 0));
+        assert_eq!((s.power_low_pct, s.settings_page), (2, 0));
+        assert_eq!((s.power_critical_pct, s.power_full_pct), (1, 100));
+        let s = Settings { power_low_pct: 30, power_critical_pct: 40, power_full_pct: 10, ..Settings::default() }.sanitized();
+        assert_eq!((s.power_critical_pct, s.power_low_pct, s.power_full_pct), (29, 30, 31));
+        let choices = Settings { power_full_pct: 80, power_low_pct: 22, power_critical_pct: 9, ..Settings::default() };
+        let saved = parse(&serde_json::to_string(&choices).unwrap());
+        assert_eq!((saved.power_full_pct, saved.power_low_pct, saved.power_critical_pct), (80,22,9));
     }
 
     /// v2 window: a followed team keeps its league; the window remembers its page and whether

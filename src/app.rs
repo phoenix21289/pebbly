@@ -107,10 +107,10 @@ use crate::render::morph::{Morph, SHADOW_BLUR_DIP, SHADOW_DY_DIP};
 use crate::render::motion::{speed_factor, spring_at, SPRING_DURATION_S};
 use crate::render::pill::{layout_for, waveform_levels, PillButton, PillContent, PillLayout, PillVisual, MAX_SLIVERS, PILL_H_DIP, SLIVER_STEP_DIP};
 
-/// Widest and tallest card (370 DIP; a full Now Brief, screen time included, is 566 tall); the
+/// Widest and tallest card (370 DIP; a full Now Brief, screen time included, is 634 tall); the
 /// card window is that plus shadow room and never resizes.
 const CARD_FRAME_W_DIP: f32 = 370.0;
-const CARD_FRAME_H_DIP: f32 = 570.0;
+const CARD_FRAME_H_DIP: f32 = 640.0;
 const CARD_GAP_DIP: f32 = 12.0;
 /// The pill keeps this far from the taskbar's buttons and tray.
 const ITEM_GAP_DIP: f32 = 8.0;
@@ -159,6 +159,7 @@ const TIMER_WALLPAPER: usize = 16;
 const WALLPAPER_EVERY_MS: u32 = 600_000;
 /// The week's music looks at the players this often (and whenever they change), and is written
 /// this often while something plays.
+const TIMER_BATTERY: usize = 20;
 const TIMER_MUSIC: usize = 17;
 const MUSIC_EVERY_MS: u32 = 30_000;
 const MUSIC_SAVE_MS: u64 = 300_000;
@@ -204,6 +205,7 @@ enum OpenCard {
     Brief,
     /// Dijital Denge: today's screen time, the week, the apps.
     Wellbeing,
+    Battery,
     /// What happened while the PC was locked.
     Away,
     /// The week's music.
@@ -774,8 +776,11 @@ pub struct App {
     show_lyrics: bool,
     /// The last volume change: level (%), muted, when (ms).
     volume_moment: Option<(u8, bool, u64)>,
+    brightness: crate::platform::brightness::Monitor,
+    brightness_moment: Option<(u8, u64)>,
     /// The battery (`None` without one) and the last charging / low moment (when, ms).
     power: Option<Power>,
+    battery_history: crate::activities::power::History,
     power_moment: Option<(PowerMoment, u64)>,
     /// Rain about to start, and when that was seen (ms); the watch warns once a spell.
     rain_moment: Option<(RainAhead, u64)>,
@@ -1045,7 +1050,10 @@ impl App {
             lyrics_order: Default::default(),
             show_lyrics: false,
             volume_moment: None,
+            brightness: Default::default(),
+            brightness_moment: None,
             power: power::status(),
+            battery_history: crate::activities::power::History::load(),
             power_moment: None,
             rain_moment: None,
             capture: None,
@@ -1128,6 +1136,9 @@ impl App {
         if let Some(dir) = args.iter().position(|a| a == "--update-from").and_then(|i| args.get(i + 1)) {
             app.updater.apply_from(dir.into());
         }
+        if app.power.is_some() { power::query_details(); }
+        app.collect_battery();
+        unsafe { SetTimer(Some(app.main.hwnd), TIMER_BATTERY, 60_000, None) };
         app.refresh()?;
         log(&format!("started: taskbar {:?}, scale {}, fullscreen {}", app.ui.info.rect, app.ui.scale.0, app.fullscreen));
         // Signed in without a lock screen (or restarted): the start is the day's first look.
@@ -1385,8 +1396,13 @@ impl App {
         if let Some((_, _, at)) = self.volume_moment.filter(|_| s.volume_moment) {
             p.push(Presence { kind: ActivityKind::Volume, state: PresenceState::Moment, changed_ms: at });
         }
-        if let Some((_, at)) = self.power_moment.filter(|_| s.power_moment) {
+        if let Some((_, at)) = self.brightness_moment.filter(|_| s.brightness_moment) {
+            p.push(Presence { kind: ActivityKind::Brightness, state: PresenceState::Moment, changed_ms: at });
+        }
+        if let Some((_, at)) = self.power_moment.filter(|_| s.power_moment).filter(|(_, at)| now.saturating_sub(*at) < POWER_MOMENT_MS) {
             p.push(Presence { kind: ActivityKind::Power, state: PresenceState::Moment, changed_ms: at });
+        } else if self.power.is_some() && s.power_pinned {
+            p.push(Presence { kind: ActivityKind::Power, state: PresenceState::Running, changed_ms: 0 });
         }
         if let Some((_, at)) = self.rain_moment.filter(|_| s.rain_moment) {
             p.push(Presence { kind: ActivityKind::Rain, state: PresenceState::Moment, changed_ms: at });
@@ -1593,7 +1609,11 @@ impl App {
             .filter(|r| s.away_summary && unix_now() - r.until_utc <= away::BRIEF_ROW_S)
             .and_then(|r| Some((format!("{} · {}", tr("Sen yokken"), away::count_text(r.items.len())), r.items.first()?.text.clone())));
         let screen = (s.wellbeing_on && s.wellbeing_in_brief && away.is_none()).then(|| self.brief_screen(local)).flatten();
-        BriefCard { greeting: name.map_or_else(|| hello.to_string(), |n| format!("{hello}, {n}")), date: date_line(local), weather, matches, music, screen, away }
+        let battery = self.power.filter(|_| s.power_in_brief).map(|p| {
+            let state = PowerMoment::state(p, &s);
+            (p.pct, state, self.battery_history.card(p, &s, unix_now()).caption)
+        });
+        BriefCard { battery, greeting: name.map_or_else(|| hello.to_string(), |n| format!("{hello}, {n}")), date: date_line(local), weather, matches, music, screen, away }
     }
 
     /// The brief's screen time: yesterday's in the morning before much of today's, else today's;
@@ -1811,11 +1831,11 @@ impl App {
                 None => self.buds.map(|(b, _)| PillContent::Buds(shown_buds(b))).or_else(|| self.offer_pill(now)),
             },
             ActivityKind::Match(key) => self.match_of(key).map(|m| PillContent::Match(Box::new(self.match_pill(m, now)))),
+            ActivityKind::Brightness => self.brightness_moment.map(|(pct, _)| PillContent::Brightness { pct }),
             ActivityKind::Volume => self.volume_moment.map(|(pct, muted, _)| PillContent::Volume { pct, muted }),
-            ActivityKind::Power => match (self.power_moment, self.power) {
-                (Some((m, _)), Some(p)) => Some(PillContent::Power { pct: p.pct, low: m == PowerMoment::Low }),
-                _ => None,
-            },
+            ActivityKind::Power => self.power.map(|p| PillContent::Power {
+                pct: p.pct, state: PowerMoment::state(p, &settings::current()),
+            }),
             ActivityKind::Rain => self.rain_moment.map(|(r, _)| PillContent::Rain { snow: r.snow, when: rain_when(r.minutes) }),
             ActivityKind::Game(key) => self.game_pill(key, now),
             ActivityKind::Usage => self.usage_moment.as_ref().map(|(exe, minutes, _)| PillContent::Usage { app: self.app_display(exe), text: limit_text(*minutes) }),
@@ -1867,6 +1887,9 @@ impl App {
         match open {
             OpenCard::Picker => Some(CardContent::Picker(self.picker)),
             OpenCard::Brief => Some(CardContent::Brief(Box::new(self.brief_card(now)))),
+            OpenCard::Battery | OpenCard::Activity(ActivityKind::Power) => self.power.map(|p| {
+                CardContent::Battery(Box::new(self.battery_history.card(p, &settings::current(), unix_now())))
+            }),
             OpenCard::Wellbeing => Some(CardContent::Wellbeing(Box::new(self.wellbeing_card()))),
             OpenCard::Away => self.away.as_ref().map(|r| CardContent::Away(Box::new(self.away_card_shown(r)))),
             OpenCard::Music => Some(CardContent::Music(Box::new(self.music_card()))),
@@ -1906,7 +1929,7 @@ impl App {
             // A moment has no card.
             OpenCard::Activity(
                 ActivityKind::Volume
-                | ActivityKind::Power
+                | ActivityKind::Brightness
                 | ActivityKind::Privacy
                 | ActivityKind::Headset(_)
                 | ActivityKind::Rain
@@ -2541,7 +2564,7 @@ impl App {
         let kind = *self.stack.first()?;
         let p = self.presences(now).into_iter().find(|p| p.kind == kind)?;
         let since = self.island_since(kind)?;
-        let low = matches!(self.power_moment, Some((PowerMoment::Low, _)));
+        let low = self.power_moment.is_some_and(|(m, _)| m.warning());
         on_island(crate::activities::urgent(&p, now), island_wants(kind, low), since, now).then(|| self.pill_content(kind, now)).flatten()
     }
 
@@ -2688,8 +2711,8 @@ impl App {
             let into = (unix_now() + tz_offset_s()).rem_euclid(60) as u64;
             sooner((60 - into) * 1000 + 20);
         }
-        // The volume moment ends.
-        if let Some((_, _, at)) = self.volume_moment {
+        // The last level change wins, even when alternating keys quickly.
+        if let Some(at) = self.volume_moment.map(|v| v.2).or_else(|| self.brightness_moment.map(|b| b.1)) {
             let age = now.saturating_sub(at);
             if age < VOLUME_MOMENT_MS {
                 sooner(VOLUME_MOMENT_MS - age + 5);
@@ -2879,6 +2902,10 @@ impl App {
                 return self.close_card();
             }
             // The brief becomes the Dijital Denge card (the card's resize spring).
+            CardAction::BriefBattery => {
+                self.stop_brief_idle();
+                self.open = Some(OpenCard::Battery);
+            }
             CardAction::BriefScreen => {
                 self.stop_brief_idle();
                 self.open = Some(OpenCard::Wellbeing);
@@ -3315,6 +3342,12 @@ impl App {
         };
         settings::install(new.clone());
         log("settings reloaded");
+        if !new.enabled || !new.power_moment || (old.power_full_pct, old.power_low_pct, old.power_critical_pct) != (new.power_full_pct, new.power_low_pct, new.power_critical_pct) {
+            self.power_moment = None;
+        }
+        if !new.enabled || !new.brightness_moment {
+            self.brightness_moment = None;
+        }
         if new.autostart != autostart_enabled() {
             if let Err(e) = set_autostart(new.autostart) {
                 log(&format!("autostart: {e:?}"));
@@ -3720,6 +3753,7 @@ impl App {
     fn volume_changed(&mut self) -> Result<()> {
         if settings::current().volume_moment && !self.volume_drag && self.output_page.is_none() {
             if let Some((level, muted)) = default_output_level() {
+                self.brightness_moment = None;
                 self.volume_moment = Some(((level * 100.0).round() as u8, muted, now_ms()));
             }
         }
@@ -3807,19 +3841,32 @@ impl App {
         self.refresh()
     }
 
-    /// Plugging in, or the level dropping below the threshold on battery, shows for a moment.
+    fn collect_battery(&mut self) {
+        let at = unix_now();
+        let day = local_day(at, tz_offset_s());
+        let screen = (settings::current().wellbeing_on && !self.wellbeing.usage.days.is_empty()).then(|| (day, self.wellbeing.usage.total(day)));
+        self.battery_history.record(self.power, at, screen);
+    }
+
     fn power_changed(&mut self) -> Result<()> {
         let now = power::status();
         let s = settings::current();
-        if let Some(m) = power_moment(self.power, now, s.power_low_pct).filter(|_| s.power_moment) {
+        if self.power.is_some_and(|p| now.is_none_or(|n| p.plugged != n.plugged)) {
+            self.power_moment = None;
+        }
+        if let Some(m) = power_moment(self.power, now, &s) {
             log(&format!("power: {m:?} at {}%", now.map_or(0, |p| p.pct)));
             self.power_moment = Some((m, now_ms()));
-            if let (PowerMoment::Low, Some(p)) = (m, now) {
+            if let (PowerMoment::Low | PowerMoment::Critical, Some(p)) = (m, now) {
                 self.note_away("battery".into(), AwayKind::Battery, away::battery_text(p.pct));
             }
         }
+        let changed = self.power != now;
         self.power = now;
-        self.refresh()
+        self.collect_battery();
+        if changed || matches!(self.open, Some(OpenCard::Battery | OpenCard::Activity(ActivityKind::Power))) {
+            self.refresh()
+        } else { Ok(()) }
     }
 
     /// Asks the lyrics worker about each playing track it hasn't been asked about.
@@ -4239,6 +4286,7 @@ impl App {
                 Ok(())
             }
             UiEvent::Resume | UiEvent::Unlocked => {
+                self.power_changed()?;
                 // Woken at the lock screen is still away: only the unlock ends it.
                 if let Some(r) = matches!(e, UiEvent::Unlocked).then(|| self.away_log.unlock(unix_now())).flatten() {
                     log(&format!("away: {} noted while locked", r.items.len()));
@@ -4291,6 +4339,7 @@ impl App {
                     (_, Some(PillButton::Next)) => self.media_command(MediaCommand::Next),
                     // The idle clock's card is the day's brief (the weather is in it).
                     (Some(ActivityKind::Clock), None) => self.toggle_card(OpenCard::Brief, true),
+                    (Some(ActivityKind::Power), None) => self.toggle_card(OpenCard::Battery, true),
                     (Some(ActivityKind::Usage), None) => self.toggle_card(OpenCard::Wellbeing, true),
                     (Some(ActivityKind::Away), None) => self.toggle_card(OpenCard::Away, true),
                     (Some(ActivityKind::Transfer), None) => {
@@ -4332,7 +4381,17 @@ impl App {
                 self.refresh()
             }
             UiEvent::VolumeChanged => self.volume_changed(),
-            UiEvent::PowerChanged => self.power_changed(),
+            UiEvent::Brightness(pct) => {
+                let s = settings::current();
+                if self.brightness.changed(pct) && s.enabled && s.brightness_moment {
+                    self.volume_moment = None;
+                    self.brightness_moment = Some((pct, now_ms()));
+                    self.refresh()
+                } else {
+                    Ok(())
+                }
+            }
+            UiEvent::PowerChanged | UiEvent::Timer(TIMER_BATTERY) => self.power_changed(),
             UiEvent::Privacy => self.take_privacy(),
             UiEvent::TaskbarItems => self.take_taskbar_items(),
             UiEvent::Headsets => self.take_headsets(),
@@ -4708,6 +4767,7 @@ mod tests {
         use crate::render::card::{BriefCard, BriefMatchRow, BriefMusic, BriefWeather, CardTeam};
         let team = || CardTeam { name: "FB".into(), code: "FB".into(), palette: crate::render::color::team_palette([0, 0, 0], [255, 255, 255]), crest: None };
         let full = BriefCard {
+            battery: Some((65, PowerMoment::Discharging, "On battery".into())),
             greeting: "Günaydın, Ekin".into(),
             date: "Perşembe, 22 Ekim".into(),
             weather: Some(BriefWeather {

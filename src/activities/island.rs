@@ -34,7 +34,7 @@ mod tests {
         }
         assert!(island_wants(Power, true), "the battery low");
         assert!(!island_wants(Power, false), "plugged in");
-        for kind in [Volume, Capture, Rain, Buds, Media(1), Game(2), Shelf, Clock, Privacy] {
+        for kind in [Volume, Brightness, Capture, Rain, Buds, Media(1), Game(2), Shelf, Clock, Privacy] {
             assert!(!island_wants(kind, false), "{kind:?} can wait");
         }
     }

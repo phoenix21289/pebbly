@@ -183,9 +183,18 @@ export global Store {
     in-out property <bool> opponent-moment: true;
     // Sistem
     in-out property <bool> volume-moment: true;
+    in-out property <bool> brightness-moment: true;
     in-out property <bool> power-moment: true;
     /// Percent, 5–50.
     in-out property <float> power-low: 15;
+    in-out property <float> power-full: 100;
+    in-out property <float> power-critical: 5;
+    in-out property <bool> power-in-brief: true;
+    in-out property <bool> power-pinned: false;
+    in-out property <bool> power-plug: true;
+    in-out property <bool> power-unplug: true;
+    in-out property <bool> power-target: true;
+    in-out property <bool> power-alerts: true;
     in-out property <bool> privacy-on: true;
     in-out property <bool> headsets-on: true;
     in-out property <bool> live-on: true;

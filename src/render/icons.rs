@@ -22,6 +22,7 @@ pub enum Icon {
     Headset,
     Monitor,
     Volume,
+    Brightness,
     Mute,
     Check,
     Back,
@@ -59,7 +60,7 @@ pub enum Icon {
 }
 
 impl Icon {
-    pub const ALL: [Icon; 47] = [
+    pub const ALL: [Icon; 48] = [
         Icon::Play,
         Icon::Pause,
         Icon::Prev,
@@ -77,6 +78,7 @@ impl Icon {
         Icon::Headset,
         Icon::Monitor,
         Icon::Volume,
+        Icon::Brightness,
         Icon::Mute,
         Icon::Check,
         Icon::Back,
@@ -130,6 +132,7 @@ pub fn glyph(i: Icon) -> char {
         Icon::Earbuds => '\u{F4C0}',
         Icon::Headset => '\u{E95B}',
         Icon::Monitor => '\u{E7F4}',
+        Icon::Brightness => '\u{E706}',
         Icon::Volume => '\u{E767}',
         Icon::Mute => '\u{E74F}',
         Icon::Check => '\u{E73E}',

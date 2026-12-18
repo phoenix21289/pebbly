@@ -285,6 +285,7 @@ pub enum CardContent {
     Brief(Box<BriefCard>),
     Game(Box<GameCard>),
     Wellbeing(Box<WellbeingCard>),
+    Battery(Box<crate::activities::power::BatteryCard>),
     Away(Box<AwayCard>),
     Music(Box<MusicCard>),
     Question(Box<QuestionCard>),
@@ -601,6 +602,7 @@ pub fn step_icon(kind: StepKind) -> Icon {
 /// Now Brief: the day's greeting, weather, the followed teams' matches and the open player.
 #[derive(Clone, Debug, PartialEq)]
 pub struct BriefCard {
+    pub battery: Option<(u8, crate::activities::power::PowerMoment, String)>,
     /// "Günaydın, Ekin"
     pub greeting: String,
     /// "Perşembe, 22 Ekim"
@@ -784,6 +786,7 @@ pub enum CardAction {
     BriefPlay,
     /// The brief's screen time row: the Dijital Denge card.
     BriefScreen,
+    BriefBattery,
     /// The brief's "Sen yokken" row: the away card.
     BriefAway,
     /// Dijital Denge's music row: the week's music card.
@@ -819,6 +822,7 @@ pub fn card_size_dip(c: &CardContent) -> (f32, f32) {
         CardContent::Match(_) => (340.0, 296.0),
         CardContent::Shelf(c) => (370.0, crate::activities::shelf::card_height_dip(c.tiles.len())),
         CardContent::Game(_) => (370.0, GAME_COVER_DIP.1 + 48.0),
+        CardContent::Battery(c) => (370.0, 298.0 + c.rows.len() as f32 * 33.0),
         CardContent::Wellbeing(c) => (370.0, wellbeing_height_dip(c)),
         CardContent::Away(c) => (370.0, BRIEF_HEADER + BRIEF_GAP + away_panel_dip(c) + 12.0),
         CardContent::Music(c) => (370.0, music_height_dip(c)),
@@ -847,7 +851,8 @@ fn brief_height_dip(b: &BriefCard) -> f32 {
     let music = if b.music.is_some() { BRIEF_GAP + BRIEF_MUSIC } else { 0.0 };
     let screen = if b.screen.is_some() { BRIEF_GAP + BRIEF_MUSIC } else { 0.0 };
     let away = if b.away.is_some() { BRIEF_GAP + BRIEF_MUSIC } else { 0.0 };
-    BRIEF_HEADER + weather + matches + music + screen + away + 12.0
+    let battery = if b.battery.is_some() { BRIEF_GAP + BRIEF_MUSIC } else { 0.0 };
+    BRIEF_HEADER + weather + matches + music + screen + away + battery + 12.0
 }
 
 // The brief's sections (DIP): the greeting to the date's bottom, the gap before each section,
@@ -878,6 +883,7 @@ pub fn card_radius_dip(c: &CardContent) -> f32 {
         | CardContent::Shelf(_)
         | CardContent::Brief(_)
         | CardContent::Game(_)
+        | CardContent::Battery(_)
         | CardContent::Wellbeing(_)
         | CardContent::Away(_)
         | CardContent::Music(_) => 36.0,
@@ -925,6 +931,7 @@ pub fn card_accent(c: &CardContent) -> (u8, u8, u8) {
         CardContent::Brief(b) => b.weather.as_ref().map_or((0x8A, 0x8A, 0x8A), |w| fx_accent(w.fx)),
         CardContent::Match(m) => (m.home.palette.tint[0], m.home.palette.tint[1], m.home.palette.tint[2]),
         CardContent::Game(g) => store_accent(g.store),
+        CardContent::Battery(c) => c.state.accent(),
         CardContent::Wellbeing(_) => WELLBEING_ACCENT,
         CardContent::Music(c) => c.accent,
     }
@@ -1060,6 +1067,7 @@ pub fn paint_card(ink: &Ink, c: &CardContent, s: &Scale, w: f32, h: f32) -> Resu
             p.shelf(c)
         }
         CardContent::Game(g) => p.game(g),
+        CardContent::Battery(c) => p.battery(c),
         CardContent::Wellbeing(c) => p.wellbeing(c),
         CardContent::Away(c) => p.away(c),
         CardContent::Music(c) => p.music(c),
@@ -1862,6 +1870,12 @@ impl Painter<'_, '_> {
             self.brief_link(y, WELLBEING_ACCENT, WELLBEING_GLYPH, (head, sub), CardAction::BriefScreen)?;
             y += BRIEF_MUSIC;
         }
+        if let Some((pct, state, caption)) = &c.battery {
+            y += BRIEF_GAP;
+            let title = format!("{} · {}", tr("Batarya"), crate::i18n::percent(pct));
+            self.brief_link(y, state.accent(), &state.glyph(*pct).to_string(), (&title, caption), CardAction::BriefBattery)?;
+            y += BRIEF_MUSIC;
+        }
         if let Some((head, sub)) = &c.away {
             y += BRIEF_GAP;
             self.brief_link(y, timer_accent(), &glyph(Icon::History).to_string(), (head, sub), CardAction::BriefAway)?;
@@ -1974,6 +1988,56 @@ impl Painter<'_, '_> {
                 icon(Icon::Bell)
             }
         }
+    }
+
+    fn battery(&mut self, c: &crate::activities::power::BatteryCard) -> Result<()> {
+        use crate::i18n::percent;
+        let d = |v: f32| v * self.s.0;
+        let (r,g,b) = c.state.accent();
+        let muted = TextStyle::new(Face::Text, Weight::Regular, d(12.5), white(0.68));
+        let strong = TextStyle::new(Face::Text, Weight::SemiBold, d(13.0), white(0.98));
+        let number = TextStyle::new(Face::Display, Weight::Bold, d(30.0), white(1.0)).tabular();
+        let pct = percent(c.pct);
+        self.ink.text(tr("Batarya"), rect(d(20.0),d(14.0),d(240.0),d(21.0)), &muted)?;
+        self.ink.text(&pct, rect(d(20.0),d(33.0),d(230.0),d(39.0)), &number)?;
+        self.ink.text(&c.caption, rect(d(20.0),d(72.0),d(328.0),d(19.0)), &muted)?;
+        let mark = rect(d(310.0),d(20.0),d(40.0),d(40.0));
+        self.ink.rrect(mark,d(20.0),rgba(r,g,b,1.0))?;
+        self.ink.text(&c.state.glyph(c.pct).to_string(),mark,&TextStyle::new(Face::Icons,Weight::Regular,d(19.0),white(1.0)).centered())?;
+        self.ink.rrect(rect(d(12.0),d(100.0),d(346.0),d(122.0)),d(24.0),white(0.06))?;
+        self.ink.text(tr("Son 24 saat"),rect(d(26.0),d(108.0),d(174.0),d(20.0)),&strong)?;
+        let tick = TextStyle::new(Face::Text, Weight::Regular, d(10.5),white(0.65)).centered();
+        let legend = TextStyle::new(Face::Text,Weight::Regular,d(11.0),white(0.75)).trailing();
+        self.ink.text(&pct,rect(d(260.0),d(108.0),d(82.0),d(20.0)),&legend)?;
+        for (i,sample) in c.hours.iter().enumerate() {
+            let x = 28.0 + i as f32 * 13.3;
+            let (h,color) = match sample {
+                Some((v,ac)) => {
+                    let rgb = if *ac {(52,199,89)} else if *v<=c.levels[2] {(255,69,58)} else if *v<=c.levels[1] {(255,159,10)} else {(56,148,255)};
+                    ((f32::from(*v)*0.58).max(3.0),rgba(rgb.0,rgb.1,rgb.2,1.0))
+                }
+                None => (2.0,white(0.18)),
+            };
+            self.ink.rrect(rect(d(x),d(194.0-h),d(8.0),d(h)),d(4.0_f32.min(h/2.0)),color)?;
+        }
+        for (i,label) in [tr("24 sa önce"),tr("18 sa önce"),tr("12 sa önce"),tr("6 sa önce"),tr("Şimdi")].iter().enumerate() {
+            self.ink.text(label,rect(d(16.0+i as f32*72.0),d(197.0),d(50.0),d(19.0)),&tick)?;
+        }
+        let val = TextStyle::new(Face::Text,Weight::Regular,d(13.0),white(0.8)).trailing().tabular();
+        let mut y = 230.0;
+        for (label,value) in &c.rows {
+            self.ink.text(label,rect(d(24.0),d(y),d(181.0),d(33.0)),&strong)?;
+            self.ink.text(value,rect(d(205.0),d(y),d(141.0),d(33.0)),&val)?;
+            y+=33.0;
+        }
+        y+=4.0;
+        self.ink.rrect(rect(d(12.0),d(y),d(346.0),d(50.0)),d(20.0),white(0.06))?;
+        for (i,(name,(r,g,b))) in [(tr("Hedef"),(52,199,89)),(tr("Düşük"),(255,159,10)),(tr("Kritik"),(255,69,58))].iter().enumerate() {
+            let x=26.0+i as f32 * 110.0;
+            self.ink.rrect(rect(d(x),d(y+21.0),d(8.0),d(8.0)),d(4.0),rgba(*r,*g,*b,1.0))?;
+            self.ink.text(&format!("{} {}",name,percent(c.levels[i])),rect(d(x+14.0),d(y),d(96.0),d(50.0)),&muted)?;
+        }
+        Ok(())
     }
 
     /// The day's total and how it compares; the week's bars (today in green); the apps used
@@ -2600,6 +2664,7 @@ mod tests {
     fn brief(weather: bool, rain: bool, matches: usize, music: bool, screen: bool) -> BriefCard {
         let team = || CardTeam { name: "FB".into(), code: "FB".into(), palette: TeamPalette { tint: [0x0B, 0x1E, 0x5B], flood: [0x0B, 0x1E, 0x5B], headline: [255, 255, 255] }, crest: None };
         BriefCard {
+            battery: None,
             greeting: "Günaydın, Ekin".into(),
             date: "Perşembe, 22 Ekim".into(),
             weather: weather.then(|| BriefWeather {

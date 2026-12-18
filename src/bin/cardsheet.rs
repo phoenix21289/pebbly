@@ -313,6 +313,7 @@ fn main() -> Result<()> {
     let (fb, gs, efes) = (team("FB", [0x0B, 0x1E, 0x5B], [0xFF, 0xED, 0x00]), team("GS", [0xA9, 0x00, 0x32], [0xFD, 0xB9, 0x12]), team("EFS", [0x00, 0x2E, 0x6D], [0xE3, 0x1E, 0x24]));
     let cover = swatch(120, [0xE8, 0x6A, 0x3A], [0x8E, 0x2B, 0x5C]);
     let full = BriefCard {
+        battery: None,
         greeting: "Günaydın, Ekin".into(),
         date: "Perşembe, 22 Ekim".into(),
         weather: Some(BriefWeather {
@@ -333,6 +334,7 @@ fn main() -> Result<()> {
         away: Some((format!("{} · {}", pebbly::i18n::tr("Sen yokken"), pebbly::activities::away::count_text(4)), pebbly::activities::away::claude_done("pebbly"))),
     };
     let short = BriefCard {
+        battery: None,
         greeting: "İyi akşamlar".into(),
         date: "Pazar, 4 Ocak".into(),
         weather: None,
@@ -341,9 +343,30 @@ fn main() -> Result<()> {
         screen: Some(("Ekran süresi · 3 sa 40 dk".into(), "Bugün · VS Code 1 sa 50 dk".into())),
         away: None,
     };
+    let demo = pebbly::activities::power::BatteryCard {
+        pct:68, state:pebbly::activities::power::PowerMoment::Discharging,
+        caption:"On battery · 3 h 25 min left".into(),
+        levels:[80,20,8],
+        rows:vec![("Power source","Battery power"),("Observed time","2 h 10 min"),("Battery used","12%"),("Average drain","5.5% / h"),("Screen time","1 h 35 min"),("Battery health","96%"),("Cycle count","137")].into_iter().map(|(k,v)|(k.into(),v.into())).collect(),
+        hours:std::array::from_fn(|i|Some(([74,70,67,62,54,44,41,39,36,32,27,20,17,30,49,69,80,80,80,80,80,79,74,68][i],(13..21).contains(&i)))),
+    };
+    let mut short=short;
+    if std::env::args().any(|a| a=="--battery") {
+        short.greeting="Good afternoon".into();
+        short.date="Friday, 18 December".into();
+        short.screen=Some(("Screen time · 1 h 35 min".into(),"Today · Code editor 53 min".into()));
+        short.music=None;
+        short.weather=full.weather.clone();
+        if let Some(w)=short.weather.as_mut() {
+            w.summary="Partly cloudy · 11° / 21°".into();
+            w.rain=None;
+        }
+    }
+    short.battery=Some((demo.pct,demo.state,demo.caption.clone()));
     let cards = [
-        CardContent::Brief(Box::new(full)),
         CardContent::Brief(Box::new(short)),
+        CardContent::Battery(Box::new(demo)),
+        CardContent::Brief(Box::new(full)),
         CardContent::Media(Box::new(player)),
         CardContent::Media(Box::new(lyrics)),
         CardContent::Media(Box::new(moving)),
@@ -429,6 +452,7 @@ fn main() -> Result<()> {
 
     let text = TextKit::new()?;
     let pad = 24.0;
+    let cards = if std::env::args().any(|a| a=="--battery") { &cards[..2] } else { &cards[..] };
     let sizes: Vec<(f32, f32)> = cards.iter().map(card_size_dip).map(|(w, h)| (s.even_px(w), s.px(h))).collect();
     let (w, h) = (sizes.iter().map(|(w, _)| w + pad).sum::<f32>() + pad, sizes.iter().map(|(_, h)| *h).fold(0.0, f32::max) + 2.0 * pad);
     unsafe {

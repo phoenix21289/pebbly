@@ -86,11 +86,20 @@ component Crest inherits Rectangle {
 }
 
 /// One pill at 1:1, with up to two slivers of what waits behind it.
-/// kind: 0 media, 1 timer, 2 stopwatch, 3 Buds, 4 match, 5 volume, 6 power, 7 microphone /
+/// kind: 0 media, 1 timer, 2 stopwatch, 3 Buds, 4 match, 5 volume or brightness, 6 power, 7 microphone /
 /// camera, 8 another headset, 9 the idle clock and weather, 10 a Steam download, 11 an Epic game
 /// played.
 export component Pill inherits Rectangle {
     in property <int> kind;
+    in property <bool> brightness: false;
+    in property <bool> on-battery: false;
+    property <int> battery-pct: on-battery ? 62 : 80;
+    property <bool> at-target: battery-pct >= Store.power-full;
+    property <color> battery-color: !on-battery ? #34C759 : battery-pct <= Store.power-critical ? #FF453A : battery-pct <= Store.power-low ? #FF9F0A : #3894FF;
+    property <string> battery-caption: on-battery
+        ? (battery-pct <= Store.power-critical ? @tr("Kritik düzey") : battery-pct <= Store.power-low ? @tr("Pil azaldı") : @tr("Pilde çalışıyor"))
+        : (at-target ? @tr("Hedefe ulaşıldı") : @tr("Şarj oluyor"));
+    property <int> level-pct: brightness ? 65 : 45;
     /// Activities behind (their kinds), drawn as slivers when the setting is on; -1 for none.
     in property <int> behind1: -1;
     in property <int> behind2: -1;
@@ -139,7 +148,7 @@ export component Pill inherits Rectangle {
         height: root.ph;
         border-radius: root.ph / 2;
         property <color> base: rgba(18, 18, 18, Store.pill-opacity / 100);
-        property <color> acc: root.kind == 0 ? Pills.media-accent : Pills.tint(root.kind);
+        property <color> acc: root.brightness ? #FFBC20 : root.kind == 6 ? root.battery-color : root.kind == 0 ? Pills.media-accent : Pills.tint(root.kind);
         /// The pills with a circle on the left: timer, stopwatch, Buds and the system ones (not
         /// the clock: a plain body or the sky's, no glow).
         property <bool> dot: root.kind != 0 && root.kind != 4 && root.kind != 9;
@@ -226,7 +235,7 @@ export component Pill inherits Rectangle {
             border-radius: 12 * root.u;
             background: body.acc;
             PGlyph {
-                text: root.kind == 1 ? "\u{E823}" : root.kind == 2 ? "\u{E916}" : root.kind == 5 ? "\u{E767}" : root.kind == 6 ? "\u{EBB3}" : root.kind == 7 ? "\u{E720}" : "\u{E7F6}";
+                text: root.kind == 1 ? "\u{E823}" : root.kind == 2 ? "\u{E916}" : root.brightness ? "\u{E706}" : root.kind == 5 ? "\u{E767}" : root.kind == 6 ? (root.on-battery ? "\u{EBA6}" : root.at-target ? "\u{EBA8}" : "\u{EBB3}") : root.kind == 7 ? "\u{E720}" : "\u{E7F6}";
                 font-size: (root.kind == 5 ? 13 : root.kind == 6 ? 14 * Theme.battery-scale : 14) * root.u;
             }
         }
@@ -238,13 +247,13 @@ export component Pill inherits Rectangle {
             spacing: (root.kind == 3 || root.kind == 6 ? 0 : 7) * root.u;
             alignment: start;
             PLabel {
-                text: root.kind == 1 ? "04:32" : root.kind == 2 ? (Store.tenths ? "00:12,4" : "00:12") : root.kind == 6 ? @tr("%{}", 80) : root.kind == 7 ? "Discord" : @tr("%{}", 85) + " · " + @tr("%{}", 80);
+                text: root.kind == 1 ? "04:32" : root.kind == 2 ? (Store.tenths ? "00:12,4" : "00:12") : root.kind == 6 ? @tr("%{}", root.battery-pct) : root.kind == 7 ? "Discord" : @tr("%{}", 85) + " · " + @tr("%{}", 80);
                 font-family: root.kind == 3 || root.kind == 6 ? Theme.text-face : Theme.display-face;
                 font-size: (root.kind == 3 || root.kind == 6 ? 12.5 : 14) * root.u;
                 font-weight: root.kind == 3 || root.kind == 6 ? 600 : 700;
             }
             if root.kind != 3 || Store.buds-case: PLabel {
-                text: root.kind == 1 ? @tr("Zamanlayıcı") : root.kind == 2 ? @tr("Kronometre") : root.kind == 6 ? @tr(" · Şarj oluyor") : root.kind == 7 ? @tr("Mikrofon") : @tr(" · Kutu %60");
+                text: root.kind == 1 ? @tr("Zamanlayıcı") : root.kind == 2 ? @tr("Kronometre") : root.kind == 6 ? " · " + root.battery-caption : root.kind == 7 ? @tr("Mikrofon") : @tr(" · Kutu %60");
                 font-size: (root.kind == 3 || root.kind == 6 ? 12.5 : 12) * root.u;
                 color: root.kind == 3 || root.kind == 6 ? #FFFFFFB3 : #FFFFFFCC;
                 overflow: elide;
@@ -258,7 +267,7 @@ export component Pill inherits Rectangle {
             font-size: 16 * root.u;
         }
 
-        // ------------------------------------------------ volume: speaker · level bar · %45 (pill.rs paint_volume)
+        // ------------------------------------------------ volume and brightness (pill.rs paint_level)
         if root.kind == 5: Rectangle {
             x: 38 * root.u;
             y: (root.ph - self.height) / 2;
@@ -268,7 +277,7 @@ export component Pill inherits Rectangle {
             background: #FFFFFF38;
             Rectangle {
                 x: 0px;
-                width: parent.width * 0.45;
+                width: parent.width * root.level-pct / 100;
                 border-radius: parent.border-radius;
                 background: white;
             }
@@ -279,7 +288,7 @@ export component Pill inherits Rectangle {
             width: 46 * root.u;
             height: root.ph;
             horizontal-alignment: right;
-            text: root.kind == 5 ? @tr("%{}", 45) : @tr("%{}", 70);
+            text: root.kind == 5 ? @tr("%{}", root.level-pct) : @tr("%{}", 70);
             font-family: root.kind == 5 ? Theme.display-face : Theme.text-face;
             font-size: (root.kind == 5 ? 13 : 12.5) * root.u;
             font-weight: root.kind == 5 ? 700 : 600;

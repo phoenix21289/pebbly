@@ -311,6 +311,7 @@ fn main() -> Result<()> {
     let team = |code: &str, primary: [u8; 3], secondary: [u8; 3]| CardTeam { name: code.into(), code: code.into(), palette: team_palette(primary, secondary), crest: None };
     let (fb, gs) = (team("FB", [0x0B, 0x1E, 0x5B], [0xFF, 0xED, 0x00]), team("GS", [0xA9, 0x00, 0x32], [0xFD, 0xB9, 0x12]));
     let brief = BriefCard {
+        battery: None,
         greeting: tr("Günaydın").into(),
         date: pick("Cumartesi, 24 Ekim", "Saturday, October 24"),
         weather: Some(BriefWeather {
@@ -350,7 +351,7 @@ fn main() -> Result<()> {
         ("pill-match", PillContent::Match(Box::new(live_match))),
         ("pill-weather", PillContent::Weather { symbol: symbol(0, true).into(), temp: "24°".into(), desc: describe(0).into(), fx: WeatherFx::Sunny }),
         ("pill-rain", PillContent::Rain { snow: false, when: rain_when(20) }),
-        ("pill-power", PillContent::Power { pct: 80, low: false }),
+        ("pill-power", PillContent::Power { pct: 80, state: pebbly::activities::power::PowerMoment::Charging }),
         ("pill-buds", PillContent::Buds(BudsSnapshot { left: 60, right: 70, case: Some(40), noise: None, worn: Worn { left: true, right: true }, ..Default::default() })),
         ("pill-claude", PillContent::Live { key: 1, title: "pebbly".into(), status: tr("İzin istiyor").into(), claude: true, state: LiveState::Wait, action: "Bash".into() }),
         ("pill-privacy", PillContent::Privacy { app: "Zoom".into(), mic: true, cam: true, more: 0 }),

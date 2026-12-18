@@ -162,8 +162,8 @@ pub enum PillContent {
     Match(Box<MatchPill>),
     /// The output's level for a moment after a change (0-100), or muted.
     Volume { pct: u8, muted: bool },
-    /// Plugged in (`low` false) or the battery ran low, for a moment.
-    Power { pct: u8, low: bool },
+    Brightness { pct: u8 },
+    Power { pct: u8, state: crate::activities::power::PowerMoment },
     /// An app using the microphone and/or the camera (`more`: how many other apps are).
     Privacy { app: String, mic: bool, cam: bool, more: usize },
     /// A Bluetooth headset other than the Buds, with its battery.
@@ -309,6 +309,7 @@ impl PillContent {
             PillContent::Timer { .. } | PillContent::Stopwatch { .. } => 176.0,
             PillContent::Media(_) => 300.0,
             PillContent::Buds(_)
+            | PillContent::Brightness { .. }
             | PillContent::Volume { .. }
             | PillContent::Power { .. }
             | PillContent::Privacy { .. }
@@ -335,10 +336,10 @@ impl PillContent {
     pub fn accent(&self) -> (u8, u8, u8) {
         match self {
             PillContent::Timer { .. } | PillContent::Stopwatch { .. } | PillContent::Volume { .. } | PillContent::Shelf { .. } => timer_accent(),
+            PillContent::Brightness { .. } => (255, 188, 32),
             PillContent::Media(m) => (m.accent[0], m.accent[1], m.accent[2]),
             PillContent::Buds(_) | PillContent::BudsMode(_) | PillContent::BudsOffer { .. } => BUDS_ACCENT,
-            PillContent::Power { low: false, .. } => CHARGING_ACCENT,
-            PillContent::Power { low: true, .. } => LOW_ACCENT,
+            PillContent::Power { state, .. } => state.accent(),
             PillContent::Capture { .. } | PillContent::Away { .. } => timer_accent(),
             PillContent::Transfer { .. } => TRANSFER_ACCENT,
             PillContent::Rain { snow: false, .. } => RAIN_ACCENT,
@@ -1059,6 +1060,7 @@ fn paint_layer(
         }
         PillContent::Buds(_)
         | PillContent::Match(_)
+        | PillContent::Brightness { .. }
         | PillContent::Volume { .. }
         | PillContent::Power { .. }
         | PillContent::Privacy { .. }
@@ -1111,6 +1113,7 @@ fn paint_timer(ink: &Ink, front: &PillContent, w: f32, h: f32, s: &Scale) -> Res
         PillContent::Media(_)
         | PillContent::Buds(_)
         | PillContent::Match(_)
+        | PillContent::Brightness { .. }
         | PillContent::Volume { .. }
         | PillContent::Power { .. }
         | PillContent::Privacy { .. }
@@ -1157,8 +1160,9 @@ pub fn paint_pill_content(ink: &Ink, c: &PillContent, w: f32, h: f32, s: &Scale)
         PillContent::Media(m) => paint_media(ink, m, w, h, s),
         PillContent::Buds(b) => paint_buds(ink, b, w, h, s),
         PillContent::Match(m) => paint_match(ink, m, w, h, s),
-        PillContent::Volume { pct, muted } => paint_volume(ink, *pct, *muted, w, h, s),
-        PillContent::Power { pct, low } => paint_power(ink, c, *pct, *low, h, s),
+        PillContent::Volume { pct, muted } => paint_level(ink, c, *pct, *muted, w, h, s),
+        PillContent::Brightness { pct } => paint_level(ink, c, *pct, false, w, h, s),
+        PillContent::Power { pct, state } => paint_power(ink, c, *pct, *state, h, s),
         PillContent::Privacy { app, mic, cam, more } => paint_privacy(ink, c, app, (*mic, *cam), *more, w, h, s),
         PillContent::Headset { name, pct } => paint_headset(ink, c, name, *pct, w, h, s),
         PillContent::Shelf { label, count, thumbs, drop_hint, .. } => paint_shelf(ink, c, label, *count, thumbs, *drop_hint, w, h, s),
@@ -1731,32 +1735,35 @@ fn paint_buds_offer(ink: &Ink, title: &str, offer: Offer, art: Option<&Crest>, w
 
 /// The battery (Segoe Fluent Icons' Battery0-10 or BatteryCharging0-10 by level) in the accent
 /// circle, then "%80" and "Şarj oluyor" (or "Pil azaldı").
-fn paint_power(ink: &Ink, c: &PillContent, pct: u8, low: bool, h: f32, s: &Scale) -> Result<()> {
+fn paint_power(ink: &Ink, c: &PillContent, pct: u8, state: crate::activities::power::PowerMoment, h: f32, s: &Scale) -> Result<()> {
     let d = |v: f32| v * s.0;
     let (r, g, b) = c.accent();
     let circle = d(24.0);
     let dot = rect(d(4.0), ((h - circle) / 2.0).round(), circle, circle);
     ink.rrect(dot, circle / 2.0, rgba(r, g, b, 1.0))?;
-    let first = if low { 0xEBA0 } else { 0xEBAB };
-    let battery = char::from_u32(first + pct.min(100) as u32 / 10).unwrap_or(' ');
+    let battery = state.glyph(pct);
     ink.text(&battery.to_string(), dot, &TextStyle::new(Face::Icons, Weight::Regular, d(13.0), white(1.0)).centered())?;
     let level = TextStyle::new(Face::Text, Weight::SemiBold, d(12.5), white(1.0)).tabular();
     let text = percent(pct);
     let level_w = ink.measure(&text, &level)?;
     ink.text(&text, rect(d(36.0), 0.0, level_w + d(2.0), h), &level)?;
     let label = TextStyle::new(Face::Text, Weight::Regular, d(12.5), white(0.7));
-    let what = format!(" · {}", if low { tr("Pil azaldı") } else { tr("Şarj oluyor") });
+    let what = format!(" · {}", state.caption());
     ink.text(&what, rect(d(36.0) + level_w, 0.0, d(120.0), h), &label)
 }
 
-/// The speaker in the accent circle, a level bar and "%45" (or "Sessiz").
-fn paint_volume(ink: &Ink, pct: u8, muted: bool, w: f32, h: f32, s: &Scale) -> Result<()> {
+/// Volume and brightness share the same geometry, label and level bar.
+fn paint_level(ink: &Ink, c: &PillContent, pct: u8, muted: bool, w: f32, h: f32, s: &Scale) -> Result<()> {
     let d = |v: f32| v * s.0;
-    let (r, g, b) = timer_accent();
+    let (r, g, b) = c.accent();
     let circle = d(24.0);
     let dot = rect(d(4.0), ((h - circle) / 2.0).round(), circle, circle);
     ink.rrect(dot, circle / 2.0, rgba(r, g, b, 1.0))?;
-    let icon = if muted || pct == 0 { Icon::Mute } else { Icon::Volume };
+    let icon = match c {
+        PillContent::Brightness { .. } => Icon::Brightness,
+        _ if muted || pct == 0 => Icon::Mute,
+        _ => Icon::Volume,
+    };
     ink.text(&glyph(icon).to_string(), dot, &TextStyle::new(Face::Icons, Weight::Regular, d(13.0), white(1.0)).centered())?;
     let label = if muted { tr("Sessiz").to_string() } else { percent(pct) };
     let text = TextStyle::new(Face::Display, Weight::Bold, d(13.0), white(1.0)).tabular().trailing();

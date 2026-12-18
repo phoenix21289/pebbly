@@ -502,7 +502,16 @@ fn fill(ui: &SettingsWindow, s: &Settings, live_apps: &[String]) {
     st.set_goal_sounds(model(goal_sounds()));
     st.set_goal_sound(if s.match_goal_sound == "none" { silent().into() } else { s.match_goal_sound.clone().into() });
     st.set_volume_moment(s.volume_moment);
+    st.set_brightness_moment(s.brightness_moment);
     st.set_power_moment(s.power_moment);
+    st.set_power_full(s.power_full_pct as f32);
+    st.set_power_critical(s.power_critical_pct as f32);
+    st.set_power_in_brief(s.power_in_brief);
+    st.set_power_pinned(s.power_pinned);
+    st.set_power_plug(s.power_plug);
+    st.set_power_unplug(s.power_unplug);
+    st.set_power_target(s.power_target);
+    st.set_power_alerts(s.power_alerts);
     st.set_rain_moment(s.rain_moment);
     st.set_weather_alerts(s.weather_alerts);
     st.set_games_steam(s.games_steam);
@@ -619,7 +628,16 @@ fn read(ui: &SettingsWindow, base: &Settings) -> Settings {
             s => s,
         },
         volume_moment: st.get_volume_moment(),
+        brightness_moment: st.get_brightness_moment(),
         power_moment: st.get_power_moment(),
+        power_full_pct: st.get_power_full().round() as u8,
+        power_critical_pct: st.get_power_critical().round() as u8,
+        power_in_brief: st.get_power_in_brief(),
+        power_pinned: st.get_power_pinned(),
+        power_plug: st.get_power_plug(),
+        power_unplug: st.get_power_unplug(),
+        power_target: st.get_power_target(),
+        power_alerts: st.get_power_alerts(),
         rain_moment: st.get_rain_moment(),
         weather_alerts: st.get_weather_alerts(),
         games_steam: st.get_games_steam(),

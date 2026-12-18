@@ -1524,7 +1524,7 @@ export component SystemBody inherits VerticalLayout {
     alignment: start;
     H4 {
         title: @tr("Pilde");
-        count: @tr("5 etkinlik · tıkla: aç / kapat");
+        count: @tr("7 etkinlik · tıkla: aç / kapat");
     }
     LRow {
         title: @tr("Ses seviyesi");
@@ -1542,8 +1542,24 @@ export component SystemBody inherits VerticalLayout {
         }
     }
     LRow {
-        title: @tr("Şarj");
-        sub: Store.power-moment ? @tr("takınca ve pil azalınca") : @tr("kapalı");
+        title: @tr("Parlaklık");
+        sub: Store.brightness-moment ? @tr("parlaklık değişince, bir an") : @tr("kapalı");
+        clickable: true;
+        lead: 1;
+        glyph: "\u{E706}";
+        clicked => {
+            Store.brightness-moment = !Store.brightness-moment;
+            Ui.changed();
+        }
+        Pill {
+            kind: 5;
+            brightness: true;
+            opacity: Store.brightness-moment ? 1 : 0.4;
+        }
+    }
+    LRow {
+        title: @tr("Batarya");
+        sub: Store.power-moment ? @tr("Güç değişiklikleri ve pil uyarıları") : @tr("kapalı");
         clickable: true;
         lead: 1;
         glyph: "\u{EBB3}";
@@ -1554,6 +1570,27 @@ export component SystemBody inherits VerticalLayout {
         Pill {
             kind: 6;
             opacity: Store.power-moment ? 1 : 0.4;
+        }
+    }
+    LRow {
+        title: @tr("Pilde çalışıyor");
+        sub: Store.power-unplug && Store.power-moment ? @tr("Şarjdan çıkarınca") : @tr("kapalı");
+        clickable: true;
+        lead: 1;
+        glyph: "\u{EBA6}";
+        clicked => {
+            if (!Store.power-moment) {
+                Store.power-moment = true;
+                Store.power-unplug = true;
+            } else {
+                Store.power-unplug = !Store.power-unplug;
+            }
+            Ui.changed();
+        }
+        Pill {
+            kind: 6;
+            on-battery: true;
+            opacity: Store.power-moment && Store.power-unplug ? 1 : 0.4;
         }
     }
     LRow {
@@ -1791,26 +1828,112 @@ export component SystemInspector inherits VerticalLayout {
         }
     }
     ISection {
-        title: @tr("Şarj");
+        title: @tr("Parlaklık");
         IRow {
-            label: @tr("Şarjı göster");
-            note: @tr("Takınca ve pil azalınca bir an");
+            label: @tr("Parlaklığı göster");
+            note: @tr("Parlaklık değişince kısa bir an pilde");
+            Toggle {
+                checked <=> Store.brightness-moment;
+                toggled => { Ui.changed(); }
+            }
+        }
+    }
+    ISection {
+        title: @tr("Pil düzeyleri");
+        IRow {
+            label: @tr("Şarj hedefi");
+            note: @tr("Şarjı sınırlamaz");
+            MiniSlider {
+                value <=> Store.power-full;
+                minimum: Store.power-low + 1;
+                maximum: 100;
+                step: 1;
+                text: Fmt.pct(Store.power-full);
+                moved => { Ui.changed(); }
+            }
+        }
+        IRow {
+            label: @tr("Düşük pil");
+            note: @tr("Bu düzeyde veya altında");
+            MiniSlider {
+                value <=> Store.power-low;
+                minimum: Store.power-critical + 1;
+                maximum: Store.power-full - 1;
+                step: 1;
+                text: Fmt.pct(Store.power-low);
+                moved => { Ui.changed(); }
+            }
+        }
+        IRow {
+            label: @tr("Kritik pil");
+            note: @tr("Bu düzeyde veya altında");
+            MiniSlider {
+                value <=> Store.power-critical;
+                minimum: 1;
+                maximum: Store.power-low - 1;
+                step: 1;
+                text: Fmt.pct(Store.power-critical);
+                moved => { Ui.changed(); }
+            }
+        }
+    }
+    ISection {
+        title: @tr("Batarya");
+        IRow {
+            label: @tr("Pil bildirimleri");
+            note: @tr("Kısa süre pilde göster");
             Toggle {
                 checked <=> Store.power-moment;
                 toggled => { Ui.changed(); }
             }
         }
         IRow {
-            label: @tr("Düşük pil");
-            note: @tr("Altına inince uyarır");
-            MiniSlider {
-                value <=> Store.power-low;
-                minimum: 5;
-                maximum: 50;
-                step: 5;
+            label: @tr("Şarja takınca");
+            Toggle {
+                checked <=> Store.power-plug;
                 enabled: Store.power-moment;
-                text: Fmt.pct(Store.power-low);
-                moved => { Ui.changed(); }
+                toggled => { Ui.changed(); }
+            }
+        }
+        IRow {
+            label: @tr("Şarjdan çıkarınca");
+            Toggle {
+                checked <=> Store.power-unplug;
+                enabled: Store.power-moment;
+                toggled => { Ui.changed(); }
+            }
+        }
+        IRow {
+            label: @tr("Hedefe ulaşınca");
+            Toggle {
+                checked <=> Store.power-target;
+                enabled: Store.power-moment;
+                toggled => { Ui.changed(); }
+            }
+        }
+        IRow {
+            label: @tr("Düşük ve kritik pil");
+            Toggle {
+                checked <=> Store.power-alerts;
+                enabled: Store.power-moment;
+                toggled => { Ui.changed(); }
+            }
+        }
+    }
+    ISection {
+        title: @tr("Pil göstergesi");
+        IRow {
+            label: @tr("Özette göster");
+            Toggle {
+                checked <=> Store.power-in-brief;
+                toggled => { Ui.changed(); }
+            }
+        }
+        IRow {
+            label: @tr("Pili hep göster");
+            Toggle {
+                checked <=> Store.power-pinned;
+                toggled => { Ui.changed(); }
             }
         }
     }

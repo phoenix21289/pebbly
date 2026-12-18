@@ -54,6 +54,8 @@ pub enum ActivityKind {
     Buds,
     /// The volume changed: the level, for a moment.
     Volume,
+    /// The display brightness changed.
+    Brightness,
     /// Plugged in, or the battery ran low: for a moment.
     Power,
     /// Apps are using the microphone or the camera.
@@ -121,6 +123,7 @@ pub fn settings_page_for(kind: ActivityKind) -> u8 {
         ActivityKind::Buds => 4,
         ActivityKind::Match(_) => 5,
         ActivityKind::Volume
+        | ActivityKind::Brightness
         | ActivityKind::Power
         | ActivityKind::Privacy
         | ActivityKind::Headset(_)
@@ -144,7 +147,7 @@ pub fn has_card(kind: ActivityKind) -> bool {
     !matches!(
         kind,
         ActivityKind::Volume
-            | ActivityKind::Power
+            | ActivityKind::Brightness
             | ActivityKind::Privacy
             | ActivityKind::Headset(_)
             | ActivityKind::Rain
@@ -159,7 +162,7 @@ pub fn has_card(kind: ActivityKind) -> bool {
 /// A noise control switch made on the Buds (or the phone) shows this long.
 pub const BUDS_MODE_MOMENT_MS: u64 = 2000;
 
-/// The volume level stays in front this long after a change.
+/// Volume and brightness stay in front this long after a change.
 pub const VOLUME_MOMENT_MS: u64 = 1500;
 
 /// Rain about to start stays in front this long.
@@ -192,8 +195,9 @@ fn rank(p: &Presence, now_ms: u64, keep_ms: u64, buds_front: u64) -> Option<u8> 
     let age = now_ms.saturating_sub(p.changed_ms);
     match (p.kind, p.state) {
         (ActivityKind::Timer, PresenceState::Done) => Some(0),
-        (ActivityKind::Volume, _) if age < VOLUME_MOMENT_MS => Some(1),
-        (ActivityKind::Volume, _) => None,
+        (ActivityKind::Volume | ActivityKind::Brightness, _) if age < VOLUME_MOMENT_MS => Some(1),
+        (ActivityKind::Volume | ActivityKind::Brightness, _) => None,
+        (ActivityKind::Power, PresenceState::Running) => Some(9),
         (ActivityKind::Power, _) if age < power::POWER_MOMENT_MS => Some(1),
         (ActivityKind::Power, _) => None,
         (ActivityKind::Match(_), PresenceState::MatchMoment) => Some(1),
@@ -253,7 +257,9 @@ pub fn urgent(p: &Presence, now_ms: u64) -> bool {
 pub fn add_idle(p: &mut Vec<Presence>, now_ms: u64, idle_clock: bool, weather_behind: bool) {
     // On means shown: a finished moment or a long-paused player stays in the list unranked.
     let (keep, buds_front) = (media_paused_keep_ms(), buds_front_ms());
-    let on = p.iter().any(|x| rank(x, now_ms, keep, buds_front).is_some());
+    // A pinned battery remains reachable next to the idle clock and its brief.
+    let on = p.iter().any(|x| !(x.kind == ActivityKind::Power && x.state == PresenceState::Running)
+        && rank(x, now_ms, keep, buds_front).is_some());
     let running = |kind| Presence { kind, state: PresenceState::Running, changed_ms: 0 };
     if !on && idle_clock {
         p.push(running(ActivityKind::Clock));
@@ -293,6 +299,15 @@ mod tests {
 
     fn p(kind: ActivityKind, state: PresenceState, changed_ms: u64) -> Presence {
         Presence { kind, state, changed_ms }
+    }
+
+    #[test]
+    fn brightness_takes_the_front_then_returns_to_music() {
+        let live = [p(Media(1), Playing, 100), p(Brightness, Moment, 1_000)];
+        let picked = Some((Media(1), 1_100));
+        assert_eq!(settings_page_for(Brightness), 8);
+        assert_eq!(stack_order(&live, 1_000 + VOLUME_MOMENT_MS - 1, picked), vec![Brightness, Media(1)]);
+        assert_eq!(stack_order(&live, 1_000 + VOLUME_MOMENT_MS, picked), vec![Media(1)]);
     }
 
     #[test]
@@ -444,11 +459,16 @@ mod tests {
     }
 
     #[test]
-    fn system_activities_have_no_card() {
+    fn battery_opens_a_card_and_other_moments_do_not() {
+        assert!(has_card(Power));
+        let mut pinned = vec![p(Power, Running, 0)];
+        add_idle(&mut pinned, 50000, true, false);
+        assert_eq!(stack_order(&pinned, 50000, None), vec![Power, Clock]);
+        assert_eq!(stack_order(&[p(Power, Running, 0)], 50000, None), vec![Power]);
         for kind in [Media(1), Match(2), Timer, Stopwatch, Buds] {
             assert!(has_card(kind), "{kind:?}");
         }
-        for kind in [Volume, Power, Privacy, Headset(3)] {
+        for kind in [Volume, Brightness, Privacy, Headset(3)] {
             assert!(!has_card(kind), "{kind:?}");
         }
     }

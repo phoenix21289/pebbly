@@ -95,8 +95,17 @@ pub const INDEX: &[Entry] = &[
     e(7, "file", n_("Dosyalar"), n_("Ayar dosyası"), n_("settings.json"), "json dosya"),
     e(7, "reset", n_("Sıfırla"), n_("Varsayılanlara dön"), n_("Takımlar ve listeler de sıfırlanır"), "sıfırla varsayılan reset"),
     e(8, "volume-moment", n_("Ses seviyesi"), n_("Ses seviyesini göster"), n_("Ses değişince seviye kısa bir an pilde görünür"), "ses seviye volume yükselt kıs sessiz hoparlör"),
-    e(8, "power-moment", n_("Şarj"), n_("Şarjı göster"), n_("Şarj aleti takılınca ve pil azalınca pil kısa bir an öne gelir"), "şarj pil batarya güç adaptör priz dizüstü laptop"),
-    e(8, "power-low", n_("Şarj"), n_("Düşük pil"), n_("Dizüstünün pili bunun altına inince bir kez uyarır"), "düşük pil batarya uyarı yüzde"),
+    e(8, "brightness-moment", n_("Parlaklık"), n_("Parlaklığı göster"), n_("Ekran parlaklığı değişince seviye kısa bir an pilde görünür"), "parlaklık ekran ışık güneş screen brightness display brightness sun"),
+    e(8, "power-moment", n_("Batarya"), n_("Pil bildirimleri"), n_("Kısa süre pilde göster"), "pil batarya şarj battery moment "),
+    e(8, "power-plug", n_("Batarya"), n_("Şarja takınca"), n_("Batarya"), "pil batarya şarj battery plug "),
+    e(8, "power-unplug", n_("Batarya"), n_("Şarjdan çıkarınca"), n_("Batarya"), "pil batarya şarj battery unplug "),
+    e(8, "power-target", n_("Batarya"), n_("Hedefe ulaşınca"), n_("Batarya"), "pil batarya şarj battery target "),
+    e(8, "power-alerts", n_("Batarya"), n_("Düşük ve kritik pil"), n_("Batarya"), "pil batarya şarj battery alerts "),
+    e(8, "power-full", n_("Pil düzeyleri"), n_("Şarj hedefi"), n_("Şarjı sınırlamaz"), "pil batarya şarj battery full charge limit target"),
+    e(8, "power-low", n_("Pil düzeyleri"), n_("Düşük pil"), n_("Bu düzeyde veya altında"), "pil batarya şarj battery low low warning"),
+    e(8, "power-critical", n_("Pil düzeyleri"), n_("Kritik pil"), n_("Bu düzeyde veya altında"), "pil batarya şarj battery critical critical warning"),
+    e(8, "power-in-brief", n_("Pil göstergesi"), n_("Özette göster"), n_("Pil göstergesi"), "pil batarya şarj battery in-brief "),
+    e(8, "power-pinned", n_("Pil göstergesi"), n_("Pili hep göster"), n_("Pil göstergesi"), "pil batarya şarj battery pinned "),
     e(8, "privacy-on", n_("Mikrofon / kamera"), n_("Mikrofon ve kamera kullanımı"), n_("Bir uygulama mikrofonu ya da kamerayı kullanırken pilde, uygulamanın adıyla"), "mikrofon kamera gizlilik webcam kayıt discord zoom"),
     e(8, "live-on", n_("Canlı etkinlikler"), n_("Canlı etkinlikler"), n_("pebbly.exe push ve Claude Code'un hook'ları pilde bir etkinlik gösterir"), "claude betik script canlı etkinlik hook push derleme"),
     e(8, "capture-moment", n_("Ekran görüntüleri"), n_("Ekran görüntüsünü göster"), n_("ShareX ya da Ekran Alıntısı Aracı yeni bir görüntü kaydedince pilde kısa bir an; sürükleyip atabilirsin"), "ekran görüntüsü screenshot sharex alıntı snipping kırpma yakalama"),
@@ -477,6 +486,8 @@ mod tests {
         assert_eq!(PAGES.get(8), Some(&"Sistem"));
         assert!(rows("şarj", 8).contains(&"power-moment"), "{:?}", rows("şarj", 8));
         assert!(rows("pil", 8).contains(&"power-low"), "{:?}", rows("pil", 8));
+        assert!(rows("brightness", 8).contains(&"brightness-moment"));
+        assert!(rows("parlaklik", 8).contains(&"brightness-moment"));
         assert!(rows("ses", 8).contains(&"volume-moment"), "{:?}", rows("ses", 8));
         assert!(rows("mikrofon", 8).contains(&"privacy-on"), "{:?}", rows("mikrofon", 8));
         assert!(rows("kamera", 8).contains(&"privacy-on"), "{:?}", rows("kamera", 8));

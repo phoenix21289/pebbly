@@ -1614,8 +1614,8 @@ msgid "Varsayılanlara dön…"
 msgstr "Reset to defaults…"
 
 #: ui/pages.slint
-msgid "5 etkinlik · tıkla: aç / kapat"
-msgstr "5 activities · click: on / off"
+msgid "7 etkinlik · tıkla: aç / kapat"
+msgstr "7 activities · click: on / off"
 
 #: ui/pages.slint
 msgid "Ses seviyesi"
@@ -3837,3 +3837,195 @@ msgstr "A click on the cover or the app's name brings the playing app's window t
 #: ui/pages.slint
 msgid "Kapağa ya da ada tıklayınca"
 msgstr "Click the cover or name"
+
+#: ui/pages.slint src/settings_ui.rs
+msgid "Parlaklık"
+msgstr "Brightness"
+
+#: ui/pages.slint
+msgid "parlaklık değişince, bir an"
+msgstr "when it changes, for a moment"
+
+#: ui/pages.slint src/settings_ui.rs
+msgid "Parlaklığı göster"
+msgstr "Show brightness"
+
+#: ui/pages.slint
+msgid "Parlaklık değişince kısa bir an pilde"
+msgstr "Briefly, when it changes"
+
+#: src/settings_ui.rs
+msgid "Ekran parlaklığı değişince seviye kısa bir an pilde görünür"
+msgstr "The pill briefly shows the level when screen brightness changes"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Batarya"
+msgstr "Battery"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Güç değişiklikleri ve pil uyarıları"
+msgstr "Power changes and battery alerts"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Pil bildirimleri"
+msgstr "Battery notifications"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Kısa süre pilde göster"
+msgstr "Show briefly in the pill"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Şarja takınca"
+msgstr "When plugged in"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Şarjdan çıkarınca"
+msgstr "When unplugged"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Hedefe ulaşınca"
+msgstr "At charge target"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Düşük ve kritik pil"
+msgstr "Low and critical alerts"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Şarj hedefi"
+msgstr "Full threshold"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Şarjı sınırlamaz"
+msgstr "Notification only"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Kritik pil"
+msgstr "Critical battery"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Bu düzeyde veya altında"
+msgstr "At or below this level"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Pil göstergesi"
+msgstr "Battery display"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Özette göster"
+msgstr "Show in Now Brief"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Pili hep göster"
+msgstr "Keep in pill stack"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Pil düzeyleri"
+msgstr "Battery thresholds"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Pilde çalışıyor"
+msgstr "On battery"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Prize takılı"
+msgstr "Plugged in"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Hedefe ulaşıldı"
+msgstr "Target reached"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Tam dolu"
+msgstr "Fully charged"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Kritik düzey"
+msgstr "Critical"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Son 24 saat"
+msgstr "Last 24 hours"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Şimdi"
+msgstr "Now"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "24 sa önce"
+msgstr "24h ago"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "12 sa önce"
+msgstr "12h ago"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "6 sa önce"
+msgstr "6h ago"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "18 sa önce"
+msgstr "18h ago"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Kalan süre"
+msgstr "Time remaining"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Pil kullanımı"
+msgstr "Battery used"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Ortalama tüketim"
+msgstr "Average drain"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Güç kaynağı"
+msgstr "Power source"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Pil gücü"
+msgstr "Battery power"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Şebeke"
+msgstr "AC power"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Pilde geçen süre"
+msgstr "Time on battery"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Şarj süresi"
+msgstr "Time plugged in"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Hedef"
+msgstr "Target"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Kritik"
+msgstr "Critical"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "{} kaldı"
+msgstr "{} left"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "{} / sa"
+msgstr "{} / h"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "İzlenen süre"
+msgstr "Observed time"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Pil sağlığı"
+msgstr "Battery health"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Döngü sayısı"
+msgstr "Cycle count"
+
+#: ui/pages.slint src/activities/power.rs src/render/card.rs
+msgid "Hedefe kalan süre"
+msgstr "Time to target"

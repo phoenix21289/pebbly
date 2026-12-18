@@ -3,6 +3,7 @@ pub mod app_window;
 pub mod ask;
 pub mod audio;
 pub mod autostart;
+pub(crate) mod brightness;
 pub mod bt_audio;
 pub mod bt_battery;
 pub mod captures;

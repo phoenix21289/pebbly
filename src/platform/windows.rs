@@ -110,6 +110,8 @@ pub enum UiEvent {
     Buds,
     /// The default output's volume or mute changed.
     VolumeChanged,
+    /// Current display brightness, including the initial baseline.
+    Brightness(u8),
     /// The settings window saved new settings.
     SettingsChanged,
     /// The lyrics worker has an answer.
@@ -444,6 +446,7 @@ extern "system" fn card_input_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM)
 
 const PBT_APMRESUMEAUTOMATIC: usize = 0x12;
 const PBT_APMPOWERSTATUSCHANGE: usize = 0x0A;
+const PBT_SETTING_CHANGE: usize = 0x8013;
 
 /// Hidden top-level window: tray callbacks, the hotkey, power events and app-wide timers.
 extern "system" fn main_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
@@ -471,6 +474,12 @@ extern "system" fn main_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LR
         WM_POWERBROADCAST => {
             match wp.0 {
                 PBT_APMRESUMEAUTOMATIC => push_event(UiEvent::Resume),
+                PBT_SETTING_CHANGE => {
+                    // Windows owns the payload only for the duration of this message.
+                    if let Some(pct) = unsafe { super::brightness::level(lp.0 as *const u8) } {
+                        push_event(UiEvent::Brightness(pct));
+                    }
+                }
                 PBT_APMPOWERSTATUSCHANGE => push_event(UiEvent::PowerChanged),
                 _ => {}
             }
@@ -868,6 +877,7 @@ impl Drop for IslandWindow {
 /// message-only) so it also receives broadcasts such as TaskbarCreated.
 pub struct MainWindow {
     pub hwnd: HWND,
+    brightness: Option<super::brightness::Watch>,
 }
 
 impl MainWindow {
@@ -879,12 +889,14 @@ impl MainWindow {
         let hwnd = create(MAIN_CLASS, WS_EX_TOOLWINDOW, RectPx { x: 0, y: 0, w: 1, h: 1 })?;
         MAIN_HWND.store(hwnd.0 as isize, std::sync::atomic::Ordering::Relaxed);
         super::session::watch_unlocks(hwnd);
-        Ok(MainWindow { hwnd })
+        let brightness = super::brightness::Watch::start(hwnd.0);
+        Ok(MainWindow { hwnd, brightness })
     }
 }
 
 impl Drop for MainWindow {
     fn drop(&mut self) {
+        drop(self.brightness.take());
         unsafe {
             let _ = DestroyWindow(self.hwnd);
         }

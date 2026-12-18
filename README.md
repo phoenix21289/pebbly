@@ -2,16 +2,20 @@
 
 <img src="assets/readme/mark.png" width="88" alt="">
 
-# Pebbly
+# Pebbly 0.6.2 · Pil ve parlaklık
+
+[nixesty/pebbly](https://github.com/nixesty/pebbly) projesinin bağımsız bir sürümüdür. Bu sürüm ekran parlaklığını, şarja takma ve çıkarma bildirimlerini ve günlük özette ekran süresinin altına bir pil paneli ekler.
+
+**Ayarlar → Sistem → Pil düzeyleri** bölümünde şarj hedefini, düşük ve kritik pil eşiklerini ayarlayabilirsiniz. Bu ayarlar yalnızca bildirimleri etkiler. [Özellikler ve derleme kılavuzu (İngilizce)](BRIGHTNESS.md)
 
 **Görev çubuğunda canlı etkinlikler.**<br>
 Samsung One UI'daki Now Bar'dan esinlenen, Windows 11 ve 10 için küçük bir pil.
 
-[![Son sürüm](https://img.shields.io/github/v/release/nixesty/pebbly?style=flat-square&label=s%C3%BCr%C3%BCm&labelColor=201E1C&color=F4A301)](https://github.com/nixesty/pebbly/releases/latest)
+[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-0.6.2-F4A301?style=flat-square)](BRIGHTNESS.md)
 [![Windows 11 ve 10](https://img.shields.io/badge/Windows-11%20%C2%B7%2010-4A4540?style=flat-square&labelColor=201E1C)](#bilinen-sınırlar)
 [![Lisans: GPL-3.0](https://img.shields.io/badge/lisans-GPL--3.0-4A4540?style=flat-square&labelColor=201E1C)](LICENSE)
 
-**[İndir](https://github.com/nixesty/pebbly/releases/latest)** &nbsp;·&nbsp;
+**[Orijinal projenin sürümleri](https://github.com/nixesty/pebbly/releases/latest)** &nbsp;·&nbsp;
 [pebbly.bar](https://pebbly.bar) &nbsp;·&nbsp;
 [English](README.en.md)
 
@@ -99,7 +103,7 @@ Windows'un dili).
 
 <img src="assets/readme/setup.png" width="440" align="right" alt="Kurulum penceresi">
 
-1. [Son sürümden](https://github.com/nixesty/pebbly/releases/latest) `pebbly-setup.exe`'yi indir.
+1. Bu sürümü derlemek için [Windows derleme adımlarını](BRIGHTNESS.md#build-on-windows) izle. [Orijinal sürümler](https://github.com/nixesty/pebbly/releases/latest) ana projeye aittir.
 2. Çalıştır. Yönetici izni istemez; `%LOCALAPPDATA%\Programs\Pebbly` klasörüne kurulur
    (**Değiştir** ile başka bir klasör seçilir).
 3. Seçenekler: **Windows'la başlat**, **Claude Code'a bağlan** (Claude Code varsa görünür),

@@ -2,16 +2,20 @@
 
 <img src="assets/readme/mark.png" width="88" alt="">
 
-# Pebbly
+# Pebbly 0.6.2 · Battery and brightness
+
+An unofficial fork of [nixesty/pebbly](https://github.com/nixesty/pebbly). This version adds a brightness indicator, charging and discharging notifications, and a battery dashboard below Screen time in Now Brief.
+
+Set **Full**, **Low**, and **Critical** in **Settings → System → Battery thresholds**. These settings control alerts only. [Feature guide and build instructions](BRIGHTNESS.md)
 
 **Live activities in the taskbar.**<br>
 A small pill for Windows 11 and 10, inspired by Samsung One UI's Now Bar.
 
-[![Latest release](https://img.shields.io/github/v/release/nixesty/pebbly?style=flat-square&label=release&labelColor=201E1C&color=F4A301)](https://github.com/nixesty/pebbly/releases/latest)
+[![Fork version](https://img.shields.io/badge/fork-0.6.2-F4A301?style=flat-square)](BRIGHTNESS.md)
 [![Windows 11 and 10](https://img.shields.io/badge/Windows-11%20%C2%B7%2010-4A4540?style=flat-square&labelColor=201E1C)](#known-limits)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-4A4540?style=flat-square&labelColor=201E1C)](LICENSE)
 
-**[Download](https://github.com/nixesty/pebbly/releases/latest)** &nbsp;·&nbsp;
+**[Original project releases](https://github.com/nixesty/pebbly/releases/latest)** &nbsp;·&nbsp;
 [pebbly.bar](https://pebbly.bar) &nbsp;·&nbsp;
 [Türkçe](README.md)
 
@@ -100,7 +104,7 @@ language is in General → Language (Windows' language by default).
 
 <img src="assets/readme/en/setup.png" width="440" align="right" alt="The setup window">
 
-1. Download `pebbly-setup.exe` from the [latest release](https://github.com/nixesty/pebbly/releases/latest).
+1. To build this fork, follow the [Windows build instructions](BRIGHTNESS.md#build-on-windows). The [upstream releases](https://github.com/nixesty/pebbly/releases/latest) contain the original project.
 2. Run it. It needs no admin rights and installs to `%LOCALAPPDATA%\Programs\Pebbly` (**Change**
    picks another folder).
 3. The options: **Start with Windows**, **Connect to Claude Code** (shown when Claude Code is on
